@@ -1,0 +1,138 @@
+\chapter{Chemical Activity and Electrochemical Equilibrium}
+\label{ch:15}
+\sources{Lectures 24--25 (19 and 13 pages); L24 10--60 min, L25 15--60 min; HW9 Q1, Q3--5.}
+\chapterintro{Chemical potential is the driving force for transferring matter between phases. Activity gives us a practical way to calculate it, even when a solution is not ideal.}
+\section{Component-wise equilibrium}\label{sec:15-1}\index{Component-wise equilibrium}
+Consider a binary system comprising phases $\alpha,\beta$ at common $T,p$. The total $G=G^\alpha+G^\beta$ and the amounts $N_i=N_i^\alpha+N_i^\beta$ are fixed. For arbitrary allowed transfers between phases,
+\begin{align}
+\dd G&=\sum_{i=A,B}(\mu_i^\alpha\dd N_i^\alpha+\mu_i^\beta\dd N_i^\beta)\\
+&=\sum_{i=A,B}(\mu_i^\alpha-\mu_i^\beta)\dd N_i^\alpha.
+\end{align}
+At interior equilibrium each independent transfer has zero driving force:
+\[\boxed{\mu_A^\alpha=\mu_A^\beta,\quad \mu_B^\alpha=\mu_B^\beta.}\]
+The chemical potentials of different species need not equal each other. This condition extends to every component that can freely exchange among all phases. If a component is excluded by a constraint or absent at an endpoint, use the allowed one-sided variations rather than requiring equality for a transfer that cannot occur.
+\section{Common tangent and chemical potential equality}\label{sec:15-2}\index{Common tangent and chemical potential equality}
+At a fixed $T,p$, each phase has a molar $g^\phi(x)$ curve on the same energy reference. By \cref{eq:intercept}, each tangent has intercepts $\mu_A^\phi,\mu_B^\phi$. If both chemical potentials match for $\alpha$ and $\beta$, their tangents have identical intercepts and hence are the same line. Conversely, a common tangent enforces equality of both potentials. To be globally stable it must support the lowest accessible Gibbs energy, not merely touch two curves.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mtplot,xmin=0,xmax=1,ymin=.3,ymax=3.6,xlabel={$x_B$},ylabel={$g$},xtick={0,.22,.72,1},xticklabels={$0$,$x^\alpha$,$x^\beta$,$1$},ytick=\empty,domain=0:1,samples=100,clip=false]
+\addplot[Accent,thick]{.8+.6*x+4*(x-.22)^2};
+\addplot[Muted,thick,dashdotted]{.8+.6*x+4*(x-.72)^2};
+\addplot[Ink,thick]{.8+.6*x};
+\addplot[only marks,mark=*,Ink]coordinates{(.22,.932)(.72,1.232)(0,.8)(1,1.4)};
+\node[anchor=south]at(axis cs:.12,1.3){$\alpha$};\node[anchor=south]at(axis cs:.88,1.7){$\beta$};
+\node[anchor=east]at(axis cs:0,.8){$\mu_A$};\node[anchor=west]at(axis cs:1,1.4){$\mu_B$};
+\end{axis}\end{tikzpicture}\caption{A supporting common tangent (solid straight line) to two solution Gibbs-energy branches. The touching compositions, not the overall composition, specify the equilibrium phases.}\end{figure}
+\begin{recipe}{How to find the tangent points}
+For smooth curves choose unknowns $x^\alpha,x^\beta$. Solve two equations:
+\begin{align*}
+(g^\alpha)'(x^\alpha)&=(g^\beta)'(x^\beta)=m,\\
+g^\alpha(x^\alpha)-mx^\alpha&=g^\beta(x^\beta)-mx^\beta.
+\end{align*}
+Require both compositions to lie in their allowed ranges. Check that the resulting line is below or equal to all competing branches over their domains. A graphical sketch starts with the lowest-energy wells and adjusts a single straight line until it touches both without crossing either curve. For pure endpoints or line compounds, supporting lines need not be differentiable tangents at the endpoint.
+\end{recipe}
+\section{Activity and standard states}\label{sec:15-3}\index{Activity and standard states}
+For an ideal gas, at constant $T$, $\dd\mu=v\dd p=(RT/p)\dd p$. Integration gives $\mu=\mu^\circ+RT\ln(p/p^\circ)$. The analogous definition of activity for any phase is
+\begin{equation}\boxed{\mu_i=\mu_i^\circ+RT\ln a_i,\qquad a_i=\exp[(\mu_i-\mu_i^\circ)/(RT)].}\label{eq:activity}
+\end{equation}
+Activity is dimensionless. A reference change shifts $\mu_i^\circ$ and rescales $a_i$ so that the physical $\mu_i$ remains unchanged. For a pure-component (Raoult) standard state of a solution phase at the same $T,p$, $a_i=1$ for pure $i$. Define the activity coefficient $\gamma_i=a_i/x_i$. Then $\gamma_i=1$ for ideal behavior. Activity can exceed unity if the chemical potential exceeds the standard-state value; it is not a probability.
+\section{Raoultian and Henrian conventions}\label{sec:15-4}\index{Raoultian and Henrian conventions}
+A component obeys Raoultian behavior if $a_i=x_i$ on the pure-component standard. In the dilute-solvent limit $x_i\to1$, $\gamma_i\to1$ for ordinary smooth solutions. A dilute solute typically obeys Henry's law, $a_i\simeq K_i x_i$ with a constant $K_i$ at fixed $T,p$. The constant need not be unity. A Henry standard state can instead absorb $RT\ln K_i$ into $\mu_i^\circ$, making its activity approach $x_i$ in the dilute limit. Do not confuse the two standards.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mtplot,xmin=0,xmax=1,ymin=0,ymax=1.12,xlabel={$x_i$},ylabel={$a_i$},domain=0:1,samples=100,legend pos=north west]
+\addplot[Muted,dashed]{x};\addlegendentry{Raoult}
+\addplot[Accent,thick]{x*exp(.7*(1-x)^2)};\addlegendentry{positive deviation}
+\addplot[Ink,dashdotted,thick]{x*exp(-.7*(1-x)^2)};\addlegendentry{negative deviation}
+\end{axis}\end{tikzpicture}\caption{Illustrative activities on the same pure-component reference. Curves approach the Raoult limit at $x_i=1$ and have different dilute slopes at $x_i=0$.}\end{figure}
+\begin{derivation}{Binary Gibbs--Duhem connection (Lecture 24)}
+At fixed $T,p$, if $a_B=K_B x_B$ over a range with constant $K_B$, then $\dd\mu_B=RT\dd\ln x_B$. Consequently,
+\begin{align*}
+x_A\dd\mu_A&=-x_B\dd\mu_B=-RT\dd x_B=RT\dd x_A,\\
+\dd\ln a_A&=\dd\ln x_A.
+\end{align*}
+Integration gives $a_A=Cx_A$. If the range includes the pure A limit and the pure standard is used, $C=1$. Conversely, if A is Raoultian over the entire binary range then the same proof gives $a_B=C_Bx_B$, with $C_B=1$ by pure B normalization.
+\end{derivation}
+\begin{pitfall}{HW9 Q1: binary versus arbitrary multicomponent mixtures}
+The homework states a multicomponent result, but the lecture proof is binary. For $C>2$, one ideal component alone does not generally force all other components to be ideal. As a counterexample on the interior of a ternary composition domain, let $G^E=\Omega N_BN_C/(N_B+N_C)$, independent of $N_A$. It is extensive, so $\mu_A^E=0$, but $\mu_B^E=\Omega[N_C/(N_B+N_C)]^2$ and $\mu_C^E=\Omega[N_B/(N_B+N_C)]^2$ are nonzero. The pure A corner is a singular dilution limit of this constructed model. Additional regularity or assumptions would be needed to justify a stronger general statement. Gibbs--Duhem by itself gives only a weighted constraint. For a binary exam problem, use the proof above.
+\end{pitfall}
+\section{Vapour pressure methods}\label{sec:15-5}\index{Vapour pressure methods}
+When a solution component $i$ is in equilibrium with an ideal gas, $\mu_i^{\rm sol}=\mu_i^{\rm gas}$. Compare this to equilibrium between pure condensed $i$ and its saturated vapour of pressure $p_i^*$. Subtract the two equations at the same temperature (neglect condensed-phase pressure corrections):
+\[RT\ln a_i=RT\ln(p_i/p_i^*),\qquad \boxed{p_i=a_i p_i^*.}\]
+Raoult's law is $p_i=x_i p_i^*$ for ideal liquid behavior; in a dilute Henrian region $p_i=K_i p_i^*x_i$. For a binary ideal liquid at a fixed temperature, $p_{\rm tot}=x_Ap_A^*+x_Bp_B^*$ and gas composition $y_B=x_Bp_B^*/p_{\rm tot}$. For nonideal gas phases replace partial pressures with fugacities, maintaining a consistent reference state.
+\begin{workedexample}{Illustrative vapour composition}
+At one temperature suppose $p_A^*=40$ kPa, $p_B^*=100$ kPa and $x_B=0.25$. An ideal liquid has $p_A=30$ kPa, $p_B=25$ kPa and $p_{\rm tot}=55$ kPa. The vapour mole fraction is $y_B=25/55=0.455$, greater than 0.25 because B has the larger pure vapour pressure.
+\end{workedexample}
+\section{Electrochemical potential}\label{sec:15-6}\index{Electrochemical potential}
+For transferring one mole of charged species $i$ of signed charge number $z_i$ across an electrical potential difference, electrical energy per mole is $z_i\mathcal F\varphi$; $\mathcal F=96485$ C/mol is Faraday's constant. The appropriate potential for transfer is
+\[\boxed{\widetilde\mu_i=\mu_i+z_i\mathcal F\varphi.}\]
+For a mobile species at equilibrium, $\widetilde\mu_i^\alpha=\widetilde\mu_i^\beta$. Neutral species have $z_i=0$. In an ion-conducting electrolyte that blocks electrons, ionic electrochemical potentials may equilibrate even when the electronic electrochemical potentials of the two electrodes differ. A voltmeter senses that electronic difference, with voltage equal to negative electron electrochemical potential difference divided by $\mathcal F$.
+\section{Concentration cells and Nernst relation}\label{sec:15-7}\index{Concentration cells and Nernst relation}
+For a reversible cell reaction transferring $n_e$ moles of electrons per mole of reaction, the maximum non-PV work gives $\Delta_r G=-n_e\mathcal F E$. If $\Delta_r G=\Delta_r G^\circ+RT\ln Q_r$, then
+\[E=E^\circ-\frac{RT}{n_e\mathcal F}\ln Q_r,\qquad E^\circ=-\frac{\Delta_r G^\circ}{n_e\mathcal F}.\]
+In an insertion-material concentration cell transferring neutral Li effectively from high-activity electrode B to low-activity electrode A, $\Delta_r G=\mu_{\rm Li}^A-\mu_{\rm Li}^B$ and $n_e=1$. With identical references, $E_{A-B}=(RT/\mathcal F)\ln(a_B/a_A)$ for spontaneous discharge. For a different mobile charge number or electrode reaction, first balance the reaction and electron transfer rather than transplanting this sign formula.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\draw[fill=Wash,draw=Ink] (0,0) rectangle (2.5,2);\draw[fill=Warm,draw=Ink] (6,0) rectangle (8.5,2);\draw[draw=Muted,fill=white] (2.5,.5) rectangle (6,1.5);
+\node[align=center]at(1.25,1){A (positive)\\low $a_{\rm Li}$};\node[align=center]at(7.25,1){B (negative)\\high $a_{\rm Li}$};
+\draw[mtaxis] (5.6,1.1)--(2.9,1.1) node[midway,above]{Li$^+$};\node at(4.25,.73){electrolyte};
+\draw[mtaxis](7.25,2)--(7.25,2.8)--(1.25,2.8)--(1.25,2);\node[above]at(4.25,2.8){external circuit: $e^-$};
+\end{tikzpicture}\caption{Concentration cell during discharge. Lithium is transferred from high to low chemical potential by coupled ionic and electronic transport.}\end{figure}
+\begin{workedexample}{HW9 Q5: Li$_x$CoO$_2$ concentration cell}
+Given $x_A=0.2$, $x_B=0.8$, $T=298$ K and the stated Raoultian model $a_{\rm Li}=x$,
+\begin{align*}
+\mu_B-\mu_A&=RT\ln(0.8/0.2)=3435\ \mathrm{J/mol},\\
+E_{A-B}&=\frac{8.314(298)}{96485}\ln4=0.0356\ \mathrm V.
+\end{align*}
+A is the positive (cathodic) electrode on discharge; B has the higher Li chemical potential. Discharge reaches zero voltage when activities match; for equal amounts of the host lattice and this model the two compositions approach $x=0.5$. Without equal host amounts the final composition is the weighted average. Obtaining 4 V at 298 K would require $\ln(a_B/a_A)\simeq155.8$, or an activity ratio of order $10^{67.6}$, not practically available in this simple concentration cell. Actual insertion electrodes can be nonideal; the answer uses the given model only.
+\end{workedexample}
+\section{Osmotic equilibrium}\label{sec:15-8}\index{Osmotic equilibrium}
+A membrane permits water transfer but prevents salt transfer. The pure-water side at $p$ has $\mu_w^0(T,p)$; the saline side at $p+\Pi$ has $\mu_w^0(T,p)+\int_p^{p+\Pi}\bar v_w\dd p'+RT\ln a_w$ using the activity at the reference pressure and fixed composition. At equilibrium these are equal. With constant $\bar v_w$,
+\[\boxed{\Pi=-\frac{RT}{\bar v_w}\ln a_w.}\]
+For an ideal dilute solution with effective solute mole fraction $x_s$, $a_w=1-x_s$ and $-\ln(1-x_s)\simeq x_s$. The expression is the osmotic pressure difference, not a total absolute pressure. To drive reverse osmosis, the applied difference must exceed this equilibrium value.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\draw[fill=Wash,draw=Ink] (0,0) rectangle (4,2.4);\draw[fill=Warm,draw=Ink] (4,0) rectangle (8,2.4);\draw[very thick,Muted,dashed](4,0)--(4,2.4);
+\node[align=center]at(2,1.2){pure water\\$p$};\node[align=center]at(6,1.2){salt solution\\$p+\Delta p$};\draw[mtaxis](5.2,.68)--(2.8,.68)node[midway,below]{water, $\Delta p>\Pi$};\draw[mtaxis](6,3.3)--(6,2.5)node[midway,right]{applied pressure};
+\node[above]at(4,2.4){selective membrane};\end{tikzpicture}\caption{Reverse osmosis: pressure offsets the reduction of solvent chemical potential due to dissolved salt. The illustrated pressure excess satisfies $\Delta p>\Pi$. At exactly $\Delta p=\Pi$ there is no net solvent flux.}\end{figure}
+\begin{workedexample}{HW9 Q3: pressure required for desalination}
+At $T=298$ K, effective salt mole fraction $0.0216$ and density of water $1$ g/cm$^3$ give $\bar v_w\simeq18.015\times10^{-6}$ m$^3$/mol. The question asks for $\ln(1+x)\simeq x$, so $-\ln(0.9784)\simeq0.0216$ and
+\begin{align*}
+\Pi&\simeq\frac{8.314(298)(0.0216)}{18.015\times10^{-6}}\\
+&=2.97\times10^6\ \mathrm{Pa}\simeq29.3\ \mathrm{atm}.
+\end{align*}
+Keeping the exact logarithm gives $3.00$ MPa (29.6 atm); the difference is the dropped second-order term. The required absolute saline pressure is atmospheric pressure plus this excess; a finite reverse flux needs a slightly greater pressure. The effective mole fraction already accounts for dissolution, so do not multiply it by another dissociation factor. For finite removal from a closed reservoir, the concentration increases and the required pressure changes.
+\end{workedexample}
+\section{Reaction equilibria}\label{sec:15-9}\index{Reaction equilibria}
+At fixed $T,p$, write $\dd N_i=\nu_i\dd\xi$ with reactants negative. Then
+\[\pd{G}{\xi}{T,p}=\sum_i\nu_i\mu_i=\Delta_r G^\circ+RT\ln\prod_i a_i^{\nu_i}.\]
+An interior equilibrium has $Q_r=\prod_i a_i^{\nu_i}=K=\exp(-\Delta_r G^\circ/RT)$. For ideal gases use $a_i=y_ip/p^\circ$; for pure condensed phases their own pure reference gives $a=1$. Equilibrium is not necessarily complete consumption of a reactant.
+\begin{workedexample}{HW9 Q4: water--gas shift equilibrium}
+The reaction as given is CO$_2$+H$_2\rightleftharpoons$H$_2$O+CO at $1500\,^{\circ}$C, or $1773.15$ K. Interpret the supplied $-9627.34$ J/mol as $\Delta_r G^\circ$ (otherwise a standard equilibrium constant is not determined). Choose 1 mol initial gas; the total amount remains one mole since $\sum\nu_i=0$.
+\begin{align*}
+N_{\rm CO_2}=N_{\rm H_2}&=0.4-\xi,\\
+N_{\rm H_2O}=N_{\rm CO}&=0.1+\xi,\\
+K&=\exp[9627.34/(8.314\times1773.15)]=1.9214,\\
+\frac{(0.1+\xi)^2}{(0.4-\xi)^2}&=K.
+\end{align*}
+The total pressure factors cancel. Both amounts are nonnegative, so take the positive root: $\xi=(0.4\sqrt K-0.1)/(1+\sqrt K)=0.19046$ mol. The final mole fractions are 0.20954 each for CO$_2$ and H$_2$, and 0.29046 each for H$_2$O and CO. They sum to unity and reproduce $K$.
+\end{workedexample}
+\section{Exam extensions}\label{sec:15-10}\index{Exam extensions}
+The same equilibrium method predicts solubility when one phase is a pure component. In Lecture 25, pure solid Bi coexists with a Pb--Bi liquid at 473 K. Using ideal liquid behavior and $\Delta h_{\rm fus}=11.3$ kJ/mol, $T_m=545$ K, with negligible heat-capacity correction,
+\begin{align*}
+\mu_{\rm Bi}^{0,s}&=\mu_{\rm Bi}^{0,L}+RT\ln x_{\rm Bi}^L,\\
+\ln x_{\rm Bi}^L&=-\frac{\Delta h_{\rm fus}(1-T/T_m)}{RT},\\
+x_{\rm Bi}^L&=\exp[-11300(1-473/545)/(8.314\times473)]\simeq0.684.
+\end{align*}
+The transcript quotes roughly 0.6 for the estimate and 0.7 for the experimental comparison. With its stated data the numerical model gives 0.684; the experimental comparison is the lecturer's approximate statement, not independently verified. An activity coefficient would change the predicted composition.
+\begin{recipe}{Unfamiliar chemical or electrochemical equilibrium}
+Identify what can transfer, write the potential difference for that transfer, insert the correct activity and standard states, impose zero driving force, then solve with the material or charge balance. If pressure, electric field or magnetic field changes, include the relevant conjugate work term rather than assuming the same chemical potential formula at two different controls.
+\end{recipe}
+\begin{recap}{What to retain}
+Equality of component-wise chemical potentials gives phase coexistence. A common tangent encodes those equalities. Activity is dimensionless and reference dependent. For charged transfer use electrochemical potential; for reactions use stoichiometric chemical-potential sums.
+\end{recap}
+\begin{checkpoint}{Chapter 15}\begin{enumerate}
+\item Why does a common tangent ensure equality of both chemical potentials?
+\item Is activity necessarily identical to mole fraction?
+\item Which potential equalizes for an ion crossing an ion-permeable membrane?
+\end{enumerate}\end{checkpoint}

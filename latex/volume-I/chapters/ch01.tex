@@ -1,0 +1,168 @@
+\chapter{Systems, Work, Heat and the First Law}\label{ch:01}
+\chapterintro{Thermodynamics begins by deciding what belongs to the system, what can cross its boundary, and what is conserved.}
+\sources{Lectures 1--3: L1 pp. 4--5 (course orientation), L2 pp. 2--16, L3 pp. 1--14; corresponding 2021 transcripts. HW1 Q1, Q3, Q5, Q7.}
+\section{Scope of thermodynamics}\label{sec:1-1}\index{Scope of thermodynamics}
+In mechanics we ask how an individual particle moves under a force. In electrodynamics we may ask how a charge or field evolves. In thermodynamics the question is different: given a macroscopic collection of particles, what states and processes are possible? A mole of matter contains about $6.022\times10^{23}$ particles. Even if their microscopic equations of motion are known, tracking all their positions and momenta is not a practical way to predict the equilibrium pressure or temperature.
+
+Thermodynamics replaces this enormous microscopic description with a small set of macroscopic coordinates. It places limits on processes, determines conditions for equilibrium, and connects apparently unrelated measurable quantities. For instance, a change in pressure may change temperature, a magnetic field may change entropy, and a chemical reaction may generate an electric potential. These connections will follow from a common mathematical framework rather than separate empirical rules for each system.
+
+Kinetics addresses a complementary question: how fast does the system evolve? A transformation can be thermodynamically favourable but extremely slow, as in the conversion of diamond to graphite at ordinary conditions. Knowing the equilibrium state does not determine the rate of approach to that state.
+\begin{intuition}{The distinction between possibility and rate}
+Thermodynamics can tell us whether a transformation lowers a suitable free energy, given the constraints. It does not tell us whether the transformation takes a second or a million years. That requires a kinetic model and information about barriers and mechanisms.
+\end{intuition}
+\section{Systems, surroundings and universe}\label{sec:1-2}\index{Systems, surroundings and universe}
+A \emph{system} is the region of matter or space selected for study. Everything outside it is the surroundings. Together, system and surroundings constitute the thermodynamic universe. A boundary may be a physical wall or a conceptual surface; choosing the boundary is part of solving a problem.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth]
+\foreach \x/\name in {0/Open,4.6/Closed,9.2/Isolated}{
+\draw[Accent,thick,rounded corners=2pt] (\x,0) rectangle +(3.4,2.0);
+\node at (\x+1.7,1.0) {system};\node[below] at (\x+1.7,-.15) {\name};}
+\draw[->,Ink,thick] (-.55,1.55)--(.65,1.55) node[right,font=\scriptsize]{matter};
+\draw[->,Ink,thick] (1.7,2.65)--(1.7,2.0) node[above,pos=0]{energy};
+\draw[->,Ink,thick] (6.3,2.65)--(6.3,2.0) node[above,pos=0]{energy};
+\node[font=\scriptsize,align=center] at (10.9,2.45) {no exchange};
+\end{tikzpicture}
+\caption{The three classes of systems. The arrows represent permitted exchange, not a required direction of flow.}\label{fig:sysclass}
+\end{figure}
+An open system can exchange energy and matter. A closed system cannot exchange matter, but it can exchange energy as heat or work. An isolated system exchanges neither. Isolation does not imply the absence of internal changes: two gases can mix inside an isolated container while the total energy and particle amounts remain unchanged.
+
+An important distinction is that adiabatic does not mean isolated. An insulated cylinder with a movable piston may exchange work. A thermally insulated battery connected to a circuit can exchange electrical energy. A rigid boundary prevents volume change but need not prevent heat transfer. The different restrictions must be specified separately.
+\section{State variables and constraints}\label{sec:1-3}\index{State variables and constraints}
+A thermodynamic state is specified by macroscopic coordinates such as volume $V$, pressure $p$, temperature $T$ and mole numbers $N_i$. In the fundamental energy representation of an ordinary equilibrium system the independent variables may be chosen as $S,V,\{N_i\}$. Additional coordinates may be needed for electrical, magnetic, mechanical or interfacial effects. A process is a change from one state to another, not merely a pair of values of one coordinate.
+
+The first postulate of the course states that the equilibrium state of a simple system is completely characterized by a finite set of extensive coordinates (initially written as $U,V,\{N_i\}$ in the entropy representation). The qualifications ``equilibrium'' and ``simple'' are essential. If a piston divides a container into two chambers, total $U,V,N$ alone do not determine the partition of energy, volume or matter while the internal wall constrains their exchange.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[Ink,very thick] (0,0) rectangle (8,2.1);\fill[Wash] (.08,.08) rectangle (3.45,2.02);\fill[Warm] (3.55,.08) rectangle (7.92,2.02);
+\draw[Ink,line width=2pt] (3.5,0)--(3.5,2.1);\draw[<->,Accent,thick] (2.5,2.4)--(4.5,2.4) node[midway,above]{piston displacement};
+\node[align=center] at (1.75,1.05) {$U^1,V^1,N^1$\\ chamber 1};\node[align=center] at (5.75,1.05) {$U^2,V^2,N^2$\\ chamber 2};
+\draw[mtaux] (3.5,0)--(3.5,-.4);\node[below] at (3.5,-.35) {internal coordinate};
+\end{tikzpicture}
+\caption{An internal piston creates an additional constraint. The total volume is fixed by the outer vessel, but $V^1$ and $V^2$ can change if the piston moves.}\label{fig:piston1}
+\end{figure}
+
+\noindent\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}X@{}}\toprule Constraint & Consequence \\\midrule
+Adiabatic wall & No heat transfer across the wall.\\
+Diathermal wall & Heat exchange is allowed.\\
+Rigid wall & No displacement of that wall.\\
+Impermeable wall & No matter crosses the wall.\\
+Selective membrane & Only specified chemical species cross.\\
+Isothermal condition & Temperature held fixed.\\
+Isobaric condition & Pressure held fixed (specify system or external pressure).\\
+Isochoric condition & Volume held fixed.\\\bottomrule
+\end{tabularx}
+
+Equilibrium must be judged relative to allowed variations. A fixed, insulating piston can support different pressures and temperatures in its two chambers. If it is released and made thermally conducting, these differences can drive changes. A stable equilibrium is the state favoured against all allowed variations; a metastable state persists because a barrier prevents escape from a local equilibrium. A steady state maintained by external fluxes is not necessarily equilibrium. These distinctions are developed quantitatively in Chapter 2.
+\section{Intensive versus extensive properties}\label{sec:1-4}\index{Intensive versus extensive properties}
+An extensive quantity scales with the amount of material when identical copies of a homogeneous system are combined, neglecting boundary interactions. An intensive quantity is unchanged under that operation. If the amount doubles at fixed state per mole, then $V,U,S,N$ double while $T,p$ and density remain unchanged.
+\begin{equation}
+X(\lambda S,\lambda V,\{\lambda N_i\})=\lambda X(S,V,\{N_i\})
+\end{equation}
+for an extensive state function of these variables. Typical intensive quantities come in two classes: ratios of extensive quantities (density, molar volume, mole fraction), and conjugate potentials such as temperature, pressure and chemical potential. The latter need not be defined as a simple ratio.
+\begin{equation}
+N=\sum_i N_i,\qquad x_i=\frac{N_i}{N},\qquad \sum_i x_i=1,\qquad v=\frac{V}{N}.
+\end{equation}
+The course uses $N_i$ for moles; when counting microscopic particles we write $\Npart=N N_A$. Always check whether a quantity is quoted per mole, per particle, per mass or per unit volume.
+\begin{workedexample}{Composition and molar volume (HW1 Q1)}
+A solution contains 100 g NaCl, 150 g sucrose and 500 g water, occupying $0.55\times10^{-3}\,\mathrm{m^3}$. Treat these as the three formal components requested in the question. Using molar masses $58.44$, $342.30$ and $18.015\,\mathrm{g/mol}$,
+\begin{align*}
+N_{\rm NaCl}&=100/58.44=1.711\,\mathrm{mol},\\
+N_{\rm sugar}&=150/342.30=0.4382\,\mathrm{mol},\\
+N_{\rm water}&=500/18.015=27.755\,\mathrm{mol}.
+\end{align*}
+Thus $N=29.904\,\mathrm{mol}$, and
+\[x_{\rm NaCl}=0.0572,\quad x_{\rm sugar}=0.0147,\quad x_{\rm water}=0.9281.\]
+The mole fractions sum to unity within rounding. The molar volume is
+\[v=\frac{0.55\times10^{-3}}{29.904}=1.84\times10^{-5}\,\mathrm{m^3/mol}.\]
+If one instead counts dissociated ions as species, the particle-counting convention changes; that is not what this question asks.
+\end{workedexample}
+\section{State and path functions}\label{sec:1-5}\index{State and path functions}
+Internal energy $U$ includes microscopic kinetic, interaction, chemical and other energy contributions belonging to the defined system. Its reference level can be chosen conveniently; differences between states are physically significant. For a closed system at rest, the first law gives
+\begin{equation}\label{eq:firstlaw}
+\boxed{\dd U=\delta Q+\delta W.}
+\end{equation}
+Here positive $Q$ is energy transferred into the system as heat, and positive $W$ is work done on the system. Heat is transfer due to a temperature difference; work is energy transfer by other organized mechanisms, such as piston displacement, electric current or stirring. We write $\dd U$ because $U$ is a state function and $\delta Q,\delta W$ because heat and work are path dependent. There is no state function $Q(U,V,N)$ or $W(U,V,N)$.
+
+For any two paths $a,b$ from state I to state F,
+\[\Delta U=U_f-U_i=Q_a+W_a=Q_b+W_b.\]
+Consequently, a cycle satisfies $\oint\dd U=0$ and $\oint\delta Q=-\oint\delta W$, even when each integral on the right is nonzero. Entropy is another state function, introduced next chapter.
+\begin{workedexample}{Different ways of supplying energy (HW1 Q3)}
+The question compares an insulated ice sample melted by a stirrer with the same sample melted by radiation. Use the supplied numbers as an idealized energy-accounting exercise. A torque of $1\,\mathrm{N\,m}$ acts through $1062^\circ$:
+\[W=\tau\theta=(1)(1062\pi/180)=18.535\,\mathrm J.\]
+The irradiation energy is
+\[Q=(1370\,\mathrm{W/m^2})(0.01\,\mathrm{m^2})(1.354\,\mathrm s)=18.550\,\mathrm J.\]
+The difference $0.015\,\mathrm J$ is negligible at the precision of the inputs. If the states really are identical and no other energy is transferred, the first law demands equal $\Delta U$. The stated melting energies are not realistic for one mole of ice (its latent heat is of order kilojoules per mole); the numerical inputs demonstrate energy equivalence, not measured ice thermochemistry. This qualification is an editorial clarification, not a correction to the supplied numerical exercise.
+\end{workedexample}
+\section{Work sign convention and boundary work}\label{sec:1-6}\index{Work sign convention and boundary work}
+Consider a piston of cross-sectional area $A$ displaced outwards by $\dd l$. The external pressure exerts an inward force of magnitude $p_{\rm ext}A$, and $\dd V=A\dd l$. Hence work received by the system is
+\begin{equation}\label{eq:boundarywork}
+\delta W=-p_{\rm ext}A\dd l=-p_{\rm ext}\dd V.
+\end{equation}
+For expansion, $\dd V>0$ and $W<0$; for compression, $\dd V<0$ and $W>0$. The pressure relevant to boundary work is the pressure exerted against the moving boundary. A mechanically reversible, frictionless quasistatic path permits $p_{\rm ext}\to p$. The course often writes $-p\dd V$ for precisely this idealization.
+
+A quasistatic process proceeds through a succession of near-equilibrium states. Reversibility additionally requires absence of dissipative effects and finite thermodynamic driving forces. An arbitrarily slow frictional process may still dissipate energy. This distinction is especially important in later entropy calculations.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.25cm,y=1cm]
+\draw[mtaxis] (0,0)--(6.4,0) node[right] {$V$};\draw[mtaxis] (0,0)--(0,3.9) node[above] {$p$};
+\fill[Wash] (1.1,2.8)--(5.5,2.8)--(5.5,1.1)--(1.1,1.1)--cycle;
+\draw[Ink,thick,->] (1.1,2.8)--(3.5,2.8);\draw[Ink,thick] (3.5,2.8)--(5.5,2.8)--(5.5,1.1);
+\draw[Accent,thick] (1.1,2.8)--(1.1,1.1)--(5.5,1.1);\draw[Accent,thick,->] (2.8,1.1)--(3.8,1.1);
+\draw[Muted,thick,dashed,->] (1.1,2.8)--(5.5,1.1);
+\foreach \x/\y/\n in {1.1/2.8/I,5.5/1.1/F}{\node[mtpoint] at (\x,\y){};\node[above right] at (\x,\y){\n};}
+\node[above] at (3.3,2.8) {high-pressure path};\node[below] at (3.3,1.1) {low-pressure path};
+\draw[mtaux] (1.1,0) node[below]{$V_i$}--(1.1,1.1);\draw[mtaux] (5.5,0) node[below]{$V_f$}--(5.5,1.1);
+\end{tikzpicture}
+\caption{Three quasistatic paths connect the same states. The area under each $p$--$V$ path is the magnitude of expansion work, and vertical (isochoric) segments contribute no boundary work.}\label{fig:pathwork}
+\end{figure}
+For the three paths in Fig.~\ref{fig:pathwork}, let the initial and final pressures be $p_i>p_f$ and $\Delta V=V_f-V_i>0$. The high-pressure route gives $W=-p_i\Delta V$, the low-pressure route $W=-p_f\Delta V$, and the straight-line route $W=-\frac12(p_i+p_f)\Delta V$. All have the same $\Delta U$, so the heat transfers must differ. This is a geometric proof of path dependence.
+\section{Generalized work modes}\label{sec:1-7}\index{Generalized work modes}
+The pressure-volume term is only one possible mechanism of work. The course generalizes mechanical work to the product of a generalized force and an infinitesimal displacement, with the sign chosen to represent work done on the system.
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule System & Work term & Conjugate quantities \\\midrule
+Hydrostatic & $-p\dd V$ & pressure (Pa), volume ($\mathrm{m^3}$)\\
+Stirrer & $\tau\dd\theta$ & torque (N m), angle (rad)\\
+Wire & $F\dd L$ & applied tension (N), length (m)\\
+Surface & $\Gamma\dd A$ & surface tension (N/m), area ($\mathrm{m^2}$)\\
+Electrochemical cell & $\phi\dd Z$ & EMF (V), transferred charge (C)\\
+Dielectric & $E\dd\rho$ & electric field (V/m), total polarization (C m)\\
+Magnetic rod & $\mu_0H\dd M'$ & field (A/m), total moment ($\mathrm{A\,m^2}$)\\\bottomrule
+\end{tabularx}\caption{Course work terms for scalar, aligned fields and reversible displacements, unless explicitly used as actual external work (e.g. stirring).}\label{tab:work}
+\end{table}
+Each product has units of joules. In field problems $\rho=PV$ is total electric dipole moment (not mass density in this context); $M'=MV$ is total magnetic moment. For vectors use the dot product. The field-energy convention must stay consistent throughout the calculation. In a surface film the area in the work term is the total area of the interfaces, so a two-sided soap film needs twice the projected area.
+\begin{pitfall}{Do not invent a minus sign}
+Pressure contributes $-p\dd V$ because compression transfers positive work to the material. Applied tensile force contributes $+F\dd L$ because stretching it requires positive work. The elastic restoring force is directed opposite to the extension; it is not the positive applied tension in the thermodynamic differential.
+\end{pitfall}
+\section{First-law energy balances}\label{sec:1-8}\index{First-law energy balances}
+For a closed, stationary system, Eq.~\eqref{eq:firstlaw} is valid whether a process is reversible or irreversible. If the whole system has appreciable bulk kinetic or gravitational potential energy changes, use the total energy balance including those terms. For an open system, energy carried by matter crossing the boundary must also be included; the closed-system expression alone is insufficient.
+\begin{recipe}{First-law calculation}
+\begin{enumerate}
+\item Draw the boundary and identify the initial and final states. List every allowed energy transfer.
+\item Write the actual work terms, using external forces for irreversible boundary work. Apply constraints such as $Q=0$ or $\dd V=0$.
+\item Use the equations of state to determine the final temperature, volume or other missing coordinate.
+\item Calculate $\Delta U$ from state functions, $W$ by integrating along the actual path, and $Q=\Delta U-W$.
+\item Verify signs, units, and energy conservation. If a problem asks for work delivered, report $W_{\rm out}=-W$ and specify the convention.
+\end{enumerate}
+\end{recipe}
+\begin{workedexample}{Three expansion paths (HW1 Q5, selected parts)}
+One mole obeys $pV=cT$, $U=AT$, with initial $p_i=1\,\mathrm{atm}$, $V_i=22.4\,\mathrm{dm^3}$, $T_i=273\,\mathrm K$, $U_i=3404.58\,\mathrm J$. The final volume is $2V_i$. In SI units,
+\[p_iV_i=(101325)(0.0224)=2269.68\,\mathrm J,\quad A=3404.58/273\,\mathrm{J/K}.\]
+\textbf{Isobaric:} $T_f=2T_i$, so $\Delta U=3404.58\,\mathrm J$ and
+\[W=-p_i(V_f-V_i)=-2269.68\,\mathrm J,\quad Q=5674.26\,\mathrm J.\]
+\textbf{Isothermal:} $\Delta U=0$, $p=cT_i/V$, and
+\[W=-p_iV_i\ln2=-1573.22\,\mathrm J,\quad Q=1573.22\,\mathrm J.\]
+Both paths require positive heat transfer, so neither specified quasistatic expansion can occur adiabatically with these endpoints and only $pV$ work.
+
+\textbf{Insulated free expansion into vacuum:} $Q=0$ and $p_{\rm ext}=0$, so $W=0$, $\Delta U=0$ and $T_f=T_i$. This final state has the same $T,V$ as the isothermal expansion but different energy-transfer history. Its entropy increases, as we will calculate in Chapter 5. No first-law argument requires the actual process to be quasistatic.
+\end{workedexample}
+\begin{workedexample}{A closed cycle (HW1 Q7a--b)}
+For $U=\frac52pV+U_0$, take A: $(0.01\,\mathrm{m^3},0.2\,\mathrm{MPa})$, B: $(0.03,0.2)$, C: $(0.01,0.5)$, with linear paths. In kJ, $pV$ at A, B, C is 2, 6, 5, respectively. Hence $\Delta U_{AB}=10$, $\Delta U_{BC}=-2.5$, $\Delta U_{CA}=-7.5$. The work is the negative signed area under each path:
+\[W_{AB}=-4,\quad W_{BC}=-\tfrac12(200+500)(-0.02)=7,\quad W_{CA}=0\quad\mathrm{kJ}.\]
+From $Q=\Delta U-W$, $Q_{AB}=14$, $Q_{BC}=-9.5$, $Q_{CA}=-7.5\,\mathrm{kJ}$. The sum $Q=-3\,\mathrm{kJ}$ cancels $W=3\,\mathrm{kJ}$, consistent with $\Delta U_{\rm cycle}=0$. The cycle is counterclockwise and consumes net work.
+\end{workedexample}
+\begin{recap}{Chapter 1}
+Choose the system before applying conservation. State functions depend only on endpoints, whereas heat and work depend on the process. In the work-on-system convention, $\Delta U=Q+W$ and expansion against positive external pressure gives negative work. An adiabatic wall blocks heat, not necessarily work or matter. Generalized work is the product of a conjugate force and displacement.
+\end{recap}
+\begin{checkpoint}{Test your understanding}
+\begin{enumerate}\item An insulated piston-cylinder is compressed. Is the system isolated? What is the sign of $W$?\item Why can two paths with the same endpoints have different heat transfers?\item Why is the work of a free expansion zero even when the gas initially has nonzero pressure?\end{enumerate}
+\end{checkpoint}
+\sources{Further practice: HW1 Q2, Q5f, Q7c--d; HW3 Q9; 2024 M1 Q2 (energy accounting). Full remaining problem solutions belong in Volume II.}

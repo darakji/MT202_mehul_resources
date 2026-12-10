@@ -1,0 +1,116 @@
+\chapter{Homework 6: Legendre and Maxwell}
+\sources{MT202\_Homework6.pdf, pp. 1--2. Volume I, Chapters 8--9.}
+\section{Q1. Three independent local material responses}
+For a simple compressible single-phase closed system of fixed composition, use $T,p$ as independent variables. The Gibbs differential is $\dd G=-S\dd T+V\dd p$. The symmetric Hessian of $G(T,p)$ has three independent entries, since $G_{Tp}=G_{pT}$:
+\[C_p=-T G_{TT},\quad \kappa_T=-\frac{G_{pp}}V,\quad \alpha_V=\frac{G_{Tp}}V.\]
+Consequently
+\[\dd V=V\alpha_V\dd T-V\kappa_T\dd p,\qquad \dd S=\frac{C_p}{T}\dd T-V\alpha_V\dd p.\]
+The second equation follows from the Maxwell relation $S_p=-V_T$ at fixed $T$ or $p$, respectively. These two differentials generate the other response coefficients by changing the held-fixed variable.
+
+For example at fixed $V$, $\dd p=(\alpha_V/\kappa_T)\dd T$, and hence
+\[\boxed{C_V=C_p-\frac{TV\alpha_V^2}{\kappa_T}}.\]
+At fixed $S$, $\dd T=(TV\alpha_V/C_p)\dd p$, giving
+\[\boxed{\kappa_S=\kappa_T-\frac{TV\alpha_V^2}{C_p}=\kappa_T\frac{C_V}{C_p}}.\]
+The other derivative often needed is $(\partial p/\partial T)_V=\alpha_V/\kappa_T$. For instance,
+\[\left(\frac{\partial U}{\partial V}\right)_T=T\frac{\alpha_V}{\kappa_T}-p.\]
+Thus $C_p,\kappa_T,\alpha_V$ suffice to reconstruct the local second-derivative responses, given the state values and nonsingular coordinates. This does not mean all thermodynamic information is contained in three numerical constants: reference energies, state values and functional dependence are also required. Additional composition or generalized-work variables give additional responses.
+\section{Q2. Joule--Thomson expansion of an ideal gas}
+A steady insulated throttle with negligible changes of kinetic and potential energy and no shaft work satisfies $\dd H=0$ between equilibrium states along the isenthalp. Use the requested variable elimination:
+\[\dd T=\pd TH{p,N}\dd H+\pd Tp{H,N}\dd p.\]
+Since $\dd H=T\dd S+V\dd p$ at fixed $N$, substitution of the entropy differential from Q1 yields
+\[\dd H=C_p\dd T+V(1-T\alpha_V)\dd p.\]
+Rearrange to obtain
+\[\dd T=\frac{\dd H}{C_p}+\frac{V(T\alpha_V-1)}{C_p}\dd p,\quad \boxed{\mu_{JT}=\pd Tp H=\frac{V(T\alpha_V-1)}{C_p}}.\]
+For an ideal gas $V=NRT/p$, so $\alpha_V=1/T$, and $\mu_{JT}=0$. Therefore $\boxed{T_f=T_i}$ for an ideal-gas throttle. Enthalpy depends on temperature alone for a fixed amount of ideal gas, so this holds for a finite pressure drop as well. The process is irreversible: $\Delta S=NR\ln(p_i/p_f)>0$ for $p_f<p_i$.
+\section{Q3. Pressure dependence of expansivity}
+The exact differential of logarithmic volumetric strain is
+\[\dd\ln(V/V_*)=\frac{\dd V}{V}=\alpha_V\dd T-\kappa_T\dd p.\]
+For a smooth single-phase EOS at fixed composition, equality of mixed derivatives gives
+\begin{align*}\frac{\partial}{\partial p}\left[\pd{\ln V}{T}p\right]_T&=\frac{\partial}{\partial T}\left[\pd{\ln V}p T\right]_p,\\
+&\boxed{\pd{\alpha_V}p T=-\pd{\kappa_T}T p}.
+\end{align*}
+The minus sign comes from the conventional positive compressibility. Both sides have units $\mathrm{Pa^{-1}K^{-1}}$. No assumption that either coefficient is constant is required.
+\section{Q4. Reversible heat in different coordinates}
+For reversible heat transfer $\delta Q_{\rm rev}=T\dd S$. From $S=S(T,p)$,
+\[\dd S=\pd ST p\dd T+\pd Sp T\dd p.\]
+Use $C_p=T(\partial S/\partial T)_p$ and the Maxwell relation from $\dd G=-S\dd T+V\dd p$:
+\[\pd Sp T=-\pd VT p=-V\alpha_V.\]
+Then
+\[\boxed{\delta Q_{\rm rev}=C_p\dd T-TV\alpha_V\dd p}.\]
+For a finite reversible path, integrate the right side along the specified path. It is not generally an exact differential.
+
+\textbf{(a) In $T,V$ variables:} eliminate $\dd p$ using
+\[\dd p=\frac{\alpha_V}{\kappa_T}\dd T-\frac{1}{V\kappa_T}\dd V.\]
+Substitution gives
+\begin{align*}\delta Q_{\rm rev}&=\left(C_p-\frac{TV\alpha_V^2}{\kappa_T}\right)\dd T+\frac{T\alpha_V}{\kappa_T}\dd V\\
+&=\boxed{C_V\dd T+\frac{T\alpha_V}{\kappa_T}\dd V}.
+\end{align*}
+Alternatively $\dd F=-S\dd T-p\dd V$ gives $S_V|_T=p_T|_V=\alpha_V/\kappa_T$. The result uses total $C_p,C_V,V$ or consistently molar $c_p,c_V,v$.
+\section{Q5. Reversible isothermal compression of copper}
+Given $m=0.5\,\mathrm{kg}$, $\rho_m=8.96\times10^3\,\mathrm{kg/m^3}$, $T=298\,\mathrm K$, $p_i=0$, $p_f=5000\,\mathrm{atm}$, $\kappa_T=6.18\times10^{-12}\,\mathrm{Pa^{-1}}$. The handout prints $\alpha_V=4.95\times10^{5}\,\mathrm{K^{-1}}$ and $c_p=385\,\mathrm{J/(kg\,K)}$. The expansivity appears to lack a minus sign; the physically intended calculation below assumes $4.95\times10^{-5}\,\mathrm{K^{-1}}$. The literal result is given separately.
+
+\textbf{State change:}
+\[V_i=\frac{0.5}{8960}=5.58036\times10^{-5}\,\mathrm{m^3},\quad p_f=5000(101325)=5.06625\times10^8\,\mathrm{Pa}.\]
+Because $\dd T=0$, $\dd V=-V\kappa_T\dd p$. If $\kappa_T$ is constant, $V(p)=V_i\exp(-\kappa_Tp)$. The fractional compression is $1-e^{-0.00313094}=0.003126$, or about $0.313\%$.
+
+\textbf{Course small-strain approximation:} set $V\simeq V_i$ in the integrands. From Q4 and reversible pressure work,
+\begin{align*}Q&=-T\alpha_V V_i\int_0^{p_f}\dd p\\
+&=-(298)(4.95\times10^{-5})(5.58036\times10^{-5})(5.06625\times10^8)\\
+&=\boxed{-417.03\,\mathrm J},\\
+W_{\rm on}&=\int_0^{p_f}p\kappa_T V_i\dd p=\frac12\kappa_T V_i p_f^2\\
+&=\boxed{+44.26\,\mathrm J},\\
+\Delta U&=Q+W_{\rm on}=\boxed{-372.77\,\mathrm J}.
+\end{align*}
+The solid releases heat despite receiving work. The specific heat does not enter because $\dd T=0$.
+
+\textbf{Exact constant-coefficient model:} retaining the exponential volume,
+\begin{align*}Q&=-\frac{T\alpha_VV_i}{\kappa_T}(1-e^{-\kappa_Tp_f})=-416.38\,\mathrm J,\\
+W_{\rm on}&=\frac{V_i}{\kappa_T}[1-(1+\kappa_Tp_f)e^{-\kappa_Tp_f}]=44.17\,\mathrm J,\\
+\Delta U&=-372.21\,\mathrm J.
+\end{align*}
+Using the printed positive exponent literally multiplies $Q$ by $10^{10}$, yielding about $-4.17\times10^{12}\,\mathrm J$ in the small-strain model, while $W$ is unchanged. Such an expansivity is not a physically credible copper property. It would also imply $C_V=C_p-TV\alpha_V^2/\kappa_T<0$, contradicting stability in this model. The corrected-exponent answer is conditional on the apparent typo.
+\section{Q6. Joule coefficient}
+In adiabatic free expansion into vacuum, $Q=W=0$, so $\Delta U=0$. For a fixed amount of a simple gas,
+\[\dd U=T\dd S-p\dd V=C_V\dd T+\left[T\pd pT V-p\right]\dd V.\]
+Set $\dd U=0$ and solve:
+\[\boxed{\eta_J=\pd TV U=\frac{p-T(\partial p/\partial T)_V}{C_V}=\frac{p-T\alpha_V/\kappa_T}{C_V}}.\]
+To express entirely in the three local responses and state variables, substitute $C_V=C_p-TV\alpha_V^2/\kappa_T$. The units are $\mathrm{K/m^3}$ for total $V,C_V$. For an ideal gas, $(\partial p/\partial T)_V=p/T$, so $\eta_J=0$. A negative coefficient implies cooling for a small increase in volume along a constant-$U$ path. This is not the Joule--Thomson coefficient, whose fixed variable is $H$.
+\section{Q7. Two van der Waals expansions}
+Given $V_i=1\,\mathrm L=10^{-3}\,\mathrm{m^3}$, $V_f=2\,\mathrm L$, $T=298\,\mathrm K$, $a^{\rm gas}=0$, $b^{\rm gas}=40\times10^{-6}\,\mathrm{m^3}$, $p_{\rm ext}=10\,\mathrm{atm}=1.01325\times10^6\,\mathrm{Pa}$. The units and superscript on $b^{\rm gas}$ indicate a total excluded volume, denoted $B$ here. The EOS becomes $p=NRT/(V-B)$. If a molar parameter is intended instead, replace $B$ by $Nb$ throughout.
+
+\textbf{(i) Quasi-static reversible isothermal expansion:}
+\begin{align*}W_{\rm out,rev}&=\int_{V_i}^{V_f}p\dd V=NRT\ln\frac{V_f-B}{V_i-B}\\
+&=N(8.314)(298)\ln\frac{0.002-0.00004}{0.001-0.00004}\\
+&=\boxed{1768.41\,(N/1\,\mathrm{mol})\,\mathrm J}.
+\end{align*}
+\textbf{(ii) Constant external pressure:}
+\[W_{\rm out,ext}=p_{\rm ext}(V_f-V_i)=1.01325\times10^6(10^{-3})=\boxed{1013.25\,\mathrm J}.\]
+The work on the gas is the negative of these quantities. Because $a=0$, the internal energy depends only on $T$ (Q8), so $\Delta U=0$ and $Q=W_{\rm out}$ in each isothermal process, under the assumption of only pressure work.
+
+\textbf{Amount ambiguity:} $N$ is not printed. For an assumed one mole, the reversible work is $1768.41\,\mathrm J$; at $V_f$ the internal pressure would be $12.475\,\mathrm{atm}$, not $10\,\mathrm{atm}$. This endpoint would require a mechanical stop or a different constraint. If the intended final state is freely equilibrated with the external pressure, then
+\begin{align*}N&=\frac{p_{\rm ext}(V_f-B)}{RT}=\frac{(1.01325\times10^6)(0.00196)}{(8.314)(298)}\\
+&=0.80158\,\mathrm{mol},\\
+W_{\rm out,rev}&\simeq1417.5\,\mathrm J,\qquad W_{\rm out,ext}=1013.25\,\mathrm J.
+\end{align*}
+The final-equilibrium assumption is an extra condition, not explicitly given. In that case the reversible path lies above the constant-pressure path until the shared endpoint. The difference is the work lost by expansion across a finite pressure imbalance. Slow motion does not by itself make this constant-external-pressure process reversible.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mtplot,width=.78\linewidth,height=5.7cm,xlabel={$V$ (L)},ylabel={$p$ (atm)},xmin=.91,xmax=2.13,ymin=0,ymax=23,legend pos=north east]
+\addplot[fill=Accent!20,draw=none,forget plot] coordinates {(1.0000000,20.4166667) (1.0166667,20.0682594) (1.0333333,19.7315436) (1.0500000,19.4059406) (1.0666667,19.0909091) (1.0833333,18.7859425) (1.1000000,18.4905660) (1.1166667,18.2043344) (1.1333333,17.9268293) (1.1500000,17.6576577) (1.1666667,17.3964497) (1.1833333,17.1428571) (1.2000000,16.8965517) (1.2166667,16.6572238) (1.2333333,16.4245810) (1.2500000,16.1983471) (1.2666667,15.9782609) (1.2833333,15.7640751) (1.3000000,15.5555556) (1.3166667,15.3524804) (1.3333333,15.1546392) (1.3500000,14.9618321) (1.3666667,14.7738693) (1.3833333,14.5905707) (1.4000000,14.4117647) (1.4166667,14.2372881) (1.4333333,14.0669856) (1.4500000,13.9007092) (1.4666667,13.7383178) (1.4833333,13.5796767) (1.5000000,13.4246575) (1.5166667,13.2731377) (1.5333333,13.1250000) (1.5500000,12.9801325) (1.5666667,12.8384279) (1.5833333,12.6997840) (1.6000000,12.5641026) (1.6166667,12.4312896) (1.6333333,12.3012552) (1.6500000,12.1739130) (1.6666667,12.0491803) (1.6833333,11.9269777) (1.7000000,11.8072289) (1.7166667,11.6898608) (1.7333333,11.5748031) (1.7500000,11.4619883) (1.7666667,11.3513514) (1.7833333,11.2428298) (1.8000000,11.1363636) (1.8166667,11.0318949) (1.8333333,10.9293680) (1.8500000,10.8287293) (1.8666667,10.7299270) (1.8833333,10.6329114) (1.9000000,10.5376344) (1.9166667,10.4440497) (1.9333333,10.3521127) (1.9500000,10.2617801) (1.9666667,10.1730104) (1.9833333,10.0857633) (2.0000000,10.0000000) (2,10) (1,10)}\closedcycle;
+\addplot[Accent,very thick,domain=1:2,samples=60]{19.6/(x-.04)};\addlegendentry{$p_{\rm rev}$}
+\addplot[Ink,thick,dashed,domain=1:2]{10};\addlegendentry{$p_{\rm ext}$}
+\addplot[only marks,mark=*,Ink,forget plot] coordinates {(1,20.4166667) (2,10)};
+\node[above right,font=\small] at (axis cs:1,20.4166667) {$i$};\node[below right,font=\small] at (axis cs:2,10) {$f$};
+\node[font=\small,align=center] at (axis cs:1.32,12.25) {Lost work};
+\end{axis}\end{tikzpicture}
+\caption{Conditional final-equilibrium model. The dashed line is the external pressure used in the work integral, not a series of equilibrium gas states. Shaded area is the difference in delivered work.}
+\end{figure}
+\section{Q8. Caloric EOS of a van der Waals gas}
+At fixed $N$, the general van der Waals EOS is
+\[p=\frac{NRT}{V-Nb}-\frac{aN^2}{V^2}.\]
+Using the energy identity derived in Q6,
+\begin{align*}\pd UV T&=T\pd pT V-p\\
+&=\frac{NRT}{V-Nb}-\left(\frac{NRT}{V-Nb}-\frac{aN^2}{V^2}\right)\\
+&=\frac{aN^2}{V^2}.
+\end{align*}
+Integrating with respect to $V$ at fixed $T$ gives $U=U_0(T)-aN^2/V$. Hence when $a=0$, $\boxed{(\partial U/\partial V)_T=0}$ even for $b>0$. Yes, the second (caloric) ideal-gas EOS can hold even though the thermal EOS differs from $pV=NRT$: excluded volume changes the pressure but introduces no temperature-independent attractive energy in this model. The Joule coefficient vanishes but the Joule--Thomson coefficient need not. Indeed for $a=0$, $H=U_0(T)+NRT+pNb$, and $(\partial T/\partial p)_H=-Nb/C_p$.

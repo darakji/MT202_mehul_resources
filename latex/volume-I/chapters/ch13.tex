@@ -1,0 +1,85 @@
+\chapter{Generalized Phase Equilibria and Response Functions}\label{ch:13}
+\sources{Lecture 19 pp. 14--16; Lecture 21 pp. 2--14 and transcript L21; HW7 Q6; HW8 Q8; HW10 Q1.}
+\chapterintro{A magnetic field, electric field or mechanical load changes the relative Gibbs energies of competing phases. The same Legendre-transform and coexistence logic used for pressure predicts these changes without introducing a separate theory for every material.}
+\section{Magnetic work and field convention}\label{sec:13-1}\index{Magnetic work and field convention}
+In the course's convention, for a collinear magnetic system $H'=\mu_0H$ (tesla) and $M'$ is the total magnetic moment (A m$^2$ or J/T). If $M$ is magnetization per unit volume, $M'=MV$. At fixed composition,
+\begin{align}\dd U&=T\dd S-p\dd V+H'\dd M',\\G_m&=U-TS+pV-H'M',\\\dd G_m&=-S\dd T+V\dd p-M'\dd H'.\label{eq:magpot}
+\end{align}
+For a rod in which volume work can be neglected, omit $pV$. The notation $G_m$ denotes the field-transformed potential (called $G$ in class); at specified $T,p,H'$ it is this potential that is minimized. If $M'$ is fixed instead, do not subtract $H'M'$. Magnetic work conventions differ across texts, especially in how field energy is included, so do not combine different conventions in a single derivation.
+\section{Ferromagnetic/paramagnetic toy model}\label{sec:13-2}\index{Ferromagnetic/paramagnetic toy model}
+Lecture 21 illustrates the competition between magnetic ordering energy and configurational entropy using a manganese-containing material. In an ordered ferromagnetic phase, assume all $N_{\rm ion}$ magnetic moments point in the same direction. In the paramagnetic phase, assume two independent, equally probable orientations for each ion. Ignoring a finite global orientation degeneracy of the ordered phase,
+\begin{align}\Omega_{\rm FM}&\simeq1,\qquad \Omega_{\rm PM}=2^{N_{\rm ion}},\\\Delta S&=k_B\ln\frac{\Omega_{\rm PM}}{\Omega_{\rm FM}}=N_{\rm ion}k_B\ln2.\end{align}
+The entropy difference is $k_B\ln2$ per magnetic ion, or $R\ln2$ per mole of magnetic ions. Vibrational, electronic and other entropy differences are neglected in this model. The PM moment averages to zero at zero field; the FM moment in the selected aligned state is taken as $N_{\rm ion}m$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[rounded corners,Rule,fill=Wash](0,0)rectangle(5,2.8);\draw[rounded corners,Rule,fill=Wash](6,0)rectangle(11,2.8);
+\foreach \x in{.7,1.9,3.1,4.3}{\foreach \y in{.6,1.8}{\draw[mtaxis,thick](\x,\y-.28)--(\x,\y+.38);}}
+\foreach \x/\y/\d in{6.7/.6/1,7.9/.6/-1,9.1/.6/-1,10.3/.6/1,6.7/1.8/-1,7.9/1.8/1,9.1/1.8/1,10.3/1.8/-1}{\draw[mtaxis,thick](\x,{\y-.28*\d})--(\x,{\y+.38*\d});}
+\node[below]at(2.5,0){Ordered FM};\node[below]at(8.5,0){Disordered PM};\end{tikzpicture}\caption{Two-orientation classroom model. The right panel is only one of many possible PM configurations. The entropy comes from counting configurations, not from the net moment alone.}\end{figure}
+\section{Phase-boundary shift under field}\label{sec:13-3}\index{Phase-boundary shift under field}
+Suppose the transition is first order and occurs at common $T,p,H'$. Use molar $g_m$ (or total $G_m$ for equal amounts). At fixed $p$, along the boundary,
+\begin{align}-s^\alpha\dd T-m^\alpha\dd H'&=-s^\beta\dd T-m^\beta\dd H',\\\Delta s\dd T+\Delta m\dd H'&=0,\\\boxed{\frac{\dd T_c}{\dd H'}=-\frac{\Delta m}{\Delta s}.}\label{eq:magclap}\end{align}
+For the FM-to-PM transition, $\Delta m=m_{\rm PM}-m_{\rm FM}<0$ and $\Delta s>0$, so the slope is positive. The field lowers the free energy of the larger-moment phase more strongly. The formula predicts the local shift of a first-order boundary; a conventional continuous Curie transition in a finite conjugate field need not remain a sharp coexistence boundary.
+\begin{workedexample}{Lecture 21: numerical magnetic slope}
+Take $m_{\rm FM}=4\mu_B$ per magnetic ion and $m_{\rm PM}\simeq0$. Using consistent per-ion units,
+\begin{align*}\Delta M'&=-N_{\rm ion}(4\mu_B),\\\Delta S&=N_{\rm ion}k_B\ln2,\\\frac{\dd T_c}{\dd H'}&=\frac{4\mu_B}{k_B\ln2}\\&=\frac{4(9.274\times10^{-24}\,\mathrm{J/T})}{(1.380649\times10^{-23}\,\mathrm{J/K})\ln2}\\&\simeq3.88\,\mathrm{K/T}.\end{align*}
+The lecture (L21 pp. 4--5) uses the rough approximation $\mu_B\sim10^{-5}$ eV/T and reports 0.66 K/T. The correct conversion is $\mu_B\simeq5.788\times10^{-5}$ eV/T, so 3.88 K/T is the numerical result of the stated toy model. It is not a measured slope for a real manganite. The number of ions cancels; do not multiply only one of the numerator or denominator by Avogadro's constant.\end{workedexample}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+\draw[mtaxis](0,0)--(5.7,0)node[right]{$T$};\draw[mtaxis](0,0)--(0,4)node[above]{$g_m$};\draw[mtcurve](.4,3.3)--(5.2,2.1)node[right]{FM};\draw[mtcurve](.4,4)--(5.2,.4)node[right]{PM};\draw[mtaux](.4,2.7)--(5.2,1.5);\draw[mtaux](1.8,0)node[below]{$T_c(0)$}--(1.8,2.95);\draw[mtaux](3,0)node[below]{$T_c(H')$}--(3,2.05);\node at(2.2,.8){$H'>0$};
+\begin{scope}[xshift=7.5cm]\draw[mtaxis](0,0)--(5,0)node[right]{$H'$};\draw[mtaxis](0,0)--(0,4)node[above]{$T$};\draw[mtcurve](0,1.7)node[left]{$T_c(0)$}--(4.6,3);\node at(2.4,3.4){PM};\node at(3.4,1.2){FM};\end{scope}\end{tikzpicture}\caption{Field lowers the FM branch relative to PM in the toy model (left, dashed FM at positive field), shifting the first-order boundary upward in temperature (right). Schematic, with PM field response neglected.}\end{figure}
+\begin{pitfall}{Magnetoresistance is a separate response}
+Lecture 21 discusses manganites such as La$_{1-x}$Sr$_x$MnO$_3$ and the connection between magnetic order and electrical resistivity. In its qualitative picture, aligned magnetic moments facilitate electron hopping; disordered moments impede it. A field that changes magnetic order can therefore change resistivity (magnetoresistance). This is a transport effect and is not itself a second derivative of the equilibrium Gibbs energy. The sign and magnitude of the actual response are material-dependent.
+\end{pitfall}
+\section{Mechanical tension and stress}\label{sec:13-4}\index{Mechanical tension and stress}
+For a wire with tensile force $F_{\rm tens}$ and length $L$, neglect hydrostatic volume changes. The generalized Gibbs potential is
+\begin{align}\dd U&=T\dd S+F_{\rm tens}\dd L+H'\dd M',\\G_*&=U-TS-F_{\rm tens}L-H'M',\\\dd G_*&=-S\dd T-L\dd F_{\rm tens}-M'\dd H'.\end{align}
+At fixed field, phase equality gives $\Delta S\dd T+\Delta L\dd F_{\rm tens}=0$ and
+\[\boxed{\frac{\dd T_c}{\dd F_{\rm tens}}=-\frac{\Delta L}{\Delta S}.}\]
+For a high-temperature phase with higher entropy and shorter length, tension favors the longer, low-temperature phase and increases $T_c$. If the high-temperature phase is longer, the direction reverses. Comparing phases requires equal amounts; using lengths of specimens with different sizes is meaningless. For stress-controlled loading, the conjugate displacement is strain times a suitable reference volume in the small-strain approximation. Do not replace force by stress without transforming the conjugate coordinate.
+\begin{workedexample}{An illustrative tensile shift}
+Two equal-size phase specimens have $L^\alpha=0.1002$ m, $L^\beta=0.1000$ m and $S^\beta-S^\alpha=0.020$ J/K. With $\Delta L=-2\times10^{-4}$ m, $\dd T_c/\dd F_{\rm tens}=0.010$ K/N. A 100 N increase gives a local linear shift of about 1 K if the discontinuities remain constant. This is a constructed example, not material data.\end{workedexample}
+\section{Multiple generalized forces}\label{sec:13-5}\index{Multiple generalized forces}
+For $\dd U=T\dd S-p\dd V+\sum_jY_j\dd X_j$ at fixed amounts, transform all coordinates whose conjugate intensive variables are controlled:
+\[G_*=U-TS+pV-\sum_jY_jX_j,\qquad \dd G_*=-S\dd T+V\dd p-\sum_jX_j\dd Y_j.\]
+For two phases at coexistence, on a molar basis,
+\begin{equation}\boxed{-\Delta s\dd T+\Delta v\dd p-\sum_j\Delta x_j\dd Y_j=0.}\label{eq:generalclap}\end{equation}
+For a dielectric with $+E\dd\mathcal P$ work, $\mathcal P$ is total polarization and the transformed potential contains $-E\mathcal P$. At fixed $p$, $\dd T_c/\dd E=-\Delta\mathcal P/\Delta S$. The generalized latent heat for a reversible transition at fixed controls is $T\Delta S=\Delta(U+pV-\sum_jY_jX_j)$; it need not equal the ordinary $\Delta H$ if a generalized work coordinate changes at nonzero force.
+\begin{recipe}{Generalized coexistence problems}\begin{enumerate}\item Write the first-law work terms with their signs and identify what is controlled.\item Legendre-transform to the potential whose natural variables are those controls.\item Equate the molar potentials of the phases, then their differentials along coexistence.\item Hold all unchanged controls fixed; solve for the requested derivative.\item Normalize every phase difference consistently and check the physical sign.\end{enumerate}\end{recipe}
+\section{Generalized property matrix}\label{sec:13-6}\index{Generalized property matrix}
+The lecture organizes the independent material properties of a bulk magnetic system as second derivatives of $G_m(T,p,H')$ at fixed amounts. The first derivatives are $-S,V,-M'$. Define the six response coefficients
+\begin{align*}
+C_{p,H'}&=T\pd{S}{T}{p,H'},&\alpha_{V,H'}&=\frac1V\pd{V}{T}{p,H'},\\
+\kappa_{T,H'}&=-\frac1V\pd{V}{p}{T,H'},&\chi_{T,p}&=\frac1V\pd{M'}{H'}{T,p},\\
+\beta_{p,H'}&=\pd{M'}{T}{p,H'},&\gamma_{T,p}&=\frac1V\pd{V}{H'}{T,p}.
+\end{align*}
+Here $\gamma$ is a volume magnetostriction coefficient, and $\chi$ is defined with respect to $H'$ rather than $H$; use the course normalization carefully. Mixed partials give
+\begin{align}\pd{S}{p}{T,H'}&=-V\alpha_{V,H'},\\\pd{S}{H'}{T,p}&=\beta_{p,H'},\\\pd{M'}{p}{T,H'}&=-V\gamma_{T,p}.
+\end{align}
+The property matrix, the Hessian of $G_m$, is therefore
+\begin{equation}
+\boxed{\begin{pmatrix}
+-C_{p,H'}/T & V\alpha_{V,H'} & -\beta_{p,H'}\\
+V\alpha_{V,H'}&-V\kappa_{T,H'}&V\gamma_{T,p}\\
+-\beta_{p,H'}&V\gamma_{T,p}&-V\chi_{T,p}
+\end{pmatrix}.}\label{eq:property-matrix}
+\end{equation}
+The ordering of rows and columns is $(T,p,H')$. The six unique entries arise from symmetry, not nine independent measurements. To obtain a Maxwell relation, read the same off-diagonal entry in two ways. For instance, $G_{pH'}=(\partial V/\partial H')_{T,p}=-(\partial M'/\partial p)_{T,H'}$.
+\section{Stability and cross-responses}\label{sec:13-7}\index{Stability and cross-responses}
+Within a stable smooth single phase, the response matrix is negative semidefinite for these intensive controls in the adopted extensive thermodynamic model. Its diagonal entries are nonpositive ($C,\kappa,\chi\ge0$); cross-terms do not have universal signs. For example, ordinary paramagnets often have $\beta<0$, but magnetostriction can have either sign. The two-by-two $(T,H')$ submatrix requires $C_{p,H'}V\chi/T-\beta^2\ge0$ under the stated stability assumptions. Analogous restrictions apply to other principal minors. These constraints do not assert that every off-diagonal response is positive.
+\begin{workedexample}{HW8 Q8: thermal expansion at fixed magnetization}
+At fixed $p$,
+\begin{align*}\dd M'&=\beta_{p,H'}\dd T+V\chi_{T,p}\dd H',\\\dd V&=V\alpha_{V,H'}\dd T+V\gamma_{T,p}\dd H'.\end{align*}
+Impose $\dd M'=0$ to get $(\partial H'/\partial T)_{p,M'}=-\beta/(V\chi)$. Substitution into the volume differential gives
+\[\boxed{\alpha_{V,M'}=\alpha_{V,H'}-\frac{\gamma\beta}{V\chi}.}\]
+Equivalently $\alpha_{V,H'}=\alpha_{V,M'}+\gamma\beta/(V\chi)$. For $\chi>0$, $\gamma>0$ and $\beta<0$, fixed-moment expansion is larger than fixed-field expansion; reversing a cross-response can reverse this ordering. A nearly zero fixed-field expansion is possible if the two contributions cancel, as in the qualitative magnetovolume interpretation of low-expansion alloys. The cited Handout 3 is not separately available in the archive used here; no specific material data from it are assumed.\end{workedexample}
+\begin{workedexample}{HW7 Q6: reversible adiabatic magnetization}
+For a magnetic system with $\dd G_*=-S\dd T-M'\dd H'$, use the Maxwell relation $(\partial S/\partial H')_T=(\partial M'/\partial T)_{H'}$. With $M'=C_c H'/T$, $C_c>0$ (the HW7 symbol; Lecture 7 calls this constant $\xi$),
+\begin{align*}\dd S&=\frac{C_{H'}}T\dd T-\frac{C_cH'}{T^2}\dd H',\\\left.\frac{\dd T}{\dd H'}\right|_S&=\frac{C_cH'}{TC_{H'}}.\end{align*}
+For positive field and heat capacity, increasing $H'$ increases temperature during reversible adiabatic magnetization. Adiabatic demagnetization lowers temperature under the same assumptions. Other work coordinates are fixed. The heat capacity is not assumed constant unless needed for a separate integration.\end{workedexample}
+\section{Generalized phase rule preview}\label{sec:13-8}\index{Generalized phase rule preview}
+With $C$ independent components, $P$ phases and common controls $(T,p,H')$, each phase has $C-1$ independent composition coordinates. Before coexistence equalities there are $3+P(C-1)$ intensive variables. Equality of each component chemical potential between phases imposes $C(P-1)$ independent equations in the generic case. Thus the intensive phase-rule count is $F=C-P+3$ with one additional independent field. This extends the familiar $C-P+2$ count, which will be developed in Chapter 16. Specifying independent $T,p$ reduces the count by two.
+\begin{workedexample}{HW10 Q1: three-component, three-phase magnetic system}
+At fixed $T,p$, $C=P=3$ and one common adjustable field is allowed. Then $F=3-3+3-2=1$. If the magnetic field is also specified, $F=0$. The statement assumes independent equilibrium conditions and a single scalar magnetic-field control. Phase fractions are not counted by the intensive phase rule.\end{workedexample}
+\begin{recap}{Generalized thermodynamics}Transform to the actual controls, equate the transformed Gibbs energies and differentiate along coexistence. The property matrix contains six independent second derivatives for $(T,p,H')$. Cross-responses determine how measured coefficients change when the constraint changes.\end{recap}
+\begin{checkpoint}{Chapter 13}\begin{enumerate}\item Why must the entropy and moment differences have the same normalization in the magnetic Clapeyron equation?\item Does tensile force always increase a magnetic transition temperature?\item Which Hessian entry gives both magnetostriction and the pressure response of the magnetic moment?\end{enumerate}\end{checkpoint}

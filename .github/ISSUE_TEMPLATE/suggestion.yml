@@ -1,0 +1,11 @@
+name: Suggest an improvement
+description: Suggest explanations, examples or repository improvements.
+title: "[Suggestion] "
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggestion
+      description: Include affected section and why this helps. Do not attach restricted source files.
+    validations:
+      required: true

@@ -1,0 +1,121 @@
+\chapter{Homework 3: Work and heat}
+\sources{MT202\_Homework3.pdf, pp. 1--3. Volume I, Chapters 2--6 and 9.}
+\section{Q1. Selectively permeable membrane}
+The supplied entropy is
+\[S=S_0+NR\ln\frac{U^{3/2}V}{N^{5/2}}-N_AR\ln x_A-N_BR\ln x_B,\qquad N=N_A+N_B.\]
+$S_0$ is treated as a constant independent of the allowed variations and common reference factors in the logarithms are implicit. Both compartments have $V=5\,\mathrm L=0.005\,\mathrm{m^3}$. The initial mole numbers are $(N_A^1,N_B^1)=(0.5,0.75)$ and $(N_A^2,N_B^2)=(1,0.5)$.
+
+\textbf{Equilibrium conditions.} The membrane allows heat and A to cross, but not B or volume. Therefore $T^1=T^2=T_f$ and $\mu_A^1=\mu_A^2$. Neither $p^1=p^2$ nor $\mu_B^1=\mu_B^2$ is required.
+
+\textbf{Equations of state.} Differentiation gives
+\[\frac1T=\pd{S}{U}{V,N_A,N_B}=\frac{3NR}{2U},\qquad \frac pT=\pd{S}{V}{U,N_A,N_B}=\frac{NR}{V}.\]
+Hence $U=3NRT/2$ and $p=NR T/V$. Conservation of the total internal energy gives
+\[\tfrac32R[1.25(300)+1.50(250)]=\tfrac32R(2.75)T_f,\quad\boxed{T_f=272.727\,\mathrm K}.\]
+For A, $-\mu_A/T=(\partial S/\partial N_A)_{U,V,N_B}$. The derivative of the first logarithmic term is $R[\ln(U^{3/2}V/N^{5/2})-5/2]$, while the derivative of the mixing term is $-R\ln x_A$. Thus
+\begin{align*}
+-\frac{\mu_A}{RT}&=\ln\frac{U^{3/2}V}{N^{5/2}}-\frac52-\ln x_A\\
+&=\ln\left[\left(\frac{3RT}{2}\right)^{3/2}\frac{V}{N_A}\right]-\frac52.
+\end{align*}
+At equal $T$, equality of $\mu_A$ requires $N_A^1/V^1=N_A^2/V^2$. Conservation gives $N_A^1+N_A^2=1.5\,\mathrm{mol}$. Equal volumes therefore imply
+\[\boxed{N_A^1=N_A^2=0.75\,\mathrm{mol}}.\]
+The final total amounts are $N^1=1.50$, $N^2=1.25\,\mathrm{mol}$. So
+\begin{align*}
+p^1&=\frac{1.50(8.314)(272.727)}{0.005}=\boxed{6.8024\times10^5\,\mathrm{Pa}},\\
+p^2&=\frac{1.25(8.314)(272.727)}{0.005}=\boxed{5.6686\times10^5\,\mathrm{Pa}}.
+\end{align*}
+The unequal total pressures arise from the different retained amounts of B. The A partial pressures are equal. The rigid membrane supports the pressure difference.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[Ink,thick] (0,0) rectangle (8,2.15);\draw[Accent,dashed,line width=1.6pt] (4,0)--(4,2.15);
+\node at (2,1.65) {System 1};\node at (6,1.65) {System 2};
+\node at (2,1.15) {$N_B^1=0.75$};\node at (6,1.15) {$N_B^2=0.50$};
+\draw[<->,Accent,thick] (3.25,.7)--(4.75,.7) node[midway,above,fill=white,inner sep=1pt] {A, heat};
+\node at (2,.35) {$N_A^1=0.75$};\node at (6,.35) {$N_A^2=0.75$};
+\node[align=center] at (4,-.55) {fixed equal volumes; B cannot cross};
+\end{tikzpicture}\caption{Equilibrium constraints and final amounts in moles. The dashed membrane represents selective permeability, not a freely movable wall.}
+\end{figure}
+\section{Q2. Movable adiabatic piston with missing initial volumes}
+Given $p_i^1=5\,\mathrm{atm}$, $T_i^1=400\,\mathrm K$, $p_i^2=2\,\mathrm{atm}$, $T_i^2=200\,\mathrm K$. The piston is impermeable and adiabatic. In mechanical equilibrium $p_f^1=p_f^2=p_f$ (neglect piston weight and friction). Temperatures need not be equal under the assumed purely mechanical, adiabatic constraint.
+
+A unique numerical final state cannot be found from the given data. The initial volume ratio and caloric EOS/heat capacities of both gases are unspecified. An ideal-gas thermal EOS does not determine $C_V$.
+
+For a conditional solution, assume constant heat-capacity ratios $\gamma_1,\gamma_2$ and an idealized reversible adiabatic path for each gas. Then
+\[p_i^j(V_i^j)^{\gamma_j}=p_f(V_f^j)^{\gamma_j},\quad V_f^j=V_i^j\left(\frac{p_i^j}{p_f}\right)^{1/\gamma_j}.\]
+The rigid outer container requires $V_f^1+V_f^2=V_i^1+V_i^2$. Define $r=V_i^1/(V_i^1+V_i^2)$; the pressure equation is
+\[\boxed{r(5/p_f)^{1/\gamma_1}+(1-r)(2/p_f)^{1/\gamma_2}=1}\]
+with $p_f$ in atm. For prescribed $r,\gamma_j$, this has a unique root between 2 and 5 atm because the left-hand side decreases continuously with $p_f$. The conditional temperatures are
+\[T_f^1=400(p_f/5)^{(\gamma_1-1)/\gamma_1},\qquad T_f^2=200(p_f/2)^{(\gamma_2-1)/\gamma_2}.\]
+If an external balancing device were used to enforce reversibility, it would in general exchange work with the gas composite; that device is not specified. For a freely released piston, finite initial pressure imbalance drives irreversible motion. The reversible equations need not satisfy energy conservation of the isolated two-gas composite. In that case the correct additional relation is $U_f^1+U_f^2=U_i^1+U_i^2$ (assuming no residual piston energy), but a dissipation/energy-partition model is also needed. The statement ``quasi-statically'' alone does not resolve these ambiguities. No unique values of $p_f,T_f^1,T_f^2$ follow from the printed question.
+\section{Q3. Surface tension of water}
+$\Gamma_w=75.796-0.145\theta-0.00024\theta^2$, with $\theta$ in Celsius and $\Gamma_w$ in dyn/cm. Recall $1\,\mathrm{dyn/cm}=10^{-3}\,\mathrm{N/m}$.
+
+\textbf{(a)} At freezing ($0^\circ\mathrm C$) and normal boiling ($100^\circ\mathrm C$),
+\[\Gamma_w(0)=\boxed{75.796\,\mathrm{dyn/cm}},\quad\Gamma_w(100)=75.796-14.5-2.4=\boxed{58.896\,\mathrm{dyn/cm}}.\]
+\textbf{(b)} $\dd\Gamma_w/\dd\theta=-0.145-0.00048\theta$. Hence at $10^\circ\mathrm C$: $-0.1498$, and at $60^\circ\mathrm C$: $-0.1738\,\mathrm{dyn\,cm^{-1}K^{-1}}$.
+
+\textbf{(c)} The stationary point satisfies
+\[\theta=-\frac{0.145}{0.00048}=\boxed{-302.083^\circ\mathrm C}.\]
+Since $\dd^2\Gamma_w/\dd\theta^2=-0.00048<0$, it is a maximum of the mathematical polynomial. It is below absolute zero ($-273.15^\circ\mathrm C$), so it is physically impossible. The empirical fit is not valid at arbitrary temperatures.
+\section{Q4. Electrochemical work from half-cell potentials}
+At $T=298\,\mathrm K$, the oxide potential is
+\[\phi_{\rm ox}=1.01827-4.06\times10^{-3}(298-293)=0.99797\,\mathrm V.\]
+With the oxide as cathode, $E_{\rm cell}=\phi_{\rm ox}-\phi_{\rm anode}$. Maximum electrical work delivered at reversible operation is $w_{\rm out}=n_e\mathcal FE_{\rm cell}$, where $n_e$ is the number of moles of electrons transferred. The question implicitly uses the quoted electrode potentials at 298 K and assumes these remain constant over the transfer.
+
+\textbf{(a) Li:} $E=0.99797-(-3.10)=\boxed{4.09797\,\mathrm V}$. One mole of electrons gives
+\[w_{\rm out}=(1)(96485)(4.09797)=\boxed{395.39\,\mathrm{kJ}}.\]
+\textbf{(b) Zn:} $E=0.99797-(-0.76)=\boxed{1.75797\,\mathrm V}$. One mole Zn gives two moles of electrons, so
+\[w_{\rm out}=2(96485)(1.75797)=\boxed{339.24\,\mathrm{kJ}}.\]
+The Zn case supplies $56.16\,\mathrm{kJ}$ less under the stated amounts. Equal electrode masses or equal electron amounts would be different comparisons.
+
+\textbf{(c)} Let the oxide potential be $\phi$. One mole Li supplies one mole of electrons; two moles Zn supply four moles of electrons. Equate work:
+\[\mathcal F(\phi+3.10)=4\mathcal F(\phi+0.76)\implies3\phi=0.06\implies\boxed{\phi=0.020\,\mathrm V\ vs.\ SHE}.\]
+Both cell voltages are positive there ($3.12$ and $0.78\,\mathrm V$). Above this threshold Zn delivers more work for the stated reactant amounts; below it Li delivers more, as long as both cells operate in the proposed direction.
+
+\textbf{(d)} The proposed oxide-cathode/Pt-anode voltage is $0.99797-1.18=-0.18203\,\mathrm V$. This orientation is not spontaneous. If the electrochemical reactions are reversible and chemically available, Pt can instead be the cathode and the oxide the anode, giving $+0.18203\,\mathrm V$. The potential comparison alone does not guarantee practical operation or reaction kinetics.
+\section{Q5. Isothermal dielectric work}
+$\rho=\chi(T)EV$ and the conjugate work term is $\delta W=E\dd\rho$. For the standard rigid dielectric model, $V$ is fixed and $\chi$ is constant on an isothermal path. Substitute $E=\rho/(\chi V)$:
+\[W=\int_{\rho_i}^{\rho_f}\frac{\rho}{\chi V}\dd\rho=\boxed{\frac{\rho_f^2-\rho_i^2}{2\chi V}}.\]
+This is work on the dielectric, not work delivered by it. If volume is allowed to vary, the endpoint expression does not follow: the electrical work is $\int\rho\dd\rho/[\chi V(\rho)]$, and any mechanical work must also be included in the total work.
+\section{Q6. Adiabatic compressibility}
+All quantities refer to the same fixed amount of material. Start with $V=V(T,p)$:
+\[\pd{V}{p}{S}=\pd{V}{p}{T}+\pd{V}{T}{p}\pd{T}{p}{S}.\]
+From $G=G(T,p)$, $\dd G=-S\dd T+V\dd p$, the Maxwell relation is $(\partial S/\partial p)_T=-(\partial V/\partial T)_p=-V\alpha_V$. Thus
+\[\dd S=\frac{C_p}{T}\dd T-V\alpha_V\dd p.\]
+Set $\dd S=0$ to get $(\partial T/\partial p)_S=TV\alpha_V/C_p$. Substituting into the first equation,
+\[\pd{V}{p}{S}=-V\kappa_T+V\alpha_V\frac{TV\alpha_V}{C_p}.\]
+Multiply by $-1/V$:
+\[\boxed{\kappa_S=\kappa_T-\frac{TV\alpha_V^2}{C_p}}.\]
+To eliminate $T,V,\alpha_V$, use the heat-capacity identity. At fixed volume, the hydrostatic differential gives
+\[(\partial p/\partial T)_V=\alpha_V/\kappa_T.\]
+Then
+\begin{align*}
+C_V&=T\pd{S}{T}{V}=T\left[\pd{S}{T}{p}+\pd{S}{p}{T}\pd{p}{T}{V}\right]\\
+&=C_p-\frac{TV\alpha_V^2}{\kappa_T}.
+\end{align*}
+Consequently
+\[\kappa_S=\kappa_T-\kappa_T\frac{C_p-C_V}{C_p}=\boxed{\kappa_T\frac{C_V}{C_p}}.\]
+The two boxed forms are equivalent; $\alpha_V$ cancels in the ratio form. For a stable phase with $C_p\ge C_V>0$, $\kappa_S\le\kappa_T$, as expected because compression-induced heating resists compression.
+\section{Q7. Low-temperature heat capacity}
+The printed equation is $C_V/N=(124.8/343)^3T^3+0.688\times10^{-3}T$. For one mole heated at constant volume and with no other work, integrate directly:
+\begin{align*}
+Q_V&=\int_2^3 C_V\dd T\\
+&=\left(\frac{124.8}{343}\right)^3\frac{3^4-2^4}{4}+0.688\times10^{-3}\frac{3^2-2^2}{2}\\
+&=0.782735+0.001720=\boxed{0.78446\,\mathrm J}.
+\end{align*}
+The cubic power applies to the whole printed fraction. The given coefficients are used literally; the units are understood as those needed for $C_V/N$ in $\mathrm{J\,mol^{-1}K^{-1}}$. No constant-pressure heat capacity is supplied.
+\section{Q8. Chocolate melting in a hand}
+Use the intended idealization: the chocolate melts at $T_m=298\,\mathrm K$, receives $Q=100\,\mathrm J$, and the hand is a large reservoir at $T_h=37+273.15=310.15\,\mathrm K$. Neglect heat loss elsewhere and sensible heating.
+\[\Delta S_{\rm choc}=\frac{100}{298}=\boxed{0.33557\,\mathrm{J/K}}.\]
+\[\Delta S_{\rm hand}=-\frac{100}{310.15}=\boxed{-0.32242\,\mathrm{J/K}}.\]
+\[\Delta S_{\rm universe}=100\left(\frac1{298}-\frac1{310.15}\right)=\boxed{0.01315\,\mathrm{J/K}>0}.\]
+The transfer is irreversible because it occurs across a finite temperature difference. The chocolate entropy is calculated along an equivalent reversible melting path at its melting temperature. If its actual melting temperature is below 298 K, the numerical result must be revised; the question only supplies an approximate melting temperature.
+\section{Q9. Entropy of free expansion}
+HW1 Q5(e) has $Q=W=0$, $\Delta U=0$, $\Delta T=0$, and $V_f=2V_i$. An equivalent reversible isothermal expansion connects the same two equilibrium states:
+\[\delta Q_{\rm rev}=p\dd V=NRT\frac{\dd V}{V},\qquad\Delta S=\int_i^f\frac{\delta Q_{\rm rev}}{T}=NR\ln\frac{V_f}{V_i}.\]
+For one mole, $\boxed{\Delta S=R\ln2=5.763\,\mathrm{J/K}>0}$. Using the fitted $c$ of HW1 gives the same value to the displayed precision. This is consistent with the definition of entropy because $\dd S=\delta Q_{\rm rev}/T$, not $\delta Q_{\rm actual}/T$ on an irreversible path. For the isolated free expansion, $S_{\rm gen}=\Delta S$ and $\Delta S_{\rm surroundings}=0$.
+\section{Q10. Ice cream, exercise and entropy}
+For an idealized \emph{closed} person-plus-food system with adiabatic boundaries,
+\[\Delta S=\int\frac{\delta Q}{T_b}+S_{\rm gen}=S_{\rm gen}\ge0.\]
+Digestion, metabolic chemical reactions, and dissipation during jogging are irreversible, so entropy is generated. Constant body temperature does not imply constant entropy: composition and other state coordinates may change.
+
+For a real person, the system is open (food, oxygen, carbon dioxide, water) and loses heat through skin and respiration. The general entropy balance contains matter entropy flows as well as $\int\delta Q/T_b$ and $S_{\rm gen}$. The stated assumption of adiabatic digestion is not an assumption that the entire person is isolated or adiabatic throughout the jog. Thus the actual net entropy change of the person is not determined by the calorie number and approximately constant temperature alone. It could be small in an approximately steady physiological state while entropy is exported to the environment. The entropy production of the combined person and surroundings is nonnegative. Dietary Calories usually mean kilocalories, but neither interpretation yields a numerical entropy change without additional information.

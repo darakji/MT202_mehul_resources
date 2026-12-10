@@ -1,0 +1,127 @@
+\chapter{Homework 1: The warmup}
+\sources{MT202\_Homework1.pdf, pp. 1--4. Volume I, Chapters 1--5.}
+\section{Q1. Composition of NaCl--sugar--water}
+\textbf{(a)} Use $N_i=m_i/M_i$, with approximate molar masses $58.44$, $342.30$ and $18.015\,\mathrm{g/mol}$ respectively:
+\begin{align*}
+N_{\rm NaCl}&=100/58.44=1.7112\ \mathrm{mol},\\
+N_{\rm sugar}&=150/342.30=0.4382\ \mathrm{mol},\\
+N_{\rm water}&=500/18.015=27.7546\ \mathrm{mol}.
+\end{align*}
+Hence $N=29.9040\,\mathrm{mol}$. The question treats NaCl as one chemical component, not two ionic species.
+
+\textbf{(b)} Divide each amount by $N$:
+\[\boxed{x_{\rm NaCl}=0.05722,\quad x_{\rm sugar}=0.01465,\quad x_{\rm water}=0.92812.}\]
+Their sum is unity (apart from rounding).
+
+\textbf{(c)} $v=V/N=(0.55\times10^{-3})/29.9040=\boxed{1.839\times10^{-5}\,\mathrm{m^3/mol}}$ ($18.39\,\mathrm{cm^3/mol}$).
+\section{Q2. Neutralization and final mole fractions}
+For the HCl solution, the average molar mass is
+\[\overline M_1=0.1(36.46)+0.9(18.015)=19.8595\,\mathrm{g/mol}.\]
+$N^1=100/19.8595=5.0354\,\mathrm{mol}$, so $N_{\rm HCl}=0.50354$ and $N^1_{\rm H_2O}=4.53184\,\mathrm{mol}$.
+
+For the NaOH solution, $\overline M_2=0.25(40.00)+0.75(18.015)=23.51125\,\mathrm{g/mol}$; $N^2=200/23.51125=8.5066\,\mathrm{mol}$. Thus $N_{\rm NaOH}=2.12664$ and $N^2_{\rm H_2O}=6.37992\,\mathrm{mol}$.
+\[\mathrm{HCl+NaOH\longrightarrow NaCl+H_2O}.\]
+HCl is limiting. Reaction extent $\xi=0.50354\,\mathrm{mol}$. The final amounts are
+\begin{center}\begin{tabular}{lrr}\toprule Component & Amount (mol) & Mole fraction\\\midrule
+HCl & 0 & 0\\ NaOH & $2.12664-0.50354=1.62310$ & 0.11986\\ NaCl & 0.50354 & 0.03718\\ Water & $4.53184+6.37992+0.50354=11.41530$ & 0.84296\\\midrule Total & 13.54194 & 1.00000\\\bottomrule\end{tabular}\end{center}
+No mass or solvent loss is assumed. Ionic speciation is outside the component-counting model requested.
+\section{Q3. Melting by stirring and by irradiation}
+For the adiabatic container, $Q=0$, and the torque does work on ice:
+\[\theta=1062\frac{\pi}{180}=18.5354\,\mathrm{rad},\qquad W=\int_0^\theta\tau\dd\theta=1(18.5354)=18.5354\,\mathrm{J}.\]
+Thus $\Delta U_1=18.5354\,\mathrm J$. In the irradiated case, with all incident power absorbed and no other work,
+\[Q=IA\Delta t=(1370)(0.01)(1.354)=18.5498\,\mathrm J=\Delta U_2.\]
+The difference $\Delta U_2-\Delta U_1=0.0144\,\mathrm J$ is negligible at the accuracy of the data. Identical endpoints must have identical $\Delta U$ even if the modes of energy transfer differ.
+\begin{pitfall}{Printed data versus actual ice}
+The given energies are about $18.5\,\mathrm J$, far below the actual molar latent heat of fusion of ice (about $6\,\mathrm{kJ/mol}$). This is a hypothetical first-law example; the numbers should not be interpreted as a physically realistic ice-melting experiment.
+\end{pitfall}
+\section{Q4. Germanium resistance thermometer}
+The supplied calibration is $\log_{10}R=4.697-3.917\log_{10}T$ (numerical values in ohms and kelvin).
+
+\textbf{(a)} At $R=218\,\Omega$,
+\[\log_{10}T=\frac{4.697-\log_{10}218}{3.917},\qquad \boxed{T=4.0006\,\mathrm K\simeq4.00\,\mathrm K}.\]
+\textbf{(b)} At $R=200$ and $30000\,\Omega$, the temperatures are $4.0896$ and $1.1380\,\mathrm K$. On log--log axes the line has slope $-3.917$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{loglogaxis}[mtplot,width=.77\linewidth,height=5.4cm,xlabel={$T$ (K)},ylabel={$R$ ($\Omega$)},xmin=1.1,xmax=4.3,ymin=180,ymax=35000,xtick={1.2,2,3,4},xticklabels={1.2,2,3,4},ytick={200,1000,10000,30000},yticklabels={200,1000,10000,30000},grid=major]
+\addplot[Accent,thick,domain=1.13798:4.08964,samples=80] {10^4.697*x^(-3.917)};
+\addplot[only marks,mark=*,Ink] coordinates {(4.00065,218)};
+\end{loglogaxis}\end{tikzpicture}
+\caption{Calculated resistance calibration over the requested range. The marked point is part (a).}
+\end{figure}
+\textbf{(c)} $R(1)=10^{4.697}=\boxed{4.9774\times10^4\,\Omega}$. This is an extrapolation beyond the plotted range.
+\section{Q5. Isobaric, isothermal and free expansion}
+Given $p_i=101325\,\mathrm{Pa}$, $V_i=0.0224\,\mathrm{m^3}$, $T_i=273\,\mathrm K$, $U_i=3404.58\,\mathrm J$, and $V_f=2V_i$. The equations $pV=cT$, $U=AT$ give
+\[c=\frac{p_iV_i}{T_i}=8.31385\,\mathrm{J/K},\qquad A=\frac{U_i}{T_i}=12.4710\,\mathrm{J/K}.\]
+The two slow expansions are interpreted as mechanically controlled reversible paths (the piston must have an appropriate opposing load even if the chamber beyond it is evacuated).
+
+\textbf{(a) Isobaric:} $W_a=-p_i(V_f-V_i)=-101325(0.0224)=\boxed{-2269.68\,\mathrm J}$. Work delivered is $2269.68\,\mathrm J$.
+
+\textbf{(b) Isothermal:} $p=cT_i/V$,
+\[W_b=-cT_i\int_{V_i}^{2V_i}\frac{\dd V}{V}=-p_iV_i\ln2=\boxed{-1573.22\,\mathrm J}.\]
+\textbf{(c)} At constant $p$, $T_f=2T_i=546\,\mathrm K$; $\Delta U_a=A(273)=\boxed{3404.58\,\mathrm J}$. Isothermally $\Delta U_b=0$. From $Q=\Delta U-W$,
+\[Q_a=5674.26\,\mathrm J,\qquad Q_b=1573.22\,\mathrm J.\]
+\textbf{(d)} Neither specified slow expansion is adiabatic because both require positive heat input. An adiabatic expansion could be isothermal if it were a free expansion with zero work; that is not the reversible isothermal path in (b).
+
+\textbf{(e)} Puncturing the piston in an isolated rigid container gives $Q=W=0$. Therefore $\boxed{\Delta U=0,\ \Delta T=0}$ and $p_f=p_i/2$.
+
+\textbf{(f)} The fundamental differential at fixed amount is $T\dd S=\dd U+p\dd V$. Substitution gives
+\[\dd S=A\frac{\dd T}{T}+c\frac{\dd V}{V}.\]
+For (a), $\Delta S_a=(A+c)\ln2=14.41\,\mathrm{J/K}>0$. For (b) and (e), $\Delta S_b=\Delta S_e=c\ln2=5.763\,\mathrm{J/K}>0$. The latter two have identical endpoints; (e) generates entropy internally instead of acquiring it by reversible heat transfer.
+\section{Q6. Testing fundamental relations}
+Use the positive domain $U,V,N>0$. A candidate must be extensive ($S(\lambda U,\lambda V,\lambda N)=\lambda S$), increasing in $U$, and consistent with the other entropy postulates. The positive-temperature and third-law tests use $T=(\partial S/\partial U)^{-1}_{V,N}$; stable equilibria also require concavity. Constant dimensional factors implicit in these classroom expressions are understood.
+\begin{align*}
+\text{(a)}\quad S&=(NVU)^{1/3}:\quad S_\lambda=\lambda S,\quad S_U=S/(3U)>0;\\
+\text{(b)}\quad S&=(NU/V)^{2/3}:\quad S_\lambda=\lambda^{2/3}S\ne\lambda S;\\
+\text{(c)}\quad S&=(NU+AV^2)^{1/2}:\quad S_\lambda=\lambda S,\quad S_U=N/(2S)>0;\\
+\text{(d)}\quad S&=(N^2VU^2)^{1/5}:\quad S_\lambda=\lambda S,\quad S_U=2S/(5U)>0;\\
+\text{(e)}\quad S&=(NU)^{1/2}e^{-UV/N}:\quad S_\lambda=\lambda(NU)^{1/2}e^{-\lambda UV/N}.
+\end{align*}
+Thus (a), (c), (d) pass the two elementary tests; (b), (e) fail extensivity. In (e), $S_U=S(1/(2U)-V/N)$ can also be negative.
+
+For (a) and (d), $T\to0$ as $U\to0$ and $S\to0$; the weighted geometric means are concave (positive weights sum to one). In (c), $T=2S/N$ cannot reach zero for $U\ge0$ and $V>0$. More decisively, for $U>0$,
+\[S_{VV}=\frac{ANU}{(NU+AV^2)^{3/2}}>0.\]
+Two identical subsystems at fixed individual $U,N$ can increase their total entropy by transferring volume away from the equal-volume state, which is inconsistent with a stable homogeneous entropy surface. Hence (c) fails the stability test. If a negative-energy domain were allowed, the formal $S=0$ boundary would be $U=-AV^2/N$; this does not fix the positive-domain instability.
+\begin{keyresult}{Answer under the full stability criterion}
+(a) and (d). If only homogeneity and monotonicity are being tested, (c) also passes those two checks; it is not a globally stable fundamental relation on the stated positive domain.
+\end{keyresult}
+\section{Q7. A triangular cycle and an adiabatic path}
+$U=\frac52pV+U_0$. Use MPa and $\mathrm{m^3}$ in the graph; $1\,\mathrm{MPa\,m^3}=10^6\,\mathrm J$.
+
+\textbf{(a)} A$(0.01,0.2)$, B$(0.03,0.2)$, C$(0.01,0.5)$, in coordinates $(V,p)$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[mtplot,width=.76\linewidth,height=6cm,xlabel={$V$ ($\mathrm{m^3}$)},ylabel={$p$ (MPa)},xmin=.008,xmax=.033,ymin=.1,ymax=1.02,xtick={.01,.02,.03},ytick={.2,.5,.9311},yticklabels={0.2,0.5,0.931}]
+\addplot[Accent,thick,mark=*] coordinates {(.01,.2)(.03,.2)(.01,.5)(.01,.2)};
+\addplot[Muted,dashed,thick,domain=.01:.03,samples=80] {.2*(.03/x)^1.4};
+\node[below right] at (axis cs:.01,.2) {A};\node[above right] at (axis cs:.03,.2) {B};\node[left] at (axis cs:.01,.5) {C};\node[right] at (axis cs:.01,.9311) {C$'$};
+\draw[-{Stealth},Accent,thick] (axis cs:.018,.2)--(axis cs:.023,.2);
+\draw[-{Stealth},Accent,thick] (axis cs:.024,.29)--(axis cs:.019,.365);
+\draw[-{Stealth},Accent,thick] (axis cs:.01,.42)--(axis cs:.01,.31);
+\end{axis}\end{tikzpicture}
+\caption{Solid: original cycle A$\to$B$\to$C$\to$A. Dashed: reversible adiabat from B; it ends at C$'$ at the volume of C, not at C.}
+\end{figure}
+\textbf{(b)} For each leg $\Delta U=\frac52(p_fV_f-p_iV_i)$. A$\to$B: $W=-0.2\times10^6(0.03-0.01)=-4000\,\mathrm J$. B$\to$C: the straight-line integral is $W=-\frac{0.2+0.5}{2}10^6(0.01-0.03)=7000\,\mathrm J$. C$\to$A: $W=0$. Use $Q=\Delta U-W$.
+\begin{center}\begin{tabular}{lrrr}\toprule Leg & $\Delta U$ (J) & $W$ (J) & $Q$ (J)\\\midrule A$\to$B & 10000 & $-4000$ & 14000\\ B$\to$C & $-2500$ & 7000 & $-9500$\\ C$\to$A & $-7500$ & 0 & $-7500$\\\midrule Cycle & 0 & 3000 & $-3000$\\\bottomrule\end{tabular}\end{center}
+The net work on the gas is positive, equal to the triangular area $\tfrac12(0.02)(0.3\times10^6)=3000\,\mathrm J$; the counterclockwise cycle is not a heat engine.
+
+\textbf{(c)} For a reversible adiabat, $\dd U=-p\dd V$:
+\[\frac52(V\dd p+p\dd V)=-p\dd V\implies\frac{\dd p}{p}=-\frac75\frac{\dd V}{V}\implies\boxed{pV^{7/5}=\mathrm{const}.}\]
+From B, $p=0.2(0.03/V)^{7/5}\,\mathrm{MPa}$. At $V_C=0.01$, $p=0.9311\,\mathrm{MPa}$. The original C cannot be the endpoint of this reversible adiabat.
+
+\textbf{(d)} For $U=Ap^2V$, $A>0$, reversible adiabatic work gives
+\[A(2pV\dd p+p^2\dd V)=-p\dd V\implies 2AV\dd p=-(1+Ap)\dd V.\]
+For positive $p$, separation and integration give
+\[\frac{\dd p}{p+1/A}=-\frac{\dd V}{2V}\quad\Rightarrow\quad\boxed{p(V)=\left(p_i+\frac1A\right)\sqrt{\frac{V_i}{V}}-\frac1A.}\]
+This applies over the pressure domain where the assumed EOS is valid.
+\section{Q8. Energy sharing across a diathermal wall}
+The volumes and amounts remain fixed. For $S=(NVU)^{1/3}$,
+\[\frac1T=\frac{(NV)^{1/3}}{3U^{2/3}}.\]
+At equilibrium $T^A=T^B$; energy conservation gives $U^A+U^B=80\,\mathrm J$. Hence
+\[\frac{U^A}{U^B}=\sqrt{\frac{N^AV^A}{N^BV^B}}=\sqrt{\frac{3(9\times10^{-6})}{2(2\times10^{-6})}}=\frac{\sqrt{27}}{2}.\]
+Solving, $\boxed{U^A=57.77\,\mathrm J,\quad U^B=22.23\,\mathrm J}$. Since $S_{UU}<0$ for each subsystem, the stationary energy partition is an entropy maximum.
+\section{Q9. Atmospheric pressure versus altitude}
+Interpret $pV=2477.572\,\mathrm J$ as the one-mole relation at $298\,\mathrm K$ (equal to $RT$). Hydrostatic balance gives $\dd p/\dd h=-\rho_m g$, where $\rho_m=M/v=Mp/(RT)$. Integrate:
+\[\frac{\dd p}{p}=-\frac{Mg}{RT}\dd h\implies\boxed{p(h)=p_0e^{-Mgh/(RT)}}.\]
+\textbf{(a)} Using the printed $M=0.014\,\mathrm{kg/mol}$,
+\[p(100)=101325\exp\left[-\frac{0.014(9.8)(100)}{2477.572}\right]=\boxed{100765.45\,\mathrm{Pa}}.\]
+\textbf{(b)} The given measured value is $100169\,\mathrm{Pa}$. Ordinary dry air has a mean molar mass near $29\,\mathrm{g/mol}$, not $14\,\mathrm{g/mol}$; using $0.029\,\mathrm{kg/mol}$ gives about $100169\,\mathrm{Pa}$ under the same isothermal model. Other real-atmosphere deviations can arise from temperature, humidity and weather, but the printed molar mass explains the main discrepancy.
+\section{Q10. Further constraints on independent variables}
+An unconstrained simple system with $n$ generalized work displacements has $n+1$ independent state coordinates, e.g. $(S,X_1,\ldots,X_n)$. An independent constraint restricts the admissible state manifold and removes one degree of freedom locally. Examples: fixed volume $\dd V=0$ (rigid wall); fixed species amounts $\dd N_i=0$ (impermeable wall); fixed temperature $T=T_{\rm res}$ (thermal equilibrium with reservoir); fixed applied pressure $p=p_{\rm res}$ (mechanical equilibrium); reversible adiabatic path $S=\mathrm{const}$; reaction stoichiometry $\dd N_i=\nu_i\dd\xi$; coexistence equalities. Constraints must be independent; a redundant equation removes no additional degree of freedom. Adiabatic alone does not constrain $S$ to be constant.

@@ -1,0 +1,116 @@
+\chapter{Phase Stability and Unary Phase Diagrams}
+\label{ch:10}
+\sources{Lecture 18, pp. 1--9; transcript L18; HW7 Q1, Q3; HW8 Q1--2.}
+\chapterintro{A phase diagram is a map of the states that minimize an appropriate thermodynamic potential. In this chapter we learn how to read that map and how the discontinuities in material properties arise.}
+\section{Phases and components}\label{sec:10-1}\index{Phases and components}
+A phase is a macroscopically homogeneous portion of a system with a particular structure and thermodynamic properties. A component is an independent chemical constituent needed to specify the composition. A pure substance may therefore possess many phases but only one component. Ice, liquid water and steam are three phases of a unary system. Different crystalline arrangements of the same pure element also count as different phases.
+
+At fixed $T,p,N$, the equilibrium state minimizes $G$. We neglect interfacial and gravitational contributions unless explicitly specified. This bulk approximation allows the Gibbs energies of distinct regions to be added. We distinguish the Gibbs energy of a specified phase (which may be metastable) from the equilibrium Gibbs energy (the minimum among available states).
+\section{Pure-phase chemical potentials}\label{sec:10-2}\index{Pure-phase chemical potentials}
+For a pure phase, extensivity gives $G^\alpha=N^\alpha\mu^\alpha$, so $g^\alpha=\mu^\alpha$. For two phases of the same substance at common $T,p$,
+\begin{align}
+G&=N^\alpha g^\alpha+N^\beta g^\beta,\\
+N&=N^\alpha+N^\beta,\\
+\dd G&=(g^\beta-g^\alpha)\dd N^\beta.
+\end{align}
+If $g^\beta<g^\alpha$, converting $\alpha$ to $\beta$ decreases $G$. An interior equilibrium with both phases present requires
+\begin{equation}\boxed{g^\alpha(T,p)=g^\beta(T,p).}\label{eq:unary-equality}\end{equation}
+There is no requirement that the two phases have equal volumes or entropies. They have equal chemical potentials, temperatures and pressures. The stable phase on either side is determined by the sign of $\Delta g=g^\beta-g^\alpha$.
+\begin{intuition}{Why a crossing matters}
+At fixed $p$, $\pd{g}{T}{p}=-s$. The phase with larger entropy has the more negative Gibbs-energy slope; increasing temperature favors it near coexistence. At fixed $T$, $\pd{g}{p}{T}=v$; increasing pressure favors the smaller-volume phase.
+\end{intuition}
+\section{First-order transitions}\label{sec:10-3}\index{First-order transitions}
+At a first-order transition, $g$ is continuous but at least one first derivative with respect to a natural intensive variable is discontinuous. For simple hydrostatic systems,
+\begin{equation} \dd g=-s\dd T+v\dd p.\end{equation}
+Thus a thermal first-order transition with $\Delta s\ne0$ has a kink in $g(T)$ and an entropy jump. A volume-changing transition has a kink in $g(p)$ and a jump in $v$. Both jumps are common, but neither is required to accompany the other.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.85]
+\begin{scope}\draw[mtaxis](0,0)--(4,0) node[right]{$T$};\draw[mtaxis](0,0)--(0,3)node[above]{$g$};
+\draw[mtcurve,domain=.3:2,samples=30] plot(\x,{1.65-.4*(1.05*(\x-2)+.1*(\x-2)^2)});
+\draw[mtaux,domain=2:3.6,samples=30] plot(\x,{1.65-.4*(1.05*(\x-2)+.1*(\x-2)^2)});
+\draw[mtaux,domain=.3:2,samples=30] plot(\x,{1.65-.4*(2*(\x-2)+.125*(\x-2)^2)});
+\draw[mtcurve,domain=2:3.6,samples=30] plot(\x,{1.65-.4*(2*(\x-2)+.125*(\x-2)^2)});
+\draw[mtaux](2,0)node[below]{$T_0$}--(2,1.65);\node at (1,1.5){$\alpha$};\node at (3,1.6){$\beta$};\end{scope}
+\begin{scope}[xshift=5cm]\draw[mtaxis](0,0)--(4,0)node[right]{$T$};\draw[mtaxis](0,0)--(0,3)node[above]{$s$};\draw[mtcurve](.3,.71)--(2,1.05);\draw[mtcurve](2,2)--(3.6,2.4);\draw[mtaux](2,0)node[below]{$T_0$}--(2,2.5);\draw[<->](2.18,1.05)--(2.18,2)node[midway,right]{$\Delta s$};\end{scope}
+\begin{scope}[xshift=10cm]\draw[mtaxis](0,0)--(4,0)node[right]{$T$};\draw[mtaxis](0,0)--(0,3)node[above]{$c_p$};\draw[mtcurve](.3,.12)--(1.95,.78);\draw[mtcurve](2.05,1.025)--(3.6,1.8);\draw[very thick,Accent,-{Stealth}](2,0)--(2,2.8);\node[below]at(2,0){$T_0$};\node[align=center]at(3,2.35){latent\\heat};\end{scope}
+\end{tikzpicture}\caption{Schematic fixed-pressure first-order transition. Solid Gibbs branches are stable; dashed extensions are higher-Gibbs-energy continuations (metastability additionally requires local stability). The heat-capacity spike denotes latent heat, not a finite ordinary single-phase heat capacity.}\end{figure}
+Away from the transition $c_p=T\pd{s}{T}{p}$. At the transition the latent heat occurs isothermally. The ideal equilibrium $c_p$ includes a singular contribution with integrated heat equal to $T_0\Delta s$. A real calorimetry trace may broaden that peak because of kinetics or instrumental resolution.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+\draw[mtaxis](0,0)--(5,0)node[right]{$p$};\draw[mtaxis](0,0)--(0,3)node[above]{$g$};
+\draw[mtcurve,domain=.3:2.5,samples=35] plot(\x,{1.65+.25*(2.1*(\x-2.5)-.09*(\x-2.5)^2)});
+\draw[mtaux,domain=2.5:4.6,samples=35] plot(\x,{1.65+.25*(2.1*(\x-2.5)-.09*(\x-2.5)^2)});
+\draw[mtaux,domain=.3:2.5,samples=35] plot(\x,{1.65+.25*(1.25*(\x-2.5)-.06*(\x-2.5)^2)});
+\draw[mtcurve,domain=2.5:4.6,samples=35] plot(\x,{1.65+.25*(1.25*(\x-2.5)-.06*(\x-2.5)^2)});
+\draw[mtaux](2.5,0)node[below]{$p_0$}--(2.5,1.65);\node at (1.1,.65)[below]{$v^\alpha$ larger};\node at(3.7,1.75)[below]{$v^\beta$ smaller};
+\begin{scope}[xshift=7cm]\draw[mtaxis](0,0)--(5,0)node[right]{$p$};\draw[mtaxis](0,0)--(0,3)node[above]{$v$};\draw[mtcurve](.3,2.496)--(2.5,2.1);\draw[mtcurve](2.5,1.25)--(4.6,.998);\draw[mtaux](2.5,0)node[below]{$p_0$}--(2.5,2.6);\end{scope}
+\end{tikzpicture}\caption{At fixed $T$, the high-pressure phase is the smaller-volume phase near a first-order crossing. The equilibrium volume jumps at the crossing; its pressure derivative has a singular contribution if $\Delta v\ne0$.}\end{figure}
+\section{Continuous transitions and response functions}\label{sec:10-4}\index{Continuous transitions and response functions}
+Lecture 18 describes second-order transitions using continuous first derivatives and anomalous second derivatives. In the classical Ehrenfest description,
+\begin{align}
+s^\alpha(T_c,p)&=s^\beta(T_c,p),\quad v^\alpha(T_c,p)=v^\beta(T_c,p),\\
+\pd{s}{T}{p}&=c_p/T,\qquad \pd{v}{p}{T}=-v\kappa_T.
+\end{align}
+A finite jump or divergence in a second derivative is possible. A lambda-shaped heat-capacity anomaly is one important example, not a universal shape. No entropy jump means no latent heat at a continuous transition. The order parameter (for example spontaneous magnetization) may vanish continuously.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.88]
+\draw[mtaxis](0,0)--(4.8,0)node[right]{$T$};\draw[mtaxis](0,0)--(0,3)node[above]{$s$};\draw[mtcurve](.3,.4)--(2.4,.988)--(4.4,2.028);\draw[mtaux](2.4,0)node[below]{$T_c$}--(2.4,2.5);\begin{scope}[xshift=6cm]\draw[mtaxis](0,0)--(5,0)node[right]{$T$};\draw[mtaxis](0,0)--(0,3)node[above]{$c_p$};\draw[mtcurve](.3,.084)--(2.4,.672);\draw[mtcurve](2.4,1.248)--(4.4,2.288);\draw[mtaux](2.4,0)node[below]{$T_c$}--(2.4,2.5);\end{scope}
+\end{tikzpicture}\caption{Continuous entropy with a finite heat-capacity discontinuity, one possible continuous-transition behavior. The right-hand branches are proportional to $T$ times the corresponding entropy slopes; axis scales are schematic.}\end{figure}
+\begin{pitfall}{Not every magnetic transition is first order}
+A conventional ferromagnetic Curie transition may be continuous. Use first-order coexistence formulas only if two distinct phases with a nonzero relevant discontinuity actually coexist. Chapter 13 uses the explicitly idealized first-order classroom model.
+\end{pitfall}
+\section{Polymorphism}\label{sec:10-5}\index{Polymorphism}
+Polymorphism means the same chemical substance can have distinct crystal structures; for elements it is also called allotropy. A solid--solid phase boundary is obtained just like a melting boundary, by equality of the molar Gibbs energies of the two structures. Such a boundary separates solid $\alpha$ and solid $\beta$ regions on a unary $p$--$T$ diagram. There need not be any liquid involved. A kinetic barrier may allow the high-temperature structure to survive quenching; the stable phase is still the one with smaller bulk $g$ at the specified conditions.
+\section{Latent heat}\label{sec:10-6}\index{Latent heat}
+At coexistence $g^\beta=g^\alpha$ and $g=h-Ts$. Consequently,
+\begin{equation}\boxed{\Delta h_{\alpha\to\beta}=T_0\Delta s_{\alpha\to\beta}.}\label{eq:latent}
+\end{equation}
+For reversible conversion of $N$ moles at constant $p,T_0$ with only pressure work, $Q=N\Delta h$, $W=-pN\Delta v$, and $\Delta U=N(\Delta h-p\Delta v)$. Reversing the direction changes all signed differences.
+\begin{workedexample}{HW7 Q3: work of vaporization}
+For 1 kg of water, $\Delta v\simeq1/0.597=1.675\,\mathrm{m^3/kg}$. At 1 atm,
+\[W=-101325(1.675)=-169.7\,\mathrm{kJ/kg}.\]
+With $Q=\Delta h=2261\,\mathrm{kJ/kg}$, the fraction spent on expansion work is $169.7/2261=0.0750$ (7.50\%). The internal-energy change is $2261-169.7=2091.3\,\mathrm{kJ/kg}$. The pressure-work sign is negative because work leaves the system.
+\end{workedexample}
+\Needspace{7\baselineskip}
+\begin{workedexample}{HW7 Q1: quenching iron into ice water}
+The question supplies $\Delta h_{\alpha\to\gamma}=900\,\mathrm{J/mol}$ and heat capacities $c_p^\gamma=34$, $c_p^\alpha=38\,\mathrm{J/(mol\,K)}$. Use a reversible reference path for the state-function change, although actual quenching is irreversible:
+\begin{align*}
+\Delta h&=34(1185-1373)-900+38(273-1185)\\&=-41948\,\mathrm{J/mol},\\
+\Delta H&=(100/56)(-41948)=-74.91\,\mathrm{kJ}.
+\end{align*}
+At 273 K, melting absorbs $6048/18=336\,\mathrm{J/g}$; minimum ice mass $=74907/336\simeq223\,\mathrm{g}$. No sensible heating of ice or water is needed at this limiting condition.
+\end{workedexample}
+\section{Unary P--T diagram}\label{sec:10-7}\index{Unary P--T diagram}
+For a specified pure substance, each point $(T,p)$ corresponds to the stable phase or a coexistence condition. A line is a set of points satisfying Eq.~\eqref{eq:unary-equality}; it is not a region of arbitrary phase composition. The liquid--gas curve terminates at a critical point. The solid--gas and solid--liquid curves meet it at a triple point. The melting slope is usually positive but is negative for ordinary ice near its melting point.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[mtaxis](0,0)--(10,0)node[right]{$T$};\draw[mtaxis](0,0)--(0,5)node[above]{$p$};\draw[mtcurve](.6,.15) .. controls (2,.2) and (3,.45)..(4,1);\draw[mtcurve](4,1)..controls(6,1.45)and(7.4,2.2)..(8.5,3.8);\draw[mtcurve](4,1)--(5,4.8);\node[mtpoint] at(4,1){};\node[mtpoint]at(8.5,3.8){};\node[below right]at(4,1){Triple point};\node[right]at(8.5,3.8){Critical};\node at(2,3){Solid};\node at(6,3.4){Liquid};\node at(7,0.7){Gas};\node[align=center]at(9.1,4.6){Fluid};
+\end{tikzpicture}\caption{Typical unary phase diagram (schematic). Phase boundaries denote equality of chemical potentials. No sharp liquid--gas boundary continues beyond the critical point.}\end{figure}
+\section{P--V diagram and coexistence regions}\label{sec:10-8}\index{P--V diagram and coexistence regions}
+At fixed temperature, a first-order transformation can proceed at constant pressure while the volume changes. Suppose $f=N^\beta/N$. At coexistence,
+\begin{equation}v=(1-f)v^\alpha+fv^\beta,\qquad s=(1-f)s^\alpha+fs^\beta.\end{equation}
+Thus each point on a horizontal tie line represents a different phase fraction, not a different molar volume of either pure phase. Unlike $p$--$T$ diagrams, $p$--$v$ diagrams have two-phase regions because $v$ contains information about phase fractions.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\draw[mtaxis](0,0)--(10,0)node[right]{$v$};\draw[mtaxis](0,0)--(0,5)node[above]{$p$};\draw[mtcurve](1.3,.5)..controls(1.45,1.2)and(1.6,1.8)..(1.9,2.3)..controls(2.4,3.6)and(3.1,4.4)..(4,4.4)..controls(5.4,4.4)and(6.5,3.1)..(7.4,2.3)..controls(8,1.7)and(8.5,.9)..(9,.5);\draw[mtcurve](1,4.5)..controls(1.2,3.8)and(1.4,2.4)..(1.9,2.3)--(7.4,2.3)..controls(8.3,1.8)and(9,1.3)..(9.7,1);\draw[mtaux](1.9,0)node[below]{$v_l$}--(1.9,2.3);\draw[mtaux](7.4,0)node[below]{$v_g$}--(7.4,2.3);\node[mtpoint] at(4,4.4){};\node[above]at(4,4.4){C};\node at(4.6,1.55){$L+G$};\node at(.8,2.8){$L$};\node at(8.7,3){$G$};\node[above]at(4.6,2.3){Tie line, $T<T_c$};
+\end{tikzpicture}\caption{Liquid--vapour portion of a unary pressure--molar-volume diagram. The dome bounds the coexistence region; a horizontal isotherm represents conversion between saturated liquid and saturated vapour.}\end{figure}
+\begin{workedexample}{HW8 Q2: entropy as a linear function of volume}
+Eliminate $f$ using $f=(V-Nv^\alpha)/(N\Delta v)$. Then
+\[S=Ns^\alpha+\frac{\Delta s}{\Delta v}(V-Nv^\alpha).\]
+This is linear in $V$ for a fixed amount, $T$ and $p$ on the coexistence tie line, provided $\Delta v\ne0$. Also $\Delta U=\Delta H-p\Delta V$ and $\Delta V=\Delta H/(T\dd p/\dd T)$ by the Clapeyron equation, so
+\[\Delta U=\Delta H\left(1-\frac{p}{T}\frac{\dd T}{\dd p}\right).\]
+The relation is used where the inverse boundary slope exists.
+\end{workedexample}
+\begin{workedexample}{HW8 Q1: throttling carbon dioxide}
+At the stated final conditions (194.5 K and 1 atm), the diagram indicates solid--gas coexistence. Enthalpy is conserved in adiabatic throttling (negligible kinetic/potential energy changes). On a molar basis,
+\[24.2=6.75+f_g(25.1)\quad\Rightarrow\quad f_g=0.6952.\]
+Hence about 69.5\% gas and 30.5\% solid by amount; mass fractions are identical because both phases are pure CO$_2$. The fraction lies between zero and one, consistent with the assumed coexistence.
+\end{workedexample}
+\section{Triple and critical points}\label{sec:10-9}\index{Triple and critical points}
+At a triple point, $g^s=g^l=g^g$. Two independent equalities determine $T,p$ for three ordinary unary phases. The relative amounts may vary without changing these intensive coordinates. At the liquid--gas critical point the density difference disappears. For a smooth classical equation of state, the critical isotherm satisfies
+\[\pd{p}{v}{T_c}=0,\qquad \left(\frac{\partial^2p}{\partial v^2}\right)_{T_c}=0.\]
+These are useful conditions for model equations of state; they are not a universal differentiability assumption for all critical phenomena.
+\begin{recap}{Stability and transitions}
+Compare molar Gibbs energies at fixed $T,p$; use their slopes to infer entropy and volume. At coexistence the phase fractions determine total extensive quantities. At a continuous transition first derivatives are continuous; a finite second-derivative jump is sufficient in the classical classification.
+\end{recap}
+\begin{checkpoint}{Chapter 10}\begin{enumerate}\item Can a first-order transition have zero volume jump?\item At fixed $T,p$ on a tie line, why can $v$ change?\item What distinguishes a polymorphic boundary from melting?\end{enumerate}\end{checkpoint}

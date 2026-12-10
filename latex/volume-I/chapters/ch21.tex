@@ -1,0 +1,159 @@
+\chapter{Thermodynamics of Point Defects}\label{ch:21}
+\sources{Lecture 33, pp. 1--16 and transcript 8:00--1:00:57; HW10 Q2, HW11 Q6 and 2021 Final Q4. Diffusion was deferred in the lecture (transcript 1:01:03 onward). Extensions to the dilute model are explicitly identified.}
+\chapterintro{A crystal need not be perfectly ordered to be in equilibrium. Creating a defect usually costs energy, but distributing defects among a large number of sites increases entropy. The equilibrium population follows from the competition between these two effects.}
+\section{Vacancies, interstitials and substitutions}\label{sec:21-1}\index{Vacancies, interstitials and substitutions}
+A perfect periodic crystal is unchanged by translation through any lattice vector. In Lecture 33 the illustrative compound is $M_2O$, with two cations and one anion per formula unit. A point defect is a local departure from the periodic arrangement on, or between, lattice sites. The crystal can retain its underlying structure even when a small concentration of such defects is present. Its equilibrium may be constrained to the host structure; competing structures must still be considered if global phase stability is in question.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.61cm,y=.61cm]
+\foreach \offset/\kind/\lab in {0/0/Perfect,5/1/Vacancy,10/2/Substitution,15/3/Interstitial}{
+ \begin{scope}[shift={(\offset,0)}]
+ \foreach \i in {0,1,2,3}{\draw[Rule] (\i,0)--(\i,3);\draw[Rule] (0,\i)--(3,\i);}
+ \foreach \i in {0,1,2,3}{\foreach \j in {0,1,2,3}{
+ \ifnum\i=1\ifnum\j=2
+ \ifnum\kind=1 \draw[Muted,dashed] (\i,\j) circle (.23);\else
+ \ifnum\kind=2 \filldraw[fill=Warm,draw=Ink,thick] (\i,\j) circle (.27);\node[font=\tiny] at (\i,\j) {B};\else \fill[Accent] (\i,\j) circle (.21);\fi\fi
+ \else\fill[Accent] (\i,\j) circle (.21);\fi\else\fill[Accent] (\i,\j) circle (.21);\fi}}
+ \ifnum\kind=3 \filldraw[fill=Warm,draw=Ink,thick] (1.5,1.5) circle (.20);\fi
+ \node[font=\small] at (1.5,-.65) {\lab};
+ \end{scope}}
+\end{tikzpicture}
+\caption{Schematic two-dimensional lattice. A vacancy leaves a normally occupied site empty; a substitution replaces its occupant; an interstitial occupies a normally empty position. The drawing is not a crystallographic model of $M_2O$.}
+\end{figure}
+\begin{center}\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule Defect & Meaning and typical example\\\midrule Vacancy & Missing host atom, e.g. a metal vacancy.\\ Substitutional impurity & Foreign atom on a host site, e.g. dilute Ni in Cu.\\ Antisite & Host species on the wrong sublattice, e.g. Cu on a Zn site in CZTS.\\ Self-interstitial & Host atom on an otherwise empty interstitial site.\\ Interstitial impurity & Foreign atom on an interstitial site, e.g. C in iron.\\\bottomrule\end{tabularx}\end{center}
+The sites available to a particular species define its \emph{sublattice}. Two distinct kinds of sites can have different multiplicities and different formation energies; the configurational entropy must use the number of sites on the appropriate sublattice, not automatically the number of atoms in the solid. A vacancy and an interstitial of the same species can form a Frenkel pair; charge-compensated vacancies in an ionic crystal can form a Schottky-type defect ensemble. These pair names are supplementary vocabulary; their populations require the constraints of the actual reaction.
+\begin{pitfall}{Defective does not necessarily mean out of equilibrium}
+A thermally equilibrated population of defects can minimize the free energy of the crystal. A quenched-in excess population may instead relax with time. The absence of structural collapse does not prove global stability; it merely allows a host-constrained description.\end{pitfall}
+\section{Effective charge and Kröger--Vink notation}\label{sec:21-2}\index{Effective charge and Kröger--Vink notation}
+The notation has three parts, $A_B^q$: $A$ is the species present, $B$ is its site, and $q$ is the effective charge relative to that site in the perfect crystal. Lecture 33 uses a square for a vacancy; we write $\square$ (often written $V$ in the literature). The superscript $\times$ denotes zero effective charge, $\bullet$ a positive unit, and a prime a negative unit.
+\begin{equation} q_{\rm eff}=q_{\rm occupant}-q_{\rm reference\ site}. \label{eq:effective-charge}\end{equation}
+For an interstitial site the normally empty reference has charge zero. In the ionic counting model, an empty site contributes zero occupant charge. The relative charge is not necessarily a measured local electronic charge or a unique oxidation state in a covalent solid.
+\begin{center}\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule Configuration & Notation & Explanation\\\midrule $\mathrm{Na^+}$ on Na & $\mathrm{Na}_{\mathrm{Na}}^\times$ & $+1-(+1)=0$\\ $\mathrm{K^+}$ on Na & $\mathrm{K}_{\mathrm{Na}}^\times$ & Isovalent substitution\\ $\mathrm{Mg^{2+}}$ on Na & $\mathrm{Mg}_{\mathrm{Na}}^\bullet$ & $+2-(+1)=+1$\\ Na vacancy & $\square_{\mathrm{Na}}'$ & $0-(+1)=-1$\\ O vacancy & $\square_{\mathrm{O}}^{\bullet\bullet}$ & $0-(-2)=+2$\\ $\mathrm{Na^+}$ on Mg & $\mathrm{Na}_{\mathrm{Mg}}'$ & $+1-(+2)=-1$\\ Electron, hole & $e',\ h^\bullet$ & Mobile carriers, $-1,+1$ respectively\\\bottomrule\end{tabularx}\end{center}
+Isovalent doping means the formal valences match (Mg on Ca, K on Na, Y on Al). Aliovalent doping changes the formal valence (Mg on Na, Ti on Al). In covalent Si the analogous electron-counting picture gives P as a donor and B as an acceptor. The dopant may not be fully ionized at all temperatures.
+\begin{workedexample}{Charge-compensated antisite pair in CZTS}
+For $\mathrm{Cu_2ZnSnS_4}$ use nominal valences Cu$^+$, Zn$^{2+}$, Sn$^{4+}$, S$^{2-}$, so $2+2+4-8=0$. A Cu--Zn exchange gives
+\[\mathrm{Cu}_{\mathrm{Zn}}' + \mathrm{Zn}_{\mathrm{Cu}}^\bullet.\]
+The pair has net effective charge zero, and no atoms are added to or removed from the crystal. The two charged defects can nevertheless interact and change electronic properties.\end{workedexample}
+\section{Chemical reservoirs}\label{sec:21-3}\index{Chemical reservoirs}
+Consider a crystal exchanging matter with a reservoir at specified $T,p$. The amount of each chemical species in the crystal may vary; the combined crystal and reservoir conserves each element. For a defect-forming change that adds $\Delta N_i$ moles of species $i$ to the crystal,
+\begin{align}
+ \Delta G_{\rm total}&=\Delta G_{\rm crystal}+\Delta G_{\rm reservoir},\\
+ \Delta G_{\rm reservoir}&=-\sum_i\mu_i^{\rm res}\Delta N_i.
+\end{align}
+The reservoir is large enough that its chemical potentials remain fixed. This is the same Legendre-transform idea as Chapter 8, now at fixed pressure: minimize $G-\sum_i\mu_i^{\rm res}N_i$ over exchangeable amounts and defect configurations. The difference between perfect and defective crystals alone is not a formation energy if the atomic contents differ.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=1cm]
+\node[draw=Accent,fill=Wash,minimum width=4.1cm,minimum height=2.1cm,align=center] (c) {Host crystal\\$G_{\rm def}-G_{\rm perfect}$};
+\node[draw=Muted,right=2.7cm of c,yshift=.65cm,minimum width=3.5cm,align=center] (z) {Zn reservoir\\$\mu_{\rm Zn}$};
+\node[draw=Muted,right=2.7cm of c,yshift=-.65cm,minimum width=3.5cm,align=center] (g) {Ga reservoir\\$\mu_{\rm Ga}$};
+\draw[mtaxis] (z.west)-- node[above,sloped] {add Zn} (c.east |- z.west);
+\draw[mtaxis] (c.east |- g.west)--node[below,sloped] {remove Ga} (g.west);
+\end{tikzpicture}\caption{Reservoir bookkeeping for Zn replacing Ga. An added atom lowers the reservoir's Gibbs energy by its chemical potential; a removed atom raises it.}\end{figure}
+For a neutral vacancy in pure M, $M_M\rightarrow\square_M+M_{\rm res}$. If the reservoir is in equilibrium with the pure bulk, its chemical potential per atom is $g_{\rm bulk}=G_0/\Nsites$ in the thermodynamic limit. Then removing one atom gives the familiar same-composition reference $G_{\rm def}-(\Nsites-1)G_0/\Nsites$. This reference is valid only for that bulk reservoir, not for an arbitrary gas pressure or arbitrary elemental reservoir.
+\section{Electronic states and charge neutrality}\label{sec:21-4}\index{Electronic states and charge neutrality}
+In a semiconductor, the valence-band maximum (VBM, $E_v$) and conduction-band minimum (CBM, $E_c$) define $E_g=E_c-E_v$. The Fermi level $E_F$ is the electron chemical potential. For an intrinsic, nondegenerate semiconductor, it is approximately midgap if the effective densities of states are similar; it need not be exactly halfway. A donor can supply a mobile electron to the conduction band; an acceptor can capture an electron from the valence band, leaving a mobile hole. Defect levels close to the corresponding band edge are called shallow; levels far inside the gap are deep and can trap carriers or assist recombination.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=.95cm]
+\foreach \offset/\lab in {0/Intrinsic,4.3/Donor,8.6/Acceptor}{
+\begin{scope}[shift={(\offset,0)}]
+\fill[Wash] (0,0) rectangle (3,.65);\fill[Wash] (0,3) rectangle (3,3.65);
+\draw[mtcurve] (0,.65)--(3,.65) node[right,font=\scriptsize] {$E_v$};
+\draw[mtcurve] (0,3)--(3,3) node[right,font=\scriptsize] {$E_c$};
+\node[font=\small] at (1.5,-.35) {\lab};
+\end{scope}}
+\draw[mtaux] (0,1.825)--(3,1.825) node[right,font=\scriptsize] {$E_F$};
+\draw[mtaxis] (-.35,.65)--(-.35,3) node[above] {$E$};
+\draw[Ink,dashed] (4.6,2.02)--(7,2.02) node[right,font=\scriptsize] {$E_F$};
+\draw[Ink,thick] (4.65,2.54)--(6.5,2.54) node[pos=.1,below,font=\scriptsize] {$E_D$};
+\draw[-{Stealth},Accent] (6.3,2.54)--(6.3,3.18) node[above,font=\scriptsize] {$e^-$};
+\draw[Ink,dashed] (8.9,1.65)--(11.5,1.65) node[right,font=\scriptsize] {$E_F$};
+\draw[Ink,thick] (8.95,1.12)--(11,1.12) node[pos=.1,above,font=\scriptsize] {$E_A$};
+\draw[-{Stealth},Accent] (10.75,.65)--(10.75,1.12);\node[font=\scriptsize] at (10.75,.36) {$h^+$};
+\end{tikzpicture}\caption{Idealized band-edge and shallow-defect levels. Electron excitation from donor to conduction band or valence band to acceptor produces mobile carriers. Fermi levels are illustrative, not calculated.}\end{figure}
+At 298 K, $\kb T=(8.61733\times10^{-5}\,\mathrm{eV/K})(298\,\mathrm K)=0.02568$ eV. The lecture compares $E_v=3$ eV with an acceptor at 3.026 eV and $E_c=5$ eV with a donor at 4.974 eV. Both separations are of order $\kb T$, so thermal ionization is plausible. This is an energy-scale argument, not a sharp universal cutoff; ionization depends on $E_F$, degeneracy and carrier statistics.
+
+A bulk, electrically neutral sample must satisfy (concentrations per common volume)
+\begin{equation}p_h-n_e+\sum_D q_D c_D=0,\label{eq:def-neutrality}\end{equation}
+where $p_h$ and $n_e$ are mobile hole and electron number densities and $q_D$ is the signed effective defect charge in units of $e$. Charge compensation need not be electronic: other defects can compensate an aliovalent impurity.
+\begin{workedexample}{Mg on Na sites: two limiting compensation mechanisms}
+If the only charged defect is $\mathrm{Mg}_{\mathrm{Na}}^\bullet$ and compensation occurs by electrons, neutrality gives $n_e=c_{\rm Mg}$ (neglect holes). If instead Na vacancies alone compensate it, $c_{\square_{\rm Na}}=c_{\rm Mg}$. Which mechanism dominates requires formation energies and reservoir conditions; charge balance alone does not determine it.\end{workedexample}
+In metals, free carriers screen local excess charge. Lecture 33 treats metallic point defects as neutral thermodynamic species; this is a useful bulk model, not a statement that local charge redistribution around defects vanishes.
+\section{Defect formation energy}\label{sec:21-5}\index{Defect formation energy}
+For a single neutral defect, use energies per defect and chemical potentials per atom, with $n_i>0$ when atoms are added to the crystal. The reservoir derivation gives
+\begin{keyresult}{Neutral defect formation free energy}
+\begin{equation}\Delta g_f=G_{\rm def}-G_0-\sum_i n_i\mu_i^{\rm res}.\label{eq:def-formation}\end{equation}
+Here $G_{\rm def}$ and $G_0$ refer to the same host supercell before and after the change. The configurational multiplicity of defect positions is not included in this single-configuration free energy.\end{keyresult}
+For pure M vacancies in the bulk reference, the corresponding enthalpy formula in Lecture 33 is
+\begin{equation}\Delta h_f=H_{\rm def}-\frac{\Nsites-1}{\Nsites}H_0.\end{equation}
+The factors correct for the different atom counts. For a charged defect, a supplementary, explicit electron-reservoir convention is $q>0$ for removal of $q$ electrons; one adds $q\mu_e$ to Eq.~\eqref{eq:def-formation}. In supercell electronic calculations the electron-energy zero must be aligned consistently and charged-cell finite-size corrections may be needed. These computational details are beyond Lecture 33.
+\begin{workedexample}{HW11 Q6: Zn substitution in GaAs}
+For Zn replacing Ga, $n_{\rm Zn}=+1$ and $n_{\rm Ga}=-1$. Hence (neutral substitution plus its compensating carrier, if included in the cell)
+\[\Delta g_f=G(\mathrm{Zn}_{\mathrm{Ga}})-G(\mathrm{GaAs})-\mu_{\rm Zn}+\mu_{\rm Ga}.\]
+For the separately specified ionized acceptor $\mathrm{Zn}_{\mathrm{Ga}}'$ add the electron-reservoir contribution $-\mu_e$ under the above convention. The other terms are unchanged in form. At fixed $\mu_{\rm Ga}$ and electron chemical potential, $\partial\Delta g_f/\partial\mu_{\rm Zn}=-1$. At fixed $\mu_{\rm Zn}$, $\partial\Delta g_f/\partial\mu_{\rm Ga}=+1$.
+
+With pure Zn as reference, $\mu_{\rm Zn}=\mu_{\rm Zn}^{\rm metal}$. If Zn is supplied by ZnS in equilibrium with a sulfur reservoir, $\mu_{\rm Zn}+\mu_{\rm S}=g_{\rm ZnS}$. In the elemental reference notation this gives $\Delta\mu_{\rm Zn}=\Delta g_f^{\rm ZnS}-\Delta\mu_{\rm S}$. For sulfur-rich conditions ($\Delta\mu_{\rm S}=0$), stable ZnS has negative formation Gibbs energy, reducing $\mu_{\rm Zn}$ and increasing the substitution cost by $-\Delta\mu_{\rm Zn}$. Without a specified sulfur chemical potential, no unique numerical shift follows. Ga-rich conditions raise the cost; Ga-poor conditions lower it. Phase stability also restricts $\mu_{\rm Ga}+\mu_{\rm As}=g_{\rm GaAs}$.\end{workedexample}
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[mtplot,width=.72\linewidth,height=.31\linewidth,xlabel={$\Delta\mu_{\rm Zn}$ (eV)},ylabel={$\Delta g_f$ (eV)},xmin=-2,xmax=.1,ymin=0,ymax=3.3,xtick={-2,-1,0},ytick=\empty,clip=false]
+\addplot[Accent,thick,domain=-2:0]{1-x};\addplot[Muted,dashed] coordinates {(-1.3,0)(-1.3,2.3)};\addplot[only marks,mark=*,Ink] coordinates {(-1.3,2.3)(0,1)};
+\node[anchor=south,font=\scriptsize] at (axis cs:-1.3,2.3) {ZnS, illustrative};\node[anchor=west,font=\scriptsize] at (axis cs:0,1) {Zn metal};
+\end{axis}\end{tikzpicture}\caption{Dependence at fixed Ga and electron chemical potentials. The ordinate offset and ZnS point are illustrative, not computed material energies.}\end{figure}
+\section{Configurational entropy}\label{sec:21-6}\index{Configurational entropy}
+Let $L$ equivalent lattice sites contain $n$ vacancies. Define $x=n/L$. If vacancies do not interact and each arrangement of the $n$ vacancies has the same energy, the number of configurations is
+\[\mathcal W=\binom{L}{n}=\frac{L!}{n!(L-n)!}.\]
+Using $S_{\rm conf}=\kb\ln\mathcal W$ and Stirling's approximation for macroscopic populations,
+\begin{align}
+ S_{\rm conf}&\simeq\kb[L\ln L-n\ln n-(L-n)\ln(L-n)]\\
+ &=-L\kb[x\ln x+(1-x)\ln(1-x)].\label{eq:vacentropy}
+\end{align}
+This has the same mathematical form as binary ideal mixing (Chapter 16), but the two species are occupied and empty sites. Per mole of sites the entropy is $-R[x\ln x+(1-x)\ln(1-x)]$. The derivative with respect to the number of vacancies at fixed $L$ is $\kb\ln[(1-x)/x]$. Do not confuse the entropy of the full defective crystal with the nonconfigurational formation entropy of one defect, which may include vibrational, magnetic and electronic changes.
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[mtplot,width=.72\linewidth,height=.33\linewidth,xlabel={$x$},ylabel={$S_{\rm conf}/(Lk_B)$},xmin=0,xmax=1,ymin=0,ymax=.75,domain=.001:.999,samples=120]
+\addplot[Accent,thick]{-x*ln(x)-(1-x)*ln(1-x)};
+\end{axis}\end{tikzpicture}\caption{Configurational entropy per site for two possible occupations. Although entropy is small at dilute $x$, its derivative becomes large as $x\to0$.}\end{figure}
+\section{Equilibrium defect populations}\label{sec:21-7}\index{Equilibrium defect populations}
+At fixed $T,p$ and reservoir chemical potentials, let a noninteracting vacancy cost $\Delta h_f$ per defect and have nonconfigurational entropy $\Delta s_f^{\rm nc}$. The single-site formation free energy is $\Delta g_f^0=\Delta h_f-T\Delta s_f^{\rm nc}$. The formation contribution to the total reservoir-constrained free energy is
+\begin{equation}\Delta\mathcal G(x)=Lx\Delta g_f^0+L\kb T[x\ln x+(1-x)\ln(1-x)].\end{equation}
+\begin{derivation}{Minimize the free energy, not only the enthalpy}
+At fixed site count $L$,
+\begin{align}
+\frac{1}{L}\frac{\partial\Delta\mathcal G}{\partial x}&=\Delta g_f^0+\kb T\ln\frac{x}{1-x}=0,\\
+\frac{1}{L}\frac{\partial^2\Delta\mathcal G}{\partial x^2}&=\kb T\left[\frac1x+\frac1{1-x}\right]>0.
+\end{align}
+The stationary solution is therefore the minimum for this model:
+\begin{equation}x=\frac{1}{1+\exp(\Delta g_f^0/\kb T)}.\label{eq:def-exact}\end{equation}
+For $x\ll1$, $1-x\simeq1$, giving the lecture result
+\begin{equation}\boxed{x\simeq\exp(\Delta s_f^{\rm nc}/\kb)\exp(-\Delta h_f/\kb T).}\label{eq:def-dilute}\end{equation}
+With molar formation enthalpy and entropy replace $\kb$ by $R$. The lecture's vacancy chemical potential zero condition is equivalent to stationarity after accounting for atom exchange. For an explicitly fixed site count the variations of occupied sites and vacancies are linked, so the exchange reaction, rather than separate unconstrained variations, must be set to zero.\end{derivation}
+The dilute model predicts nonzero equilibrium vacancies for $T>0$ when the formation energy is finite. The usual low-temperature limit $x\to0$ requires positive formation enthalpy, available sites and equilibrium; quenched defects, imposed nonstoichiometry and degenerate ground states are exceptions to the simple perfect-at-zero-K picture. The lecture suggests $x<0.01$ as a rough dilute guideline, not a universal interaction threshold.
+\begin{workedexample}{2021 Final Q4: antisite couples in CZTS}
+The problem gives 0.2 eV per Cu--Zn antisite couple at room temperature. Treat each couple as one independent defect object, assume equal unit degeneracy and neglect changes in the nonconfigurational entropy. With $T=298$ K,
+\[x\simeq e^{-0.2/(8.61733\times10^{-5}\times298)}=4.15\times10^{-4},\]
+about 0.0415\% of candidate pair sites. If the concentration is halved with the same prefactor,
+\[\frac{x_{\rm new}}{x}=e^{-\delta g_f/(\kb T)}=\tfrac12,\quad
+\boxed{\delta g_f=\kb T\ln2=0.0178\ \mathrm{eV/pair}.}\]
+The question also asks for isovalent substitutions that might suppress antisites. Ag$^+$ for Cu$^+$ and Cd$^{2+}$ or Mg$^{2+}$ for Zn$^{2+}$ are candidate choices; differing size and bonding can make wrong-site substitution less favorable. This is a design hypothesis, not proof of increased formation energy: site preference, competing phase stability and electronic effects must be checked. If the antisites are independent, with two sublattice entropies rather than bound pair sites, the population law is different. The problem specifies a couple energy but no pair-site multiplicity, so the quoted fraction is the intended approximate independent-couple result, not an absolute crystal-wide concentration.\end{workedexample}
+\begin{workedexample}{HW10 Q2: octahedral versus tetrahedral interstitials}
+For $L$ host atoms the supplied counts are $L_o=3L$ and $L_t=6L$. At total carbon content $n_C$, write $n_o+n_t=n_C$, $x_o=n_o/L_o$, $x_t=n_t/L_t$. The problem gives $h_o<h_t$ and ideal mixing on each sublattice, neglecting cross interactions. With equal nonconfigurational insertion entropies, equilibrium requires
+\[h_o+\kb T\ln\frac{x_o}{1-x_o}=h_t+\kb T\ln\frac{x_t}{1-x_t}.\]
+In the dilute limit,
+\begin{align}x_t/x_o&=e^{-(h_t-h_o)/\kb T},\\ n_t/n_o&=2e^{-(h_t-h_o)/\kb T}.\end{align}
+At sufficiently low temperature octahedral occupancy dominates. At high temperature the per-site occupancies become equal, so the more numerous tetrahedral sites contain more carbon. Equal populations occur at $T_*=(h_t-h_o)/(\kb\ln2)$ in this model. No numerical energy difference is given: one cannot prove dominance at every temperature below 298 K. With unequal insertion entropies the prefactor changes. This comparison uses the problem's ideal fixed-host model, not a claim about all real Fe--C phases.\end{workedexample}
+\begin{recipe}{Defect concentration problems}
+Identify site multiplicities and what is conserved; write the formation reaction, including reservoirs and effective charges; choose a common energy normalization; include configurational entropy for each independent sublattice; minimize with atom and charge balances. Use the Boltzmann approximation only after checking dilution.\end{recipe}
+\section{Concentration units and measurements}\label{sec:21-8}\index{Concentration units and measurements}
+The site fraction $x=n/L$ is dimensionless; $100x$ gives site percent and $10^6x$ gives site ppm. Number density $c=xL/V$ is not a fraction. If a sublattice contains $m$ sites per formula unit, the number of its defects per formula unit is $mx$. Do not mix defect pairs, individual defects and total atoms in denominators.
+
+For the dilute model with constant formation enthalpy and entropy, Eq.~\eqref{eq:def-dilute} implies
+\begin{equation}\ln x=\frac{\Delta s_f^{\rm nc}}{\kb}-\frac{\Delta h_f}{\kb}\frac1T.\end{equation}
+The slope versus $1/T$ is $-\Delta h_f/\kb$ and the extrapolated intercept is $+\Delta s_f^{\rm nc}/\kb$. If the horizontal axis is $-1/T$, the slope becomes positive but the intercept stays positive for positive entropy. Lecture 33 p. 15 marks a negative intercept; this conflicts with its preceding exponential expression. The intercept is a formal extrapolation, not a physical prediction at infinite temperature.
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[mtplot,width=.73\linewidth,height=.33\linewidth,xlabel={$1000\,\mathrm K/T$},ylabel={$\ln x$},xmin=0,xmax=2.1,ymin=-17,ymax=3,legend style={at={(.97,.97)},anchor=north east,font=\scriptsize}]
+\addplot[Accent,thick,domain=1.072:2.1]{19/8.314-74000/8.314*x/1000};\addlegendentry{Dilute range}
+\addplot[Muted,dashed,domain=0:1.072]{19/8.314-74000/8.314*x/1000};\addlegendentry{Extrapolation}
+\end{axis}\end{tikzpicture}\caption{Arrhenius representation using the Al formation data from Lecture 33. Horizontal coordinate is the numerical value of $1000\,\mathrm K/T$. Dashed extrapolation extends outside the solid's validity range.}\end{figure}
+\begin{workedexample}{Al vacancy fraction using lecture data}
+Lecture 33 lists $\Delta h_f=74$ kJ/mol and $\Delta s_f^{\rm vib}=19$ J/(mol K), with a near-melting fraction of order $10^{-3}$. Taking an illustrative $T=933$ K,
+\[x=e^{19/8.314-74000/(8.314\times933)}=7.07\times10^{-4}.\]
+At 600 K, the same approximation gives $3.55\times10^{-6}$. The first result is comparable to, not exactly equal to, the lecture's tabulated $9.0\times10^{-4}$; the data are rounded and assumed temperature independent. Both fractions satisfy the dilute criterion.\end{workedexample}
+Resistivity measurements can track vacancy scattering in metals or carrier density in semiconductors. In semiconductors, $\sigma=e(n_e b_e+p_h b_h)$, where $b_e,b_h$ are mobilities; therefore conductivity alone does not uniquely determine a particular defect population without a model for carriers, mobility and ionization. This is a clarification of the measurement discussion in Lecture 33. Density or positron-annihilation methods can provide complementary vacancy information (supplementary context).
+\begin{checkpoint}{Three questions}\begin{enumerate}\item Why can an oxygen vacancy have positive effective charge even though the empty site contains no ion?\item If Zn is added and Ga is removed, what signs do their reservoir terms have in the formation energy?\item Under what assumptions is $x=e^{-\Delta g_f^0/\kb T}$ valid, and why can this formula fail for unbound antisite pairs?\end{enumerate}\end{checkpoint}
+\begin{recap}{Point defects}\(\Delta g_f=G_{\rm def}-G_0-\sum_i n_i\mu_i\); charge neutrality and sublattice balance constrain populations. For independent equivalent sites the exact ideal occupancy is Eq.~\eqref{eq:def-exact}; the dilute limit is Eq.~\eqref{eq:def-dilute}. Normalize energy and entropy per defect or per mole consistently.\end{recap}

@@ -1,0 +1,16 @@
+\begin{document}
+\frontmatter
+\input{frontmatter/title}
+\input{frontmatter/reader-guide}
+% Compact front-matter contents; the body typography is unchanged.
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\mainmatter
+\input{chapters/all-chapters}
+\appendix
+\input{backmatter/appendices}
+\backmatter
+\clearpage
+\renewcommand{\indexname}{Section and topic index}
+\phantomsection\addcontentsline{toc}{chapter}{Section and topic index}
+\printindex
+\end{document}

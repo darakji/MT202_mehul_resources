@@ -1,0 +1,195 @@
+\chapter{Entropy, Fundamental Relations and Equilibrium}\label{ch:02}
+\chapterintro{The first law tells us what is conserved. Entropy tells us which equilibrium state is selected when an internal constraint is removed.}
+\sources{L4 pp. 2--17, L5 pp. 2--24; corresponding 2021 transcripts. HW1 Q6--8, HW2 Q1--2; 2021 M1 Q3.}
+\section{Course postulates}\label{sec:2-1}\index{Course postulates}
+The course adopts a macroscopic, postulate-based formulation of equilibrium thermodynamics. The first law is an independent energy-conservation principle. The four thermodynamic postulates used in Lectures 2--4 are summarized below in the notation of this book.
+\begin{enumerate}
+\item A simple equilibrium system is described by a finite set of extensive thermodynamic coordinates, such as $U,V,\{N_i\}$. Additional coordinates describe additional modes of work or internal constraints.
+\item There exists a function $S=S(U,V,\{N_i\})$ called entropy. Its value is defined for equilibrium states; when internal constraints of an isolated composite system are relaxed, the unconstrained equilibrium state maximizes entropy over all admissible constrained equilibrium states.
+\item Entropy is additive for independent subsystems, extensive, continuous, differentiable in smooth single-phase regions, and monotonically increasing in internal energy at fixed remaining coordinates (in the positive-temperature domain treated by the course).
+\item The entropy vanishes at the state where $(\partial U/\partial S)_{V,N_i}=0$, i.e. at zero absolute temperature, for the ideal equilibrium states to which the Nernst/third-law postulate applies.
+\end{enumerate}
+\begin{pitfall}{The postulate is not a definition of disorder}
+Disorder may be useful microscopic intuition, but it is not the macroscopic mathematical definition of entropy. The third-law statement assumes an appropriate equilibrium ground state (e.g. a perfect crystal without extensive residual degeneracy). Continuity and differentiability are interpreted with care at phase transitions; they are not assumptions of smoothness across every phase boundary.
+\end{pitfall}
+\section{Entropy maximization and energy minimization}\label{sec:2-2}\index{Entropy maximization and energy minimization}
+Imagine two chambers in an isolated rigid vessel. An internal constraint fixes the location of the partition, so that each chamber can reach its own constrained equilibrium. If the partition is released, the two volumes can change while their sum stays constant. The entropy of the newly accessible state is greater than or equal to the entropy of the initial constrained state. This is not a maximization with respect to arbitrary changes in the total energy: total energy is fixed by isolation.
+
+Let $\xi$ denote a permitted internal coordinate, e.g. the volume of chamber 1 at fixed total volume and energy. The stationary condition and a sufficient nondegenerate local stability condition are
+\begin{equation}
+\pd{S}{\xi}{U,V,N}=0,\qquad \left(\frac{\partial^2 S}{\partial\xi^2}\right)_{U,V,N}<0.
+\end{equation}
+At a boundary of the allowed domain, the stationary derivative may not vanish; then the permitted one-sided variations decide stability. A local maximum is not necessarily the global maximum. Multiple internal coordinates require a negative semidefinite Hessian at a maximum (negative definite is a sufficient local test).
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+\draw[mtaxis] (0,0)--(7.6,0) node[right] {$\xi$};\draw[mtaxis] (0,0)--(0,3.6) node[above] {$S$};
+\draw[mtcurve,domain=.6:7,samples=80] plot (\x,{3.2-.20*(\x-3.8)^2});
+\node[mtpoint] at (1.6,2.232){};\draw[mtaux] (1.6,0) node[below] {$\xi_i$}--(1.6,2.232);\node[mtpoint] at (3.8,3.2){};\draw[mtaux] (3.8,0) node[below] {$\xi_{\rm eq}$}--(3.8,3.2);
+\draw[->,Ink,thick] (1.8,2.4)--(3.3,3.08);\node[above right] at (3.8,3.2){maximum};\node[left] at (1.6,2.05){constrained};
+\end{tikzpicture}\caption{Relaxing an internal constraint allows the isolated composite system to access a higher-entropy equilibrium. The curve is schematic.}\label{fig:entropymax}
+\end{figure}
+Because $S$ increases monotonically with $U$, the fundamental relation can be inverted to obtain $U=U(S,V,\{N_i\})$. A mathematically equivalent extremum principle is that energy is minimized at fixed entropy and remaining extensive constraints. To see this, write at fixed $V,N$,
+\[0=\dd S=\pd{S}{U}{\xi}\dd U+\pd{S}{\xi}{U}\dd\xi.\]
+Using $\pd{S}{U}{\xi}=1/T$, we obtain
+\[\pd{U}{\xi}{S}=-T\pd{S}{\xi}{U}.\]
+At a stationary state, a second differentiation gives $U_{\xi\xi}|_S=-T S_{\xi\xi}|_U>0$ if $T>0$ and the entropy maximum is nondegenerate. Thus the two formulations identify the same stable state with different fixed variables. They are not assertions that $U$ decreases during isolated relaxation.
+\section{Admissibility of fundamental relations}\label{sec:2-3}\index{Admissibility of fundamental relations}
+The entropy of two independent subsystems is $S_{\rm tot}=S^1+S^2$. Extensivity gives the homogeneity condition
+\begin{equation}\label{eq:homogS}
+S(\lambda U,\lambda V,\lambda N_1,\ldots)=\lambda S(U,V,N_1,\ldots),\qquad\lambda>0.
+\end{equation}
+The energy representation obeys the corresponding degree-one relation in $S,V,N_i$. Positivity of $T$ requires $\partial S/\partial U>0$, or equivalently $\partial U/\partial S>0$. These are powerful tests for rejecting inadmissible proposed fundamental equations. The logarithm and exponential of dimensionful variables are understood as functions of appropriately nondimensionalized arguments (a fixed reference may be implicit in exam problems).
+\begin{recipe}{Fundamental-relation questions}
+\begin{enumerate}
+\item Identify the representation: is $S$ a function of extensive energy coordinates, or $U$ a function of extensive entropy coordinates?
+\item Multiply \emph{every} extensive argument by $\lambda$. Extract powers of $\lambda$ and check whether the entire expression scales as $\lambda$.
+\item Compute $\pd{S}{U}{V,N}$ or $\pd{U}{S}{V,N}$, and check its sign over the stated positive-temperature domain, not only at one point.
+\item Check smoothness and, when asked about actual stable equilibrium, concavity of $S$ or convexity of $U$ under allowed variations. Check the third-law limit separately if that postulate is included.
+\end{enumerate}
+\end{recipe}
+\begin{workedexample}{Representative entropy tests (2021 Midterm 1 Q3, selected options)}
+The first candidate in the exam is $S=(N^2V^2U^3)^{1/7}\exp(-N^2/V^2)$ for positive $N,V,U$. The product scales as $\lambda^{(2+2+3)/7}=\lambda$, and the exponential is invariant. Thus it passes the homogeneity test. Also
+\[\pd{S}{U}{V,N}=\frac{3S}{7U}>0.\]
+It passes the positive-temperature and extensivity tests taught in the early lectures. This alone does not establish global concavity; for a physically stable fundamental relation one must also test permitted fluctuations.
+
+The second candidate is $S=(NVU)^{1/3}\sin(U/V)\cos(N/V)$. It scales as $\lambda$ because the arguments of both trigonometric functions are invariant. But
+\[\pd{S}{U}{V,N}=(NV)^{1/3}\cos(N/V)\left[\frac{\sin(U/V)}{3U^{2/3}}+\frac{U^{1/3}}{V}\cos(U/V)\right].\]
+Its sign is not always positive. For example at $U/V=\pi$ and $\cos(N/V)>0$, the derivative is negative. Therefore it fails the course's monotonicity test on the unrestricted positive domain.
+\end{workedexample}
+\begin{workedexample}{Energy representation: a scaling test}
+Consider the third exam option $U=S^3/(NV^2)+\ln[S/(NV)]$. Under scaling,
+\[U(\lambda S,\lambda V,\lambda N)=\frac{S^3}{NV^2}+\ln\frac{S}{NV}-\ln\lambda.\]
+This is not $\lambda U$. Even if the temperature derivative happens to be positive, the equation is not extensive. It can therefore be rejected without evaluating additional derivatives. Here the constant factors needed for physical dimensions have been left implicit, as in the original exam expression.
+\end{workedexample}
+\section{Energy and entropy representations}\label{sec:2-4}\index{Energy and entropy representations}
+Write the total differential of $U(S,V,N_1,\dots,N_r)$:
+\begin{align}
+\dd U&=\pd{U}{S}{V,N_i}\dd S+\pd{U}{V}{S,N_i}\dd V+\sum_i\pd{U}{N_i}{S,V,N_{j\ne i}}\dd N_i\\
+&=T\dd S-p\dd V+\sum_i\mu_i\dd N_i.\label{eq:fund1}
+\end{align}
+The derivative coefficients define the conjugate intensive variables $T$, $-p$, and $\mu_i$. All terms have energy units. The chemical potential $\mu_i$ is energy per mole associated with a variation in amount at fixed other natural coordinates. Its alternative Gibbs-energy definition will be derived in Chapter 8.
+
+Solving Eq.~\eqref{eq:fund1} for $\dd S$ gives the entropy representation directly, without memorizing another set of signs:
+\begin{equation}\label{eq:fundS}
+\boxed{\dd S=\frac{\dd U}{T}+\frac pT\dd V-\sum_i\frac{\mu_i}{T}\dd N_i.}
+\end{equation}
+Therefore $S_U=1/T$, $S_V=p/T$ and $S_{N_i}=-\mu_i/T$ (other natural variables fixed). The corresponding coefficients are called entropic potentials in the course. If another work term $Y\dd X$ occurs in $\dd U$, then $-(Y/T)\dd X$ occurs in $\dd S$.
+\begin{intuition}{Why entropy has units J/K}
+For reversible heat transfer in a closed system with only reversible boundary work, comparison of the first law and Eq.~\eqref{eq:fund1} gives $\delta Q_{\rm rev}=T\dd S$. Thus entropy changes can be measured by reversible heat divided by absolute temperature. This does not say that actual heat divided by temperature equals entropy change on an irreversible path.
+\end{intuition}
+For one species the molar fundamental equation is $s=s(u,v)$ with $s=S/N$, $u=U/N$, $v=V/N$. Dividing by amount is not a change of the underlying physical description. At fixed $N$, $\dd u=T\dd s-p\dd v$. If $N$ varies, use the total differential before normalizing.
+\section{Equations of state and variable counting}\label{sec:2-5}\index{Equations of state and variable counting}
+A fundamental relation contains the complete equilibrium thermodynamic information for the variables used. An equation of state (EOS) gives only part of that information. For example,
+\[T=T(S,V,N),\qquad p=p(S,V,N),\qquad \mu=\mu(S,V,N)\]
+can be calculated by differentiating $U$. The ideal-gas relation $pV=NRT$ is a thermal EOS; alone it does not specify the temperature dependence of internal energy. The caloric relation is additional information.
+
+The lecture's counting rule is easiest to apply using conjugate pairs. Suppose there are $k$ independent displacement coordinates besides entropy (include each independent amount coordinate if it is variable). The equilibrium fundamental relation is a function of $k+1$ extensive variables. Its derivatives define $k+1$ intensive partners. Of the $2(k+1)$ variables in those pairs, at most $k+1$ are independent. Additional imposed constraints or conservation laws can reduce the count further.
+\begin{workedexample}{Counting a simple gas and a fixed-composition system}
+For $U(S,V,N)$, the conjugate pairs are $(T,S),(-p,V),(\mu,N)$. There are six coordinates in these pairs; three independent ones are sufficient. If the amount is fixed, only two independent state variables remain, e.g. $T,V$. If the gas is also isothermal, only one remains. $U$ itself is a state function of those independent variables, not an extra independent coordinate.
+\end{workedexample}
+\begin{pitfall}{Two different counts}
+Counting independent state variables is not the same as counting independent intensive variables alone. Even when $T,p$ fix every intensive property of a pure single-phase system, its total size $N$ remains an independent extensive variable unless fixed. In a multiphase system the phase rule concerns intensive coexistence variables; phase amounts are determined by overall balances.
+\end{pitfall}
+\section{Derivative identities}\label{sec:2-6}\index{Derivative identities}
+Thermodynamics makes repeated use of a few calculus identities. The subscripts on partial derivatives tell us exactly what is held constant. In the following identities all functions are smooth in the region of interest and local inverses exist whenever a denominator is used. Variables not explicitly mentioned are held fixed consistently.
+\subsection*{1. Exact differentials and mixed derivatives}
+For $f=f(x,y)$, write $\dd f=M\dd x+L\dd y$, where $M=f_x$ and $L=f_y$. Equality of mixed derivatives implies
+\begin{equation}\pd{M}{y}{x}=\pd{L}{x}{y}.\end{equation}
+This is the mathematical origin of Maxwell relations. It does not apply to an arbitrary inexact differential such as $\delta Q$.
+\subsection*{2. Reciprocal and introducing-variable rules}
+Along the curve $z=\mathrm{constant}$, a locally invertible function $x(y)$ gives
+\[\pd{x}{y}{z}=\frac{1}{\pd{y}{x}{z}}.\]
+If both $x$ and $y$ vary with a parameter $w$ while $z$ is fixed, the chain rule gives
+\[\pd{x}{y}{z}=\pd{x}{w}{z}\pd{w}{y}{z}=\frac{\pd{x}{w}{z}}{\pd{y}{w}{z}}.\]
+The fixed variable must be the same in both factors. Treating partial derivatives as fractions without checking the constraints is not valid.
+\subsection*{3. Change-of-base (cyclic) rule}
+For $z=z(x,y)$, fixing $z$ gives
+\[0=\pd{z}{x}{y}\dd x+\pd{z}{y}{x}\dd y.\]
+Solving gives $\pd{x}{y}{z}=-\pd{z}{y}{x}/\pd{z}{x}{y}$, or
+\begin{equation}\label{eq:cyclic1}
+\boxed{\pd{x}{y}{z}\pd{y}{z}{x}\pd{z}{x}{y}=-1.}
+\end{equation}
+The minus sign is a direct consequence of setting a total differential to zero.
+\subsection*{4. Functional-derivative rule}
+If $x=x(f,y)$ and $y=y(f,z)$, differentiating at fixed $z$ yields
+\begin{equation}
+\pd{x}{f}{z}=\pd{x}{f}{y}+\pd{x}{y}{f}\pd{y}{f}{z}.
+\end{equation}
+This rule is needed whenever changing one variable also changes an intermediate variable. For example, when differentiating $U(T,V)$ with respect to $T$ at fixed $p$, $V$ generally changes too. The second chain-rule term cannot be dropped.
+\Needspace{5\baselineskip}
+\begin{workedexample}{A change of variables using an EOS}
+For $p=NR T/V$ at fixed amount, $\pd{p}{T}{V}=NR/V$ and $\pd{p}{V}{T}=-NRT/V^2$. At fixed $p$, the cyclic identity gives
+\[\pd{V}{T}{p}=-\frac{NR/V}{-NRT/V^2}=\frac VT.\]
+This also follows by differentiating $V=NRT/p$ directly. The cyclic identity is useful when an explicit inverse EOS is unavailable.
+\end{workedexample}
+\section{Thermal, mechanical and chemical equilibrium}\label{sec:2-7}\index{Thermal, mechanical and chemical equilibrium}
+Consider two internally equilibrated subsystems $1$ and $2$ within an isolated composite. If the boundary permits exchange of energy, volume and a single species, then $\dd U^2=-\dd U^1$, $\dd V^2=-\dd V^1$, $\dd N^2=-\dd N^1$. The total entropy variation follows from Eq.~\eqref{eq:fundS}:
+\begin{align}\label{eq:compositevariation}
+\dd S_{\rm tot}={}&\left(\frac1{T^1}-\frac1{T^2}\right)\dd U^1
++\left(\frac{p^1}{T^1}-\frac{p^2}{T^2}\right)\dd V^1\\
+&-\left(\frac{\mu^1}{T^1}-\frac{\mu^2}{T^2}\right)\dd N^1.\notag
+\end{align}
+For freely and independently variable coordinates at an interior entropy maximum, their coefficients must vanish. For forbidden exchanges the corresponding differential is zero and no equality follows from that variation.
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\t/\a in {0/Thermal/$\dd U$,4.3/Mechanical/$\dd V$,8.6/Chemical/$\dd N_i$}{
+\draw[Ink,thick] (\x,0) rectangle +(3.7,1.8);\draw[Muted,dashed,thick] (\x+1.85,0)--+(0,1.8);
+\node at (\x+.8,1.35){1};\node at (\x+2.9,1.35){2};
+\draw[Accent,thick,<->] (\x+.8,.65)--(\x+2.9,.65) node[midway,above,fill=white]{\a};\node[below] at (\x+1.85,-.08){\t};}
+\end{tikzpicture}\caption{Independent permitted exchanges used in the entropy variation. The mechanical and chemical equilibrium derivations below also allow heat exchange.}\label{fig:exchanges}
+\end{figure}
+\subsection*{Thermal equilibrium}
+A fixed, impermeable, diathermal wall permits energy exchange but not volume or matter exchange. Thus $\dd S_{\rm tot}=(1/T^1-1/T^2)\dd U^1=0$ for arbitrary $\dd U^1$, giving
+\[T^1=T^2.\]
+If $T^1>T^2$, then $1/T^1-1/T^2<0$; entropy increases when $\dd U^1<0$, so energy flows from hotter to colder in this heat-only exchange. Equality of temperature is the thermal equilibrium condition underlying the zeroth law.
+\subsection*{Mechanical equilibrium}
+For a movable diathermal impermeable wall, $\dd U^1$ and $\dd V^1$ may vary independently, while $\dd N^1=0$. Both coefficients vanish:
+\[T^1=T^2,\qquad \frac{p^1}{T^1}=\frac{p^2}{T^2}\quad\Longrightarrow\quad p^1=p^2.\]
+If temperatures are already equal, the entropy increases when the higher-pressure chamber expands. This pressure equality assumes a freely moving piston without additional applied load, gravity or friction; these can change the mechanical balance.
+\subsection*{Chemical equilibrium}
+For a fixed diathermal wall permeable to species $i$, $\dd V^1=0$ and $\dd N_i^1$ can vary independently of energy. Hence $T^1=T^2$ and $\mu_i^1=\mu_i^2$. If the membrane is impermeable to species $j$, no equality for $\mu_j$ is required. At equal $T$, transfer of species $i$ from larger to smaller chemical potential raises total entropy. For charged species, the corresponding electrochemical potential must be used when electrical forces are present (Chapter 15).
+\begin{keyresult}{Equilibrium is conditional}
+For a simple composite with free thermal, mechanical and chemical exchange, equilibrium implies equal $T$, $p$ and every exchangeable $\mu_i$. Equalities are required only for genuinely free variations, and stationarity must be supplemented by stability. A temperature equality alone does not imply full thermodynamic equilibrium.
+\end{keyresult}
+\section{Constrained composite systems}\label{sec:2-8}\index{Constrained composite systems}
+A frequent exam problem changes the properties of an internal piston or membrane. The outer container remains isolated but the allowed exchanges inside it change. Use separate variables for the two subsystems and enforce conservation laws for the whole composite, not each individual chamber. Then apply the equilibrium conditions that correspond to the newly released constraints.
+\begin{recipe}{Solve a composite equilibrium problem}
+\begin{enumerate}
+\item Specify the outer boundary. Write total conserved energy, volume and amounts as appropriate.
+\item Specify the internal wall: movable or rigid, diathermal or adiabatic, permeable or impermeable. Make a list of permitted changes.
+\item Determine the required equilibrium equalities. Do not automatically set both temperatures and pressures equal.
+\item Express each subsystem's unknowns using its own EOS or fundamental relation; impose conservation and solve.
+\item Check that the final values are positive and within the allowed domain. If information is insufficient, identify the missing property or constraint rather than assuming it.
+\end{enumerate}
+\end{recipe}
+\begin{workedexample}{Energy partition at equal temperature (HW2 Q1)}
+Systems A and B obey $U^A=\tfrac32 RN^A T^A$ and $U^B=\tfrac52 RN^B T^B$. For $N^A=2$, $N^B=3$ mol, the total energy is $2500$ J. The wall is rigid and diathermal, so $T^A=T^B=T_f$ but volumes do not change. Energy conservation gives
+\begin{align*}
+2500&=R T_f\left(\tfrac32\times 2+\tfrac52\times3\right)=10.5RT_f,\\
+T_f&=\frac{2500}{10.5(8.314)}=28.64\,\mathrm K,\\
+U^A&=\frac{3}{10.5}(2500)=714.29\,\mathrm J,\quad U^B=1785.71\,\mathrm J.
+\end{align*}
+The low temperature reflects the assumed EOS and supplied total energy. In part (a), the initial temperatures are instead 250 and 350 K. The same conservation argument gives
+\[T_f=\frac{3(250)+7.5(350)}{10.5}=321.43\,\mathrm K.\]
+This is a heat-capacity-weighted average, not an arithmetic average.
+\end{workedexample}
+\begin{workedexample}{Movable diathermal piston (HW2 Q2)}
+Use the same caloric EOS, with $N^A=0.5$, $N^B=0.75\,\mathrm{mol}$, initial $T^A=200$, $T^B=300\,\mathrm K$, total volume $0.020\,\mathrm{m^3}$. Both obey $pV=NRT$. At final equilibrium $T^A=T^B=T_f$ and $p^A=p^B=p_f$.
+\begin{align*}
+\frac{U_{\rm tot}}R&=\tfrac32(0.5)(200)+\tfrac52(0.75)(300)=712.5\,\mathrm{mol\,K},\\
+T_f&=\frac{712.5}{\tfrac32(0.5)+\tfrac52(0.75)}=271.43\,\mathrm K.
+\end{align*}
+The equal pressures and temperatures imply $V^A/V^B=N^A/N^B=2/3$. Thus $V^A=8\,\mathrm L$, $V^B=12\,\mathrm L$, and
+\[p_f=\frac{(1.25)(8.314)(271.43)}{0.020}=1.41\times10^5\,\mathrm{Pa}.\]
+The final temperature lies between the initial temperatures; both energy and volume are conserved. The mole numbers of each chamber remain fixed because the piston is impermeable.
+\end{workedexample}
+\begin{pitfall}{Adiabatic movable pistons}
+A movable adiabatic piston can do work between chambers even without heat exchange. Mechanical equilibrium may give $p^1=p^2$ but it does not in general require $T^1=T^2$. If the problem stipulates reversible adiabatic changes of each gas, use its individual isentropic relation as an additional constraint. Without enough initial-state information or assumptions about the process, the final energy partition is not uniquely fixed merely by the two equilibrium pressures.
+\end{pitfall}
+\begin{recap}{Chapter 2}
+Entropy is extensive and maximized at fixed total conserved coordinates when internal constraints are relaxed. The fundamental energy and entropy differentials yield all conjugate variables. Test proposed relations by scaling and derivative signs, then assess stability for the appropriate allowed variations. Derive equilibrium equalities from the permitted variations, not from an automatic list of equal temperatures, pressures and chemical potentials.
+\end{recap}
+\begin{checkpoint}{Test your understanding}
+\begin{enumerate}\item A proposed relation scales correctly with system size. Is that sufficient to prove it is admissible?\item Can a rigid diathermal wall support unequal pressures at equilibrium? Explain.\item Why is time invariance alone insufficient to identify thermodynamic equilibrium?\end{enumerate}
+\end{checkpoint}
+\sources{Further practice: HW1 Q6--8, HW3 Q1--2; 2021--2025 M1 fundamental-relation and constrained-piston problems.}

@@ -1,0 +1,9 @@
+Let $y=\epsilon/(k_BT)>0$. The single-site partition function is $1+e^{-y}$, and the given $F=-Nk_BT\ln(1+e^{-y})$. At fixed $V,N$,
+\[\frac{\dd y}{\dd T}=-\frac{y}{T},\qquad \frac{\dd}{\dd T}\ln(1+e^{-y})=\frac{y}{T(1+e^y)}.\]
+Therefore
+\[\boxed{S=Nk_B\left[\ln(1+e^{-y})+\frac{y}{1+e^y}\right]},\qquad
+\boxed{U=F+TS=\frac{N\epsilon}{1+e^y}}.\]
+At $T\to0^+$, $y\to\infty$, $ye^{-y}\to0$, $U,S\to0$ (unique all-up ground state). At $T\to\infty$, $y\to0$, $S\to Nk_B\ln2$, $U\to N\epsilon/2$ (two equiprobable states per site). The extensive factor $N$ ensures homogeneous scaling at fixed density; write $u=U/(N\epsilon)$, then
+\[S=-Nk_B[u\ln u+(1-u)\ln(1-u)],\quad S_U=\frac{k_B}{\epsilon}\ln\frac{1-u}{u}=1/T.\]
+On the positive-temperature branch $0<u<1/2$, $S_U>0$, $S_{UU}=-k_B/[N\epsilon^2u(1-u)]<0$, and $S\to0$ as $T\to0$. Additivity and entropy maximization follow for independent sites at fixed site inventory; $C_V=N\epsilon^2e^y/[k_BT^2(1+e^y)^2]>0$. Thus it satisfies the course postulates on the intended positive-temperature branch, subject to fixed lattice background. The bounded spectrum also permits a negative-temperature branch if population inversion is allowed; the monotonicity postulate of this course is restricted to ordinary positive $T$. The formula contains no mechanical EOS, so does not establish stability under arbitrary volume changes.
+\begin{figure}[H]\centering\includegraphics[width=.62\linewidth]{figures/pyq21_two_state.pdf}\caption{Entropy of independent two-level centers; the gap symbol in the plotted model corresponds to $\epsilon$ here.}\end{figure}

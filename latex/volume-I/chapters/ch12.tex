@@ -1,0 +1,63 @@
+\chapter{Vapour Pressure, Humidity and Condensation}\label{ch:12}
+\sources{Lecture 20, pp. 1--11; L20 transcript; L21 p. 15 and final discussion; HW8 Q4--7.}
+\chapterintro{A gas can occupy an enormous volume while a small condensed phase fixes its equilibrium partial pressure. Distinguishing actual partial pressure from saturation pressure is the essential idea behind all the problems in this chapter.}
+\section{Saturation pressure}\label{sec:12-1}\index{Saturation pressure}
+The vapour pressure $p^*(T)$ of a pure condensed phase is the equilibrium pressure of its vapour at temperature $T$, for the unary bulk system. In the presence of an inert gas we approximate the equilibrium vapour partial pressure by this same value, neglecting the effect of the additional pressure on condensed-phase chemical potential. The equilibrium condition is $\mu^{\rm condensed}=\mu^g$. For a dilute vapour we may write $\mu^g(T,p)=\mu_g^\circ(T)+RT\ln(p/p^\circ)$.
+
+If the actual vapour partial pressure $p_v$ is below $p^*$, the vapour chemical potential is lower than that at saturation, and evaporation or sublimation is favored if condensed material is available. If $p_v>p^*$, condensation is favored. Equality does not imply that the quantities of the phases are equal; it simply removes the thermodynamic driving force for net transfer.
+\begin{intuition}{Why saturation pressure is fixed}
+A closed chamber containing liquid and vapour at fixed temperature can adjust the relative amounts of the two phases. Decreasing the gas volume initially increases the vapour pressure, but condensation restores the equilibrium pressure. If there is no condensed phase left, the actual vapour pressure can instead vary with the amount and volume.\end{intuition}
+\section{Partial pressure and ideal-gas mixture}\label{sec:12-2}\index{Partial pressure and ideal-gas mixture}
+Let $N_i$ moles of species $i$ share the same gas volume $V_g$ at temperature $T$. For ideal gases,
+\begin{align}p_i&=\frac{N_iRT}{V_g},\\p_{\rm tot}&=\sum_i p_i=\frac{\sum_i N_iRT}{V_g},\\x_i^g&=\frac{N_i}{\sum_j N_j}=\frac{p_i}{p_{\rm tot}}.\end{align}
+The notional volume occupied by component $i$ at the mixture temperature and total pressure is $V_i=N_iRT/p_{\rm tot}$, so $x_i^g=V_i/V_g$ for ideal gases. The real components are not confined to separate subvolumes: each explores the full chamber. For an ideal vapour mixture in contact with a solution, each species has its own equilibrium partial pressure, but its value depends on the condensed-phase activity (see Chapter 15). One must not add pure-component vapour pressures indiscriminately.
+\begin{workedexample}{Partial versus total pressure}
+Suppose moist air at total pressure 100 kPa contains 2 mole percent water vapour. Then $p_{\rm H_2O}=0.02(100)=2$ kPa. If the saturation pressure is 3 kPa at that temperature, relative humidity is $2/3=66.7\%$, not 2\%. The water vapour does not separately occupy 2\% of the room.\end{workedexample}
+\section{Standard versus normal boiling conventions as used in class}\label{sec:12-3}\index{Standard versus normal boiling conventions as used in class}
+The lecture calls the temperature at which $p^*=1$ atm the standard boiling point (or standard sublimation temperature). This is the convention used in the course problems. In modern terminology ``normal boiling point'' specifically uses 1 atm; a 1 bar standard state must not be silently substituted into a calculation using 1 atm. In a pure liquid at external pressure $p_{\rm ext}$, the bulk boiling condition is $p^*(T_b)=p_{\rm ext}$, ignoring surface curvature and hydrostatic corrections. Surface evaporation can occur below this boiling temperature.
+\begin{workedexample}{Boiling at reduced pressure}
+Taking $T_1=373$ K, $p_1=1$ atm, $p_2=0.83$ atm and $\Delta h=40600\,\mathrm{J/mol}$, Eq.~\eqref{eq:cc-vap} gives
+\[\frac1{T_2}=\frac1{373}-\frac{8.314}{40600}\ln(0.83),\qquad T_2\simeq367.8\,\mathrm K.\]
+The lowered boiling temperature is consistent with the positive slope of the liquid--gas coexistence curve.\end{workedexample}
+\section{Condensation in fixed-volume or compressed systems}\label{sec:12-4}\index{Condensation in fixed-volume or compressed systems}
+Consider a pure condensable species in an initially evacuated vessel at a specified $T$. The condensed phase must first be identified from its phase diagram; do not assume liquid at every temperature. With negligible condensed volume, the maximum vapour amount in equilibrium with that condensed phase is
+\begin{equation}N_g^{\rm sat}=\frac{p^*(T)V}{RT}.\end{equation}
+If total amount $N<N_g^{\rm sat}$, the vessel contains only unsaturated gas. If $N>N_g^{\rm sat}$, the equilibrium vapour amount is $N_g^{\rm sat}$ and the remainder is condensed. At equality the gas is saturated with vanishing condensed amount. When condensed volume matters, replace $V$ by $V-N_c v_c$ and solve with $N=N_g+N_c$.
+\begin{recipe}{Closed vessel phase calculation}\begin{enumerate}\item Determine the stable condensed phase at the supplied temperature and relevant pressure.\item Evaluate its saturation pressure using the supplied vapour-pressure relation.\item Test the hypothetical all-gas pressure $NRT/V_g$ against $p^*$.\item If condensation occurs, calculate $N_g$ at saturation and $N_c=N-N_g$.\item Verify that phase amounts are nonnegative and report the final pressure.\end{enumerate}\end{recipe}
+\begin{workedexample}{HW8 Q5: silver in an evacuated chamber}
+The supplied data are $N=100/107.87=0.9270$ mol (using the usual Ag molar mass), $T=1500$ K, $V=1\,\mathrm{m^3}$, $T_m=1235$ K, and $\ln(p_l^*/\mathrm{atm})=12.5-30671/T$. Ag expands on melting; at the low pressure and $T>T_m$, liquid is the appropriate condensed phase. Then
+\begin{align*}p_l^*&=\exp(12.5-30671/1500)\,\mathrm{atm}\\&\simeq3.536\times10^{-4}\,\mathrm{atm}\simeq35.83\,\mathrm{Pa},\\p_{\rm all\ gas}&=0.9270(8.314)(1500)/1\simeq11560\,\mathrm{Pa}.\end{align*}
+The all-gas trial exceeds saturation. The gas amount at equilibrium is $35.83/(8.314\times1500)\simeq0.002873$ mol, giving $f_g\simeq0.00310$, $f_l\simeq0.99690$. Thus about 0.310\% of the Ag is gas and 99.690\% is liquid. The melting enthalpy is not required for this phase-amount calculation. Condensed volume is neglected.
+\end{workedexample}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (4,4);\fill[Accent!15](.05,.05)rectangle(3.95,.7);\draw[mtcurve](0,.7)--(4,.7);\node at(2,.35){Liquid};\node[align=center]at(2,2.4){$N_2$ + saturated\\water vapour};\draw[line width=2pt](0,4)--(4,4);\draw[mtaxis](4.6,2)--(6.2,2)node[midway,above]{$V_g/2$};\draw[thick](7,0)rectangle(11,2.6);\fill[Accent!15](7.05,.05)rectangle(10.95,.95);\draw[mtcurve](7,.95)--(11,.95);\node at(9,.45){More liquid};\node[align=center]at(9,1.8){$2p_{N_2}$, $p^*$};\draw[line width=2pt](7,2.6)--(11,2.6);\end{tikzpicture}\caption{Isothermal compression of a gas mixture in contact with liquid, schematic. The inert-gas pressure increases while the saturated condensable component condenses.}\end{figure}
+For the classroom example, halve $V_g$ at fixed $T$ while water remains liquid--vapour saturated. The inert nitrogen amount is conserved, so $p_{N_2,f}=2p_{N_2,i}$. The water vapour amount halves and its partial pressure stays $p^*$. Therefore
+\[p_{{\rm tot},f}=2p_{N_2,i}+p^*<2(p_{N_2,i}+p^*)=2p_{{\rm tot},i}.\]
+The inequality follows from condensation, not from a deviation from ideal-gas behaviour. Liquid volume is taken negligible and the gas components are ideal.
+\section{Relative humidity}\label{sec:12-5}\index{Relative humidity}
+Define relative humidity as a fraction $r=p_v/p^*(T)$; multiply by 100 to express it in percent. If no water is added or removed and moist air cools at approximately constant total pressure with constant gas composition before condensation, then $p_v$ is approximately constant. The saturation pressure decreases as the air cools. With constant latent heat,
+\begin{equation}r_f=r_i\exp\left[\frac{\Delta h_{\rm vap}}R\left(\frac1{T_f}-\frac1{T_i}\right)\right].\end{equation}
+This expression predicts the \emph{trial} humidity before condensation. If it exceeds one, condensation is thermodynamically favored, and the final equilibrium relative humidity is one, not a persistent value above one. For a sealed rigid vessel with fixed vapour amount prior to condensation, $p_v\propto T$, so multiply the expression by $T_f/T_i$ instead. The boundary conditions matter.
+\section{Dew point}\label{sec:12-6}\index{Dew point}
+At the dew point $T_d$, the actual vapour pressure equals the saturation pressure. Starting from $r_i<1$ and assuming constant $p_v$ before condensation,
+\begin{align}p^*(T_d)&=r_i p^*(T_i),\\\ln r_i&=\frac{\Delta h_{\rm vap}}R\left(\frac1{T_i}-\frac1{T_d}\right),\\\boxed{T_d=\left[\frac1{T_i}-\frac R{\Delta h_{\rm vap}}\ln r_i\right]^{-1}.}\end{align}
+Because $\ln r_i<0$, $T_d<T_i$ as expected. The equation is an approximate ideal-vapour result using constant enthalpy of vaporization.
+\begin{figure}[H]\centering
+\begin{tikzpicture}\draw[mtaxis](0,0)--(9,0)node[right]{$T$};\draw[mtaxis](0,0)--(0,4.6)node[above]{$p_v$};\draw[mtcurve](.5,.4)..controls(2.5,.75)and(4.5,1.5)..(5.65,2)..controls(6.6,2.5)and(7.3,3.2)..(8,4.1)node[above]{$p^*(T)$};\draw[mtaux](.4,2)--(8,2)node[right]{$p_{v,i}$};\node[mtpoint]at(5.65,2){};\draw[mtaux](5.65,0)node[below]{$T_d$}--(5.65,2);\draw[mtaux](7.6,0)node[below]{$T_i$}--(7.6,2);\draw[mtaxis](7.5,1.8)--(5.8,1.8);\node at(2.1,2.65){Supersaturated trial};\node at(7.2,.9){Unsaturated};\end{tikzpicture}\caption{Cooling at approximately constant vapour partial pressure until the dew point. Beyond the intersection, equilibrium condensation reduces the partial pressure to saturation.}\end{figure}
+\begin{workedexample}{HW8 Q7: cooling moist air}
+At $28^\circ$C ($301.15$ K), $r_i=0.60$; the forecast minimum is $15^\circ$C ($288.15$ K). Take $\Delta h=40600$ J/mol. The hypothetical constant-partial-pressure result is
+\[r_f=0.60\exp\left[\frac{40600}{8.314}\left(\frac1{288.15}-\frac1{301.15}\right)\right]\simeq1.247.\]
+The dew point is $291.95$ K ($18.80^\circ$C), so the air reaches saturation before 15$^\circ$C. Condensation is feasible; rain is not guaranteed. The question's phrase ``humidity doesn't change'' is interpreted as constant vapour content at nearly constant total pressure prior to condensation, not as constant relative humidity (which would preclude this calculation).\end{workedexample}
+\section{Precipitation feasibility}\label{sec:12-7}\index{Precipitation feasibility}
+Supersaturation supplies a thermodynamic driving force for condensation or deposition. Whether droplets nucleate, grow and fall as rain depends on atmospheric dynamics, aerosols and kinetics. The course problems estimate feasibility rather than a complete weather forecast.
+\begin{workedexample}{HW8 Q6: 20\% larger saturation pressure}
+Under the question's simplified rainfall model, set $p_2^*/p_1^*=1.20$, $T_1=289.15$ K, and $\Delta h=40600$ J/mol. Then
+\[T_2=\left[\frac1{289.15}-\frac{8.314}{40600}\ln1.20\right]^{-1}=292.31\,\mathrm K.\]
+The estimated warming is $3.16$ K. This is a result of the supplied proportionality and temperature assumptions; it is not a quantitative prediction of flood thresholds in real cities.\end{workedexample}
+\section{Non-ideal corrections only as taught}\label{sec:12-8}\index{Non-ideal corrections only as taught}
+Lecture 20 introduces a dimensionless effective factor through $p_i=f_i p_{\rm tot}$ and calls it fugacity. We record that notation to make the lecture readable, but distinguish it from the conventional thermodynamic fugacity $\widehat f_i$, which has dimensions of pressure. Conventionally
+\[\widehat f_i=\phi_i x_i^g p_{\rm tot},\quad \mu_i=\mu_i^\circ+RT\ln(\widehat f_i/p^\circ).\]
+For ideal gases $\phi_i=1$ and $\widehat f_i=p_i=x_i^g p_{\rm tot}$. This clarification prevents interpreting the dimensionless lecture factor as a pressure. The ideal-gas homework calculations require no non-ideal model. We postpone solution activity to its dedicated chapter.
+\begin{recap}{Saturation and mass balance}First determine $p^*(T)$; compare it with the hypothetical actual partial pressure; then impose equilibrium and mass conservation if condensation occurs. For humidity, use water partial pressure, not atmospheric total pressure.\end{recap}
+\begin{checkpoint}{Chapter 12}\begin{enumerate}\item Why does the partial pressure of saturated steam not double when the gas volume halves isothermally?\item What happens if $N<p^*V/(RT)$ in an evacuated vessel?\item Does a trial relative humidity of 125\% guarantee rainfall?\end{enumerate}\end{checkpoint}

@@ -1,0 +1,216 @@
+\chapter{Material Properties and Generalized Thermodynamic Systems}\label{ch:04}
+\chapterintro{Equations of state describe a material's equilibrium behaviour. Their derivatives describe how it responds to a change of its environment.}
+\sources{L7 pp. 2--22, L8 pp. 2--19; corresponding 2021 transcripts. HW2 Q3--5, HW3 Q3--7, HW4 Q2--3.}
+\section{Hydrostatic expansivity and compressibility}\label{sec:4-1}\index{Hydrostatic expansivity and compressibility}
+At fixed amount and composition, take $V=V(T,p)$. Its differential is
+\[\dd V=\pd{V}{T}{p}\dd T+\pd{V}{p}{T}\dd p.\]
+We define the volume expansivity $\alpha_V$ and isothermal compressibility $\kappa_T$ by
+\begin{equation}\label{eq:alphakappa}
+\alpha_V=\frac1V\pd{V}{T}{p},\qquad \kappa_T=-\frac1V\pd{V}{p}{T}.
+\end{equation}
+Both are intensive material properties. Their units are $\mathrm{K^{-1}}$ and $\mathrm{Pa^{-1}}$, respectively. Most ordinary materials expand on heating and compress under pressure; $\alpha_V$ is often positive and $\kappa_T>0$ for mechanically stable single phases. Water near its density maximum is a familiar exception to positive thermal expansion. The bulk modulus is $B_T=1/\kappa_T$.
+\begin{keyresult}{Volume differential}
+\begin{equation}\label{eq:volresponse}
+\boxed{\frac{\dd V}{V}=\alpha_V\dd T-\kappa_T\dd p.}
+\end{equation}
+Rearranging (HW2 Q3),
+\[\dd p=\frac{\alpha_V}{\kappa_T}\dd T-\frac{1}{V\kappa_T}\dd V,\qquad
+\dd T=\frac{\dd V}{V\alpha_V}+\frac{\kappa_T}{\alpha_V}\dd p.\]
+The second formula requires $\alpha_V\ne0$. In particular,
+\[\pd{p}{T}{V}=\frac{\alpha_V}{\kappa_T},\quad\pd{p}{V}{T}=-\frac1{V\kappa_T}.\]
+\end{keyresult}
+For a finite change, $\int_{V_i}^{V_f}\dd V/V=\ln(V_f/V_i)$. If $\alpha_V$ and $\kappa_T$ are constant over the path,
+\begin{equation}\label{eq:volintegrated}
+\ln\frac{V_f}{V_i}=\alpha_V(T_f-T_i)-\kappa_T(p_f-p_i).
+\end{equation}
+For very small relative volume change the left side may be approximated by $\Delta V/V_i$. If response coefficients vary with state, retain them inside the integral and use the specified path or EOS. This distinction is crucial in high-pressure calculations.
+\begin{workedexample}{Heating copper in a rigid container (HW2 Q4)}
+Copper starts at $p_i=1\,\mathrm{atm}=101325\,\mathrm{Pa}$ and $T_i=5^\circ\mathrm C$. Use the supplied $\alpha_V=4.95\times10^{-5}\,\mathrm{K^{-1}}$ and $\kappa_T=6.17\times10^{-12}\,\mathrm{Pa^{-1}}$ as constants. At fixed volume,
+\[\frac{\dd p}{\dd T}=\frac{\alpha_V}{\kappa_T}=8.0227\times10^6\,\mathrm{Pa/K}.\]
+Heating to $10^\circ\mathrm C$ gives
+\[p_f=101325+(8.0227\times10^6)(5)=4.0215\times10^7\,\mathrm{Pa}\simeq397\,\mathrm{atm}.\]
+For a maximum pressure of 1000 atm, the permissible rise in temperature is
+\[\Delta T_{\max}=\frac{(1000-1)(101325)}{8.0227\times10^6}=12.62\,\mathrm K,\]
+so the maximum temperature is approximately $17.62^\circ\mathrm C$ in this constant-property model.
+
+If a flexible container permits $V_i=100$ and $V_f=100.005\,\mathrm{cm^3}$, Eq.~\eqref{eq:volintegrated} gives
+\[p_f=p_i+\frac{\alpha_V(5)-\ln(100.005/100)}{\kappa_T}=3.2111\times10^7\,\mathrm{Pa}\simeq317\,\mathrm{atm}.\]
+The pressure is lower than for a rigid vessel because some of the thermal expansion is accommodated. These are model estimates, not vessel-design limits; constant material coefficients at hundreds of atmospheres are an assumption supplied for the exercise.
+\end{workedexample}
+\section{Wire tension and thermal expansion}\label{sec:4-2}\index{Wire tension and thermal expansion}
+For a stretched wire we take $L=L(T,F)$, with applied tensile force $F>0$ and cross-sectional area $A$. The volume change is neglected in the thermodynamic model; small elastic strains are assumed for the response relation. At fixed temperature, the incremental form of Young's modulus $Y$ is
+\[Y=\frac{\dd F/A}{\dd L/L}\quad\Longrightarrow\quad\pd{F}{L}{T}=\frac{YA}{L}.\]
+The applied force increases with extension; the elastic restoring force points in the opposite direction. Define the linear thermal expansion coefficient
+\[\alpha_L=\frac1L\pd{L}{T}{F}.\]
+Substitute these in $\dd L=(\partial L/\partial T)_F\dd T+(\partial L/\partial F)_T\dd F$:
+\begin{equation}\label{eq:wire}
+\boxed{\frac{\dd L}{L}=\alpha_L\dd T+\frac{\dd F}{YA}.}
+\end{equation}
+At fixed length, $\dd L=0$ and thus
+\begin{equation}\label{eq:wirefixed}
+\pd{F}{T}{L}=-YA\alpha_L.
+\end{equation}
+If $\alpha_L>0$, heating a wire held at fixed extension reduces the tensile load. Cooling increases it. If the tension falls to zero the wire may go slack, invalidating the linear tensile model; it is not automatically a stable compressive rod.
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[Ink,thick] (0,0)--(0,2.0) (11.0,0)--(11.0,2.0);
+\foreach \y in {.1,.4,.7,1,1.3,1.6,1.9}{\draw[Muted] (0,\y)--(-.25,\y-.18);\draw[Muted] (11,\y)--(11.25,\y-.18);}
+\draw[Accent,line width=3pt] (0,1.05)--(11,1.05);
+\draw[Ink,thick,->] (2.2,1.45)--(.6,1.45) node[above] {$F$};\draw[Ink,thick,->] (8.8,1.45)--(10.4,1.45) node[above] {$F$};
+\draw[<->,Ink] (0,.4)--(11,.4) node[midway,below] {fixed $L$};\node at (5.5,1.65){heating: $\Delta T>0$};
+\end{tikzpicture}\caption{A wire held between rigid supports. With ordinary positive expansivity, heating reduces the tensile force required to maintain the same length.}\label{fig:wire}
+\end{figure}
+\begin{workedexample}{Fixed-length wire (HW2 Q5)}
+The requested derivative is Eq.~\eqref{eq:wirefixed}. With fixed amount and negligible volume change, the reversible energy differential becomes $\dd U=T\dd S+F\dd L$. The full Euler form for a homogeneous model in $S,L,N$ is $U=TS+FL+\mu N$; the fixed amount term does not disappear from the Euler equation merely because $\dd N=0$.
+
+The question also asks whether $(\partial F/\partial S)_L$ can be related to measurable quantities. Exactness of $U(S,L,N)$ gives
+\[\pd{F}{S}{L,N}=\pd{T}{L}{S,N}.\]
+The right-hand side can be obtained by measuring the temperature change during a small reversible adiabatic extension at fixed amount. Alternatively, $\pd{F}{S}{L}=\pd{F}{T}{L}\pd{T}{S}{L}$, and with $C_L=T(\partial S/\partial T)_L$,
+\[\pd{F}{S}{L}=-\frac{TYA\alpha_L}{C_L}.\]
+The heat capacity $C_L$ is the total heat capacity of this wire. Mixing it with a molar capacity would give incorrect units.
+\end{workedexample}
+\section{Surface tension}\label{sec:4-3}\index{Surface tension}
+A surface or interface can have thermodynamic properties distinct from the bulk. For an interface with total area $A$, the conjugate force is surface tension $\Gamma$ (N/m or J/m$^2$) and reversible work is $\delta W=\Gamma\dd A$. Stretching a liquid film therefore requires work. For a flat liquid-vapour interface, the course gives an empirical form
+\[\Gamma(T)=\Gamma_0\left(1-\frac{T}{T_c}\right)^n,\qquad 1<n<2\quad\text{(typical empirical range)}.\]
+It describes a decrease toward zero at the critical temperature $T_c$. Here $\Gamma_0$ is the fit prefactor, not automatically the measured tension at room temperature. Another empirical model in the lecture for an interface with water is $(\Gamma-\Gamma_w)A=aT$. Such relations apply only within their experimental domain; they are not universal surface laws.
+\begin{workedexample}{Water surface tension (HW3 Q3)}
+The homework supplies $\Gamma=75.796-0.145\theta-0.00024\theta^2$, where $\theta$ is in degrees Celsius and $\Gamma$ in dyn/cm. At freezing and boiling under ordinary pressure, $\theta=0$ and $100^\circ\mathrm C$:
+\[\Gamma(0)=75.796\,\mathrm{dyn/cm},\qquad \Gamma(100)=58.896\,\mathrm{dyn/cm}.\]
+Using $1\,\mathrm{dyn/cm}=10^{-3}\,\mathrm{N/m}$, these are $0.075796$ and $0.058896\,\mathrm{N/m}$. Differentiate:
+\[\frac{\dd\Gamma}{\dd\theta}=-0.145-0.00048\theta.\]
+At $10^\circ\mathrm C$, the derivative is $-0.1498$; at $60^\circ\mathrm C$, it is $-0.1738$, in dyn/(cm K). The mathematical extremum occurs at $\theta=-0.145/0.00048=-302.08^\circ\mathrm C$. This is below absolute zero, so the extrapolation is unphysical. A fitted EOS is not valid for arbitrary argument values.
+\end{workedexample}
+\section{Electrochemical work}\label{sec:4-4}\index{Electrochemical work}
+An electrochemical cell couples chemical reactions with charge transfer. For a Daniell cell, the negative electrode (anode during discharge) oxidizes zinc, and the positive electrode (cathode) reduces copper ions:
+\[\mathrm{Zn\to Zn^{2+}+2e^-},\qquad\mathrm{Cu^{2+}+2e^-\to Cu}.\]
+The net reaction is $\mathrm{Zn+Cu^{2+}\to Zn^{2+}+Cu}$. For standard reduction potentials $\phi^\circ_{\mathrm{Cu^{2+}/Cu}}=+0.34\,\mathrm V$ and $\phi^\circ_{\mathrm{Zn^{2+}/Zn}}=-0.76\,\mathrm V$,
+\[\phi^\circ_{\rm cell}=\phi^\circ_{\rm cathode}-\phi^\circ_{\rm anode}=1.10\,\mathrm V.\]
+Both electrode potentials must use the same reference electrode and compatible conditions. The external circuit provides the electron path; ion transport through the electrolyte or salt bridge permits charge balance. The lecture uses a signed transferred charge coordinate $Z$, with $\dd Z>0$ for charging in the chosen cell convention. Work on the cell is $\delta W=\phi\dd Z$. For discharge through one mole of zinc oxidation, $\Delta Z=-2\mathcal F$ where $\mathcal F=96485\,\mathrm{C/mol}$ is the Faraday constant. At constant $\phi=1.10\,\mathrm V$, $W=-212.3\,\mathrm{kJ}$, i.e. the cell delivers $212.3\,\mathrm{kJ}$. The approximation assumes reversible electrical transfer at that voltage.
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[Ink,thick] (0,2.9)--(0,0)--(4,0)--(4,2.9) (7,2.9)--(7,0)--(11,0)--(11,2.9);
+\fill[Wash] (.08,.08) rectangle (3.92,2.1);\fill[Warm] (7.08,.08) rectangle (10.92,2.1);
+\draw[Ink,line width=4pt] (1.0,.6)--(1.0,3.4);\draw[Accent,line width=4pt] (10,.6)--(10,3.4);
+\draw[Ink,thick] (1,3.4)--(1,4.15)--(10,4.15)--(10,3.4);\draw[Ink,->,thick] (4.4,4.15)--(6.4,4.15) node[midway,above]{electron flow};
+\draw[Muted,line width=4pt,rounded corners] (2.8,1.65)--(2.8,2.85)--(8.2,2.85)--(8.2,1.65);\node[above] at (5.5,2.85){salt bridge};
+\node[align=center] at (2,1.25){Zn$^{2+}$\\solution};\node[align=center] at (9,1.25){Cu$^{2+}$\\solution};
+\node[below] at (2,0){Zn anode $(-)$};\node[below] at (9,0){Cu cathode $(+)$};
+\end{tikzpicture}\caption{Original schematic of a Daniell cell during discharge. Electron flow in the external circuit is from the zinc electrode to the copper electrode.}\label{fig:cell}
+\end{figure}
+A temperature-dependent EMF may be represented by an empirical EOS $\phi=\phi_{\rm ref}+a(T-T_{\rm ref})$. In a general work integral, if the voltage varies with transferred charge, use $W=\int\phi(Z,T)\dd Z$, not simply $\phi\Delta Z$. The link between electrical work and reaction Gibbs energy is developed in Chapter 8.
+\section{Dielectric and magnetic systems}\label{sec:4-5}\index{Dielectric and magnetic systems}
+A dielectric develops polarization in an applied electric field. Define $P$ as polarization per unit volume (C/m$^2$) and $\rho=PV$ as total polarization (C m), as in the lectures. For an isotropic linear dielectric with collinear field and polarization,
+\[D=\epsilon_0 E+P,\qquad \frac{\rho}{V}=\left(a+\frac bT\right)E\quad\text{(example EOS in L7)}.\]
+Here $D$ is electric displacement; $E$ is electric field in V/m. The dielectric work term in the course is $E\dd\rho$, not $E\dd P$ unless one is working per unit volume. At fixed volume the two differ by a constant factor $V$.
+
+A paramagnet acquires magnetization $M$ (A/m) when an external magnetic field $H$ (A/m) is applied. The magnetic induction is $B=\mu_0(H+M)$. Define $M'=MV$, the total magnetic moment in A m$^2$. In the course's magnetic work convention,
+\[\delta W=\mu_0H\dd M',\qquad M'=\frac{\xi H}{T}\quad\text{(Curie law)}.\]
+$\xi$ is the Curie constant for the whole chosen sample (Lecture 7); with this definition its units are $\mathrm{m^3 K}$. HW7 writes the same constant as $C_c$. At fixed $T$, a larger $H$ induces larger $M'$ in this linear model. Real materials may have nonlinear response, spontaneous magnetization or hysteresis. The Curie law is not a constitutive law for all magnetic materials or all temperatures.
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[Ink,line width=2pt] (.5,0)--(.5,2.8) (4.9,0)--(4.9,2.8);\fill[Wash] (.65,.05) rectangle (4.75,2.75);
+\foreach \y in {.6,1.35,2.1}{\draw[Accent,->,thick] (1,\y)--(4.4,\y);\node[fill=white,inner sep=1pt] at (2.7,\y){$-$\,$+$};}
+\node[above] at (2.7,2.8){$E$};\node[below] at (2.7,0){dielectric slab};
+\draw[Ink,thick,fill=Wash] (6.5,.2) rectangle (11.9,2.6);
+\foreach \x in {7.15,8.3,9.45,10.6}{\foreach \y in {.8,1.8}{\draw[Accent,->,thick] (\x-.3,\y)--(\x+.48,\y+.13);}}
+\draw[Ink,->,thick] (7,3.0)--(11.4,3.0) node[midway,above]{$H$};\node[below] at (9.2,.15){paramagnetic sample};
+\end{tikzpicture}\caption{Electric and magnetic fields induce polarization or magnetization. The arrows indicate the applied field and schematic aligned response; a real paramagnet has a distribution of moment orientations.}\end{figure}
+\section{Work integrations}\label{sec:4-6}\index{Work integrations}
+A conjugate pair $(Y,X)$ determines reversible work as $W=\int_i^f Y\dd X$ along the prescribed process. The EOS tells us how $Y$ changes along that path. If $Y$ is constant the integral reduces to $Y\Delta X$. If $Y$ is linear in $X$, it reduces to the trapezoidal area in a force-displacement graph. This is the same principle as $pV$ work in Chapter 1.
+\begin{workedexample}{Isothermal dielectric polarization (HW3 Q5)}
+The supplied EOS is $\rho=\chi(T)EV$, where $\chi$ is a function of temperature only. For a reversible isothermal process at fixed volume, $\chi$ and $V$ are constants and $E=\rho/(\chi V)$. Hence
+\[W=\int_{\rho_i}^{\rho_f}E\dd\rho=\frac1{\chi V}\int_{\rho_i}^{\rho_f}\rho\dd\rho=\frac{\rho_f^2-\rho_i^2}{2\chi V}.\]
+If the volume is not fixed, this expression is not generally determined by the two polarization endpoints. The volume path $V(\rho)$ would be required. The fixed-volume interpretation matches the dielectric-slab model of Lecture 7.
+\end{workedexample}
+\begin{workedexample}{Isothermal compression of a solid (L8 p. 5)}
+Using $\dd V=-V\kappa_T\dd p$ at constant $T$,
+\[W=-\int_{V_i}^{V_f}p\dd V=\int_{p_i}^{p_f}pV(p)\kappa_T\dd p.\]
+For constant $\kappa_T$ and sufficiently small fractional compression, take $V(p)\simeq V_i$ inside the integral:
+\begin{equation}\label{eq:solidwork}
+W\simeq\frac{V_i\kappa_T}{2}(p_f^2-p_i^2).
+\end{equation}
+This is the lecture result, with the approximation made explicit. For larger compression and constant $\kappa_T$, $V(p)=V_i e^{-\kappa_T(p-p_i)}$. Exact integration gives
+\[W=V_i\left[(p_i+\kappa_T^{-1})-(p_f+\kappa_T^{-1})e^{-\kappa_T(p_f-p_i)}\right].\]
+The work is positive for compression at positive pressure. The approximate result follows by expanding the exponential in the small quantity $\kappa_T\Delta p$. When using the exact expression numerically for tiny changes, cancellation can reduce precision.
+\end{workedexample}
+For a linear paramagnet at fixed temperature, $H=TM'/\xi$ and $W=\mu_0T[(M'_f)^2-(M'_i)^2]/(2\xi)$. For a wire with approximately constant stiffness $k=YA/L$, and zero initial tension at extension zero, $W=\frac12 k(L-L_0)^2$. For a surface with constant $\Gamma$, $W=\Gamma(A_f-A_i)$. These are examples of the same integral, not separate physical principles.
+\section{Heat capacities and normalization}\label{sec:4-7}\index{Heat capacities and normalization}
+Heat capacity describes the heat required for an infinitesimal temperature change along a specified reversible path. For a held-fixed coordinate $X$,
+\begin{equation}\label{eq:heatdef}
+C_X=\left(\frac{\delta Q_{\rm rev}}{\dd T}\right)_X=T\pd{S}{T}{X}.
+\end{equation}
+The total capacity is extensive, with units J/K. Molar capacity is $c_X=C_X/N$ in J/(mol K), mass-specific capacity is $C_X/m$ in J/(kg K), and volumetric capacity is $C_X/V$ in J/(m$^3$ K). When using tabulated values multiply by the appropriate amount, mass or volume before integrating a total heat transfer.
+\begin{table}[H]\centering
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule System & Capacities & Held-fixed coordinate \\\midrule
+Hydrostatic & $C_V,C_p$ & volume, pressure\\
+Wire & $C_L,C_F$ & length, applied force\\
+Surface & $C_A,C_\Gamma$ & area, surface tension\\
+Cell & $C_Z,C_\phi$ & charge, EMF\\
+Dielectric & $C_\rho,C_E$ & total polarization, field\\
+Magnetic & $C_{M'},C_H$ & total moment, magnetic field\\\bottomrule
+\end{tabularx}\caption{Different boundary conditions produce different heat capacities. Other relevant independent coordinates and amounts are held fixed.}\end{table}
+For a simple hydrostatic system at fixed composition and volume, $\delta Q_{\rm rev}=\dd U$ and
+\[C_V=\pd{U}{T}{V,N}=T\pd{S}{T}{V,N}.\]
+At constant pressure, $\delta Q_{\rm rev}=\dd U+p\dd V=\dd(U+pV)$, so $C_p=(\partial H/\partial T)_{p,N}$ with $H=U+pV$. Enthalpy is introduced systematically in Chapter 8. These relations assume no additional work modes. A heat capacity does not imply that heat is stored in the material; internal energy is stored, whereas heat is a mode of energy transfer.
+
+At fixed $X$ the entropy change between equilibrium states is
+\begin{equation}\label{eq:capentropy}
+\Delta S=\int_{T_i}^{T_f}\frac{C_X(T,X)}T\dd T.
+\end{equation}
+For a constant capacity, $\Delta S=C_X\ln(T_f/T_i)$; for $C_X=aT^n$, $n>0$, $\Delta S=(a/n)(T_f^n-T_i^n)$. The third-law limit cannot be obtained by extending a nonzero constant heat capacity all the way to zero temperature because the logarithm diverges. Lecture 8 emphasizes that actual low-temperature heat capacities must decrease sufficiently rapidly as $T\to0$.
+\begin{workedexample}{Low-temperature calorimetry (illustrative exercise)}
+A one-mole solid has $c_V=aT^3+bT$, with $a=1.0\times10^{-4}\,\mathrm{J/(mol\,K^4)}$, $b=2.0\times10^{-3}\,\mathrm{J/(mol\,K^2)}$. Heat reversibly from 2 K to 3 K at fixed volume:
+\[Q=N\left[\frac a4(T_f^4-T_i^4)+\frac b2(T_f^2-T_i^2)\right]=0.006625\,\mathrm J.\]
+For entropy, integrate $c_V/T=aT^2+b$ instead:
+\[\Delta S=N\left[\frac a3(T_f^3-T_i^3)+b(T_f-T_i)\right]=0.002633\,\mathrm{J/K}.\]
+The different integrands matter. This is an original numerical illustration of the polynomial heat-capacity form in HW3 Q7; the coefficients are not taken from that homework.
+\end{workedexample}
+\section{Relations between heat capacities}\label{sec:4-8}\index{Relations between heat capacities}
+For a fixed-amount hydrostatic system, consider $S=S(T,V)$. At constant $p$, the volume changes with temperature:
+\begin{align*}
+C_p &=T\pd{S}{T}{p}\\
+&=T\pd{S}{T}{V}+T\pd{S}{V}{T}\pd{V}{T}{p}\\
+&=C_V+TV\alpha_V\pd{S}{V}{T}.
+\end{align*}
+The mixed-derivative identity needed here is $(\partial S/\partial V)_T=(\partial p/\partial T)_V$. Lecture 8 uses it before the general Maxwell-relations treatment. To see it directly, define $F=U-TS$ locally. Then $\dd F=-S\dd T-p\dd V$ at fixed amount, and equality of mixed derivatives gives the identity. Substitution of Eq.~\eqref{eq:volresponse} gives
+\begin{keyresult}{Heat capacity difference}
+\begin{equation}\label{eq:cp-cv}
+\boxed{C_p-C_V=\frac{TV\alpha_V^2}{\kappa_T}.}
+\end{equation}
+For stable hydrostatic matter with $T>0$ and $\kappa_T>0$, $C_p\ge C_V$. Dividing both sides by $N$ gives $c_p-c_V=Tv\alpha_V^2/\kappa_T$. Use total or molar quantities consistently.
+\end{keyresult}
+One can also derive this by the route taken in the lecture: $C_p=(\partial U/\partial T)_p+p(\partial V/\partial T)_p$; the chain rule gives $C_p=C_V+V\alpha_V[(\partial U/\partial V)_T+p]$. From $\dd U=T\dd S-p\dd V$, the bracket equals $T(\partial S/\partial V)_T=T\alpha_V/\kappa_T$, reproducing Eq.~\eqref{eq:cp-cv}.
+\begin{derivation}{Generalized heat capacity difference (supplement to L8)}
+Let $\dd U=T\dd S+Y\dd X$ with other coordinates fixed. The natural-variable differential $\dd(U-TS)=-S\dd T+Y\dd X$ gives
+\[\pd{S}{X}{T}=-\pd{Y}{T}{X}.\]
+At fixed $Y$, the cyclic identity gives $(\partial X/\partial T)_Y=-(\partial Y/\partial T)_X/(\partial Y/\partial X)_T$. Thus
+\begin{align*}
+C_Y-C_X&=T\pd{S}{X}{T}\pd{X}{T}{Y}\\
+&=T\frac{[(\partial Y/\partial T)_X]^2}{(\partial Y/\partial X)_T}.
+\end{align*}
+This applies if $X$ is the only additional varying displacement, and the response is locally invertible. For $Y=-p$, $X=V$, $(\partial Y/\partial X)_T=1/(V\kappa_T)$, reproducing the hydrostatic result. For a tensile wire, $Y$ in the generic formula denotes the force $F$, not Young's modulus. Using Eq.~\eqref{eq:wirefixed} gives $C_F-C_L=T L(\text{Young's modulus}) A\alpha_L^2$.
+\end{derivation}
+\section{Adiabatic response and material-property counting}\label{sec:4-9}\index{Adiabatic response and material-property counting}
+Define the isentropic compressibility
+\[\kappa_S=-\frac1V\pd{V}{p}{S}.\]
+The entropy differential in $T,p$ coordinates follows from $\dd G=-S\dd T+V\dd p$ at fixed composition (or from the identities just derived):
+\[\dd S=\frac{C_p}{T}\dd T-V\alpha_V\dd p.\]
+At fixed entropy, $(\partial T/\partial p)_S=TV\alpha_V/C_p$. Insert this into the volume differential:
+\begin{align*}
+\pd{V}{p}{S}&=V\alpha_V\pd{T}{p}{S}-V\kappa_T\\
+&=\frac{TV^2\alpha_V^2}{C_p}-V\kappa_T.
+\end{align*}
+Therefore, for stable single-phase hydrostatic systems at fixed amount (HW3 Q6),
+\begin{equation}\label{eq:kapparel}
+\boxed{\kappa_S=\kappa_T-\frac{TV\alpha_V^2}{C_p}=\kappa_T\frac{C_V}{C_p}.}
+\end{equation}
+The compressibility of an isentropic sample is usually less than its isothermal compressibility. During compression at positive expansivity the sample heats up, which opposes further compression. Equality occurs when thermal expansion vanishes (or the heat capacity difference vanishes).
+
+More generally, the lecture distinguishes the fundamental relation from its first derivatives (conjugate quantities, hence equations of state) and its second derivatives (response properties). At fixed amount for a simple system, $U(S,V)$ yields $T$ and $-p$ by one differentiation. The Hessian of $U$ is symmetric in a smooth phase. Its diagonal entries determine thermal and mechanical stiffnesses in the corresponding natural variables; its off-diagonal entry describes thermal--mechanical coupling. For $k$ independent natural coordinates there are $k(k+1)/2$ distinct second derivatives, although homogeneity and other constraints may relate them when extensive amounts are allowed to scale. A detailed response matrix is revisited in Chapter 13.
+\begin{recap}{Chapter 4}
+Material responses come from derivatives of the EOS and fundamental relation. The volume law is $\dd V/V=\alpha_V\dd T-\kappa_T\dd p$; the wire law is $\dd L/L=\alpha_L\dd T+\dd F/(YA)$. Generalized work requires integration along the actual specified path. Heat capacities depend on the constraint, and $C_p-C_V=TV\alpha_V^2/\kappa_T$ relates hydrostatic thermal and mechanical responses. At fixed composition $\kappa_S/\kappa_T=C_V/C_p$.
+\end{recap}
+\begin{checkpoint}{Test your understanding}
+\begin{enumerate}\item Which force enters the wire's work term: the applied tensile force or the opposite elastic restoring force?\item Why is a heat capacity specified at constant pressure generally different from one at constant volume?\item When is it legitimate to take volume outside the work integral in isothermal compression?\end{enumerate}
+\end{checkpoint}
+\sources{Further practice: HW2 Q3--5, HW3 Q3--7, HW4 Q2--3; 2021 M1 Q4, 2023 M1 Q2--3, 2025 M1 Q2--3 and Q5.}

@@ -1,0 +1,21 @@
+\chapter{2024 Midterm 3}
+\sources{2024/midterm3.pdf, p. 1. Maximum 20 marks plus 2 bonus. The damaged PDF stream was readable on rendering. Volume I, Chapters 14--19.}
+\section{Q1. Cu impurity in Ni (5 marks)}
+Pure transition $T_0=630$ K, latent heat $\Delta h=55000$ J/mol (paramagnetic minus ferromagnetic), $\Delta s=55000/630=87.302$ J/(mol K). For Cu insoluble in ferro and ideal in para, at coexistence
+\[0=\mu_{Ni}^{para}-\mu_{Ni}^{ferro}=\Delta h(1-T/T_0)+RT\ln(0.99).\]
+Then $T=55000/[55000/630-R\ln(0.99)]=\boxed{629.398\ \mathrm K}$. Leading-order $\Delta T\simeq RT_0\ln0.99/\Delta s=-0.603$ K. Cu stabilizes para, lowering the transition. This is the onset boundary with $x_{Cu}^{para}=0.01$, not necessarily a complete conversion temperature at fixed overall composition.
+\section{Q2. Coexistence of two ideal solids (5 marks)}
+For $i=A,B$, $\mu_i^\alpha=g_i^{0,\alpha}+RT\ln x_i^\alpha$ and similarly for $\beta$. Equality gives $x_i^\beta=r_i x_i^\alpha$ with $r_i=\exp[(g_i^{0,\alpha}-g_i^{0,\beta})/RT]$. Normalization:
+\[r_A(1-x_B^\alpha)+r_Bx_B^\alpha=1\quad\Rightarrow\quad x_B^\alpha=\frac{1-r_A}{r_B-r_A},\quad x_B^\beta=r_Bx_B^\alpha.\]
+For A-rich $\alpha$ and B-rich $\beta$ choose $g_A^{0,\alpha}<g_A^{0,\beta}$, $g_B^{0,\beta}<g_B^{0,\alpha}$: $r_A<1<r_B$. This yields physical distinct endpoints and a common supporting tangent (each ideal $g$ curve is convex); no lower third phase is assumed. If both ratios are on the same side of unity, no distinct interior two-phase coexistence exists. $r_A=r_B=1$ yields identical composition thermodynamics, not a unique two-phase gap.
+\begin{figure}[H]\centering\includegraphics[width=.75\linewidth]{figures/ideal_solids24.pdf}\caption{Example with opposite pure-component reference differences of magnitude 6000 J/mol: $x_B^\alpha=1/(1+\exp[6000/(RT)])$, $x_B^\beta=1-x_B^\alpha$. No melting or other phases included.}\end{figure}
+\section{Q3. Three ideal phases (10 + 2 bonus marks)}
+At fixed $p$, phase rule $F=C-P+1=0$ for $C=2,P=3$: if equilibrium exists, it occurs at invariant $T$ and three fixed phase compositions. Phase rule does not ensure existence. Let $a_i=\exp[(g_i^{0,\alpha}-g_i^{0,\beta})/RT]$ and $l_i=\exp[(g_i^{0,\alpha}-g_i^{0,L})/RT]$. Equal chemical potentials imply
+\[x_i^\beta=a_ix_i^\alpha,\qquad x_i^L=l_ix_i^\alpha.\]
+With $u=x_B^\alpha$, normalization of $\beta,L$ gives
+\[(a_B-a_A)u=1-a_A,\quad (l_B-l_A)u=1-l_A.\]
+Thus a necessary compatibility equation for $T$ is
+\[\boxed{(1-a_A)(l_B-l_A)=(1-l_A)(a_B-a_A)}.\]
+Solve for $T$ using the pure-phase Gibbs-energy functions; in the nondegenerate case take $u=(1-a_A)/(a_B-a_A)$, $x_B^\beta=a_Bu$, $x_B^L=l_Bu$. All compositions must lie in $[0,1]$, and the common tangent must be globally supporting. Ratios on opposite sides of unity are required for distinct physical endpoints of each pair. Degenerate ratios need the original linear equations rather than division. For example, $g_i^{0,L}-g_i^{0,\alpha}$ may be approximated by latent heat times $(1-T/T_{m,i})$ if the pure transition data and metastable references are specified; they are not numerically supplied here. Since each ideal phase is convex, chemical equality ensures its tangent is supporting to that phase; compare all other candidate phases too.
+
+Bonus: if $x_B^\alpha<x_B^L<x_B^\beta$, the liquid is compositionally intermediate and the cooling reaction is eutectic $L\to\alpha+\beta$. If $x_B^\alpha<x_B^\beta<x_B^L$, then $L+\alpha\to\beta$ is peritectic; if $x_B^L<x_B^\alpha<x_B^\beta$, $L+\beta\to\alpha$ is peritectic. The reaction direction also requires the usual high-$T$ liquid stability and local free-energy ordering; compositions alone specify mass-balanced possible reactions, not their temperature direction. Equal compositions may create congruent/degenerate cases. The lower pure-A melting point alone does not specify the relative metastable Gibbs-energy functions or unique invariant type.

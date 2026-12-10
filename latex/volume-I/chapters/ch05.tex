@@ -1,0 +1,169 @@
+\chapter{Thermodynamics of Ideal Gases}\label{ch:05}
+\chapterintro{The ideal gas is the simplest system in which equations of state, heat capacities, work and entropy can be combined into complete solutions.}
+\sources{Lecture 9, pp. 2--17 and L9.txt transcript; HW1 Q5, HW4 Q1--4. Entropy integrations are a supplementary bridge to Lectures 10--13; the kinetic interpretation follows L9 pp. 10--17.}
+\section{Thermal and caloric equations of state}\label{sec:5-1}\index{Thermal and caloric equations of state}
+The thermal EOS of an ideal gas is $pV=NRT$. In the course, the ideal gas also satisfies
+\begin{equation}\label{eq:idealcaloric}
+\pd{U}{V}{T,N}=0,\qquad U=U(T,N).
+\end{equation}
+For a fixed amount and composition, the internal energy therefore depends only on temperature. This follows physically because the ideal-gas model neglects intermolecular interactions, so there is no density-dependent intermolecular potential energy. The microscopic kinetic and internal molecular modes can still contribute to $U$. It also follows thermodynamically from the relation derived in Chapter 4:
+\begin{align*}
+\pd{U}{V}{T}&=T\pd{S}{V}{T}-p=T\pd{p}{T}{V}-p\\
+&=T\frac{NR}{V}-p=0.
+\end{align*}
+The heat capacity $C_V=\pd{U}{T}{V,N}$ then gives $\dd U=C_V(T)\dd T$ (fixed amount). Integrate rather than multiplying by a temperature difference if $C_V$ varies appreciably. $pV=NRT$ alone does not give the value of $C_V$.
+\begin{derivation}{Two equivalent reversible heat differentials}
+For a closed ideal gas undergoing reversible $pV$ work,
+\[\delta Q_{\rm rev}=\dd U+p\dd V=C_V\dd T+p\dd V.\]
+Differentiate the thermal EOS: $p\dd V+V\dd p=NR\dd T$. Substitution yields
+\[\delta Q_{\rm rev}=(C_V+NR)\dd T-V\dd p.\]
+At constant pressure the coefficient of $\dd T$ is $C_p$, hence
+\begin{equation}\label{eq:idealheat}
+\boxed{C_p-C_V=NR,\qquad \delta Q_{\rm rev}=C_p\dd T-V\dd p.}
+\end{equation}
+This is also obtained from the general heat-capacity difference, since $\alpha_V=1/T$, $\kappa_T=1/p$, and $TV(1/T)^2/(1/p)=pV/T=NR$.
+\end{derivation}
+These equations hold for an equilibrium ideal gas at fixed composition. The actual heat in an irreversible process must instead be obtained from its energy balance with actual boundary work; the expressions above describe reversible comparison paths.
+\section{Equipartition and heat capacities}\label{sec:5-2}\index{Equipartition and heat capacities}
+The lecture introduces the kinetic interpretation of the gas EOS. Consider a cube of side $l$ containing $\Npart$ identical molecules of mass $m$, moving randomly and colliding elastically with the walls. A molecule with velocity component $v_x$ transfers momentum $2m|v_x|$ to the wall on each collision. Its collisions with the same wall occur at a rate $|v_x|/(2l)$; its average force contribution is $mv_x^2/l$. Summing over molecules and dividing by wall area $l^2$ gives
+\begin{equation}
+p=\frac{\Npart m\langle v_x^2\rangle}{V}=\frac{\Npart m\langle v^2\rangle}{3V},
+\end{equation}
+where the last step assumes isotropy. Comparing with $pV=\Npart\kb T$ yields
+\begin{equation}\label{eq:kinetictemp}
+\frac12m\langle v^2\rangle=\frac32\kb T.
+\end{equation}
+Absolute temperature sets the mean translational kinetic energy per particle in this model. At fixed $T$, gases of different molecular masses have the same mean translational kinetic energy but different mean-square speeds.
+
+Classical equipartition assigns $\frac12\kb T$ to each independent quadratic energy term that is thermally active. A monatomic gas has three translational quadratic terms. Thus the translational internal energy is
+\[U=\frac32\Npart\kb T=\frac32NRT,\quad C_V=\frac32NR,\quad C_p=\frac52NR.\]
+For a linear diatomic gas in the temperature regime where two rotational modes are active and vibrations are frozen, $C_V=\frac52NR$ and $C_p=\frac72NR$. Each fully excited harmonic vibration adds two quadratic energy contributions (kinetic and potential), increasing the molar heat capacity by $R$ per mode. Quantum mechanical freezing-out of rotations and vibrations explains why these classical limiting values cannot be used at every temperature. The final L9 discussion loosely describes one rotational and one vibrational motion; the quadratic-mode count here makes the two active rotational degrees and the kinetic and potential parts of one vibration explicit.
+\begin{table}[H]\centering
+\begin{tabularx}{\linewidth}{@{}X c c c@{}}\toprule Model / active modes & $c_V/R$ & $c_p/R$ & $\gamma=C_p/C_V$ \\\midrule
+Monatomic ideal gas, translation & $3/2$ & $5/2$ & $5/3$\\
+Linear diatomic, translation and rotation & $5/2$ & $7/2$ & $7/5$\\
+Linear diatomic, one fully active vibration & $7/2$ & $9/2$ & $9/7$\\\bottomrule
+\end{tabularx}\caption{Classical ideal-gas limits at fixed composition. Rotational and vibrational modes become active over temperature ranges, not at a universal threshold.}\end{table}
+\begin{intuition}{Equipartition in a solid}
+Atoms in a harmonic solid are not freely translating through the sample. Each atom has three vibration directions, with both kinetic and potential quadratic terms. The classical high-temperature limit is $U_{\rm vib}=3NRT$ and $c_V=3R$ (per mole of atoms), the Dulong--Petit limit. The low-temperature heat capacity is smaller because quantum vibrational modes are not all excited. This is the solid-state illustration at the end of Lecture 9; it does not mean that a solid obeys the ideal-gas EOS.
+\end{intuition}
+\section{Reversible isothermal and isochoric paths}\label{sec:5-3}\index{Reversible isothermal and isochoric paths}
+For a reversible isothermal ideal-gas process, $T$ is constant and $\Delta U=0$. The pressure decreases inversely with increasing volume. Thus
+\begin{align}\label{eq:isowork}
+W&=-\int_{V_i}^{V_f}\frac{NRT}{V}\dd V=-NRT\ln\frac{V_f}{V_i},\\
+Q&=-W=NRT\ln\frac{V_f}{V_i}.
+\end{align}
+Since $p_iV_i=p_fV_f$, the work on the gas can alternatively be written $W=NRT\ln(p_f/p_i)$. During expansion $p_f<p_i$, so $W<0$ and the gas must absorb heat to maintain its temperature. During reversible compression the reverse signs hold.
+
+At fixed volume (isochoric), $W=0$, so $Q=\Delta U=\int C_V(T)\dd T$ when no other work occurs. A temperature increase produces a pressure increase proportional to $T$ at fixed $N,V$. The path is vertical in a $p$--$V$ diagram.
+\section{Isobaric processes}\label{sec:5-4}\index{Isobaric processes}
+For a reversible process at constant pressure, $p\Delta V=NR(T_f-T_i)$. The work, energy change and heat are
+\begin{align*}
+W&=-p(V_f-V_i)=-NR(T_f-T_i),\\
+\Delta U&=\int_{T_i}^{T_f}C_V(T)\dd T,\\
+Q&=\Delta U-W=\int_{T_i}^{T_f}C_p(T)\dd T.
+\end{align*}
+A horizontal line in the $p$--$V$ diagram represents an isobaric process. Compared with heating at constant volume, heating at constant pressure permits expansion and therefore requires additional heat to accomplish the same change in internal energy. That difference is exactly $NR\Delta T$ for the ideal gas.
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1.05cm,y=1.0cm]
+\draw[mtaxis] (0,0)--(8.8,0) node[right] {$V$};\draw[mtaxis] (0,0)--(0,4.2) node[above] {$p$};
+\draw[mtcurve,domain=1.5:8,samples=80] plot (\x,{6/\x});\draw[Ink,thick,dashed,domain=1.5:8,samples=80] plot (\x,{3*(2/\x)^1.4});
+\draw[Muted,dotted,thick] (2,3)--(7.7,3);\draw[Muted,dash dot,thick] (2,.35)--(2,3.85);
+\node[mtpoint] at (2,3){};\node[above right] at (2,3){I};\node[right] at (6.1,1.05){isothermal};\node[right] at (6.0,.55){isentropic};\node[above] at (6.8,3){isobaric};\node[left] at (2,3.8){isochoric};
+\end{tikzpicture}\caption{Four ideal-gas paths through a common initial state I. The reversible adiabat (here $\gamma=1.4$) falls more steeply than the isotherm on expansion. Curves are schematic and share the same normalized initial state.}\label{fig:gaspaths}
+\end{figure}
+\begin{workedexample}{Isothermal and isobaric heating of one mole (original example)}
+Start at $300\,\mathrm K$ with one mole of monatomic ideal gas. Compare a reversible isothermal doubling of volume with a reversible isobaric doubling. In the first case,
+\[W=-RT\ln2=-1.729\,\mathrm{kJ},\quad\Delta U=0,\quad Q=1.729\,\mathrm{kJ}.\]
+In the second case $T_f=600\,\mathrm K$, so $\Delta U=(3/2)R(300)=3.741\,\mathrm{kJ}$ and $W=-R(300)=-2.494\,\mathrm{kJ}$. The heat is $Q=(5/2)R(300)=6.236\,\mathrm{kJ}$. Although the volume changes by the same factor in both cases, their final temperatures and energy changes differ.
+\end{workedexample}
+\section{Reversible adiabatic laws}\label{sec:5-5}\index{Reversible adiabatic laws}
+Adiabatic means no heat exchange. A reversible adiabatic process is also isentropic. For the fixed-composition ideal gas, set $\delta Q_{\rm rev}=0$ in both reversible heat differentials:
+\[C_V\dd T+p\dd V=0,\qquad C_p\dd T-V\dd p=0.\]
+Eliminate $\dd T$:
+\[-\frac p{C_V}\dd V=\frac V{C_p}\dd p.\]
+Define $\gamma=C_p/C_V$. Then
+\begin{equation}\label{eq:adiabdiff}
+\frac{\dd p}{p}=-\gamma\frac{\dd V}{V}.
+\end{equation}
+When $\gamma$ is constant, integration gives the familiar three forms:
+\begin{keyresult}{Reversible adiabat with constant heat capacities}
+\begin{equation}\label{eq:adiabat}
+\boxed{pV^\gamma=\mathrm{const},\quad TV^{\gamma-1}=\mathrm{const},\quad T^\gamma p^{1-\gamma}=\mathrm{const}.}
+\end{equation}
+These are relations along a reversible adiabatic path, not universal equations of state. They require an ideal gas of fixed amount and composition and constant heat-capacity ratio over the path. For variable capacities integrate Eq.~\eqref{eq:adiabdiff} with the actual state dependence.
+\end{keyresult}
+For the same initial state, the isentropic slope is $\pd{p}{V}{S}=-\gamma p/V$, whereas the isothermal slope is $\pd{p}{V}{T}=-p/V$. Since $\gamma>1$ for a stable ideal gas, the adiabat is steeper. Physically, expansion without incoming heat cools the gas, so the pressure drops faster. The isentropic compressibility (HW4 Q3) follows from Eq.~\eqref{eq:adiabdiff}:
+\[\kappa_S=-\frac1V\pd{V}{p}{S}=\frac1{\gamma p}.\]
+This agrees with $\kappa_S=\kappa_T C_V/C_p$ from Chapter 4.
+\begin{workedexample}{Pressure-specified expansion (HW4 Q1)}
+An ideal gas expands reversibly from pressure $p_i$ to $p_f$, with initial volume $V_i$. For the isothermal path $pV=p_iV_i$, so
+\[W_{\rm iso}=p_iV_i\ln(p_f/p_i).\]
+For the reversible adiabatic path with constant $\gamma$, $p=p_i(V_i/V)^\gamma$ and $V_f=V_i(p_i/p_f)^{1/\gamma}$. Integrating,
+\begin{align*}
+W_{\rm ad}&=-p_iV_i^\gamma\int_{V_i}^{V_f}V^{-\gamma}\dd V\\
+&=\frac{p_fV_f-p_iV_i}{\gamma-1}\\
+&=\frac{p_iV_i}{\gamma-1}\left[\left(\frac{p_f}{p_i}\right)^{(\gamma-1)/\gamma}-1\right].
+\end{align*}
+Both expressions are negative for expansion. If the question uses the words ``work done by the gas,'' quote the corresponding positive output, $W_{\rm out}=-W$. Because $Q=0$ on the adiabat, this work equals $\Delta U=C_V(T_f-T_i)$, a useful independent check.
+\end{workedexample}
+\begin{workedexample}{An adiabatic path for a different caloric EOS (HW1 Q7c)}
+For $U=\tfrac52pV+U_0$ with constant $U_0$, a reversible adiabatic path obeys $\dd U=-p\dd V$. Therefore
+\[\tfrac52(V\dd p+p\dd V)=-p\dd V\quad\Longrightarrow\quad\frac{\dd p}{p}=-\frac75\frac{\dd V}{V}.\]
+Integrating gives $pV^{7/5}=\mathrm{constant}$. Starting at B in Chapter 1's cycle, the curve is $p(V)=0.2(0.03/V)^{7/5}\,\mathrm{MPa}$ with $V$ in cubic metres. At $V=0.01\,\mathrm{m^3}$ it reaches $0.931\,\mathrm{MPa}$, not the specified cycle state C at $0.5\,\mathrm{MPa}$. Thus a reversible adiabat cannot connect those prescribed endpoints; replacing the original path changes the final state. This is an important consistency check in constructing thermodynamic cycles.
+\end{workedexample}
+\subsection*{Entropy between ideal-gas equilibrium states (bridge to the second law)}
+For fixed amount, divide the reversible heat differentials by $T$ and use $pV=NRT$:
+\begin{align}\label{eq:gasSdiff}
+\dd S&=\frac{C_V(T)}{T}\dd T+NR\frac{\dd V}{V},\\
+\dd S&=\frac{C_p(T)}{T}\dd T-NR\frac{\dd p}{p}.\notag
+\end{align}
+Integrating for constant capacities gives two equivalent state-function expressions:
+\begin{equation}\label{eq:gasS}
+\boxed{\Delta S=C_V\ln\frac{T_f}{T_i}+NR\ln\frac{V_f}{V_i}=C_p\ln\frac{T_f}{T_i}-NR\ln\frac{p_f}{p_i}.}
+\end{equation}
+These are valid for any process with the given equilibrium endpoints, including irreversible ones, because entropy is a state function. If $Q=0$ on the actual path, entropy can nevertheless increase. For insulated free expansion of an ideal gas into vacuum, $T_f=T_i$ but $V_f>V_i$, so $\Delta S=NR\ln(V_f/V_i)>0$. A reversible adiabatic expansion, by contrast, must decrease temperature sufficiently to cancel the volume term. This distinction is the core of Lecture 10 and Chapter 6.
+\begin{pitfall}{Adiabatic is not synonymous with $pV^\gamma=\text{constant}$}
+A rapid expansion, an insulated free expansion, or an expansion against a finite pressure difference may be adiabatic but irreversible. Use the first law with actual external pressure to determine its final state. Only use Eq.~\eqref{eq:adiabat} if the process is additionally isentropic (e.g. reversible adiabatic), and its heat-capacity assumptions hold. A supplied problem that calls a rapid process adiabatic does not automatically supply enough information to determine the final volume.
+\end{pitfall}
+\section{Gas mixtures and connected containers}\label{sec:5-6}\index{Gas mixtures and connected containers}
+For a mixture of noninteracting ideal gases at common $T,V$, each component contributes $p_i=N_iRT/V$. The total pressure is $p=\sum_i p_i$, so $p_i=x_i p$. For fixed composition, $C_V=\sum_i N_i c_{V,i}$ and $C_p=C_V+NR$, where $N=\sum_iN_i$. The ideal-gas law can also be applied separately to connected chambers at distinct temperatures, provided each chamber is internally equilibrated and their common pressure is maintained by mechanical communication.
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[Ink,thick,fill=Wash] (2.0,1.5) circle (1.15);\draw[Ink,thick,fill=Warm] (8.5,1.5) circle (1.66);
+\draw[Ink,line width=2pt] (3.15,1.5)--(6.84,1.5);\draw[Accent,->,thick] (4.0,1.8)--(6.0,1.8) node[midway,above]{gas exchange};
+\node[align=center] at (2,1.5){$V,T_i$\\ $p$};\node[align=center] at (8.5,1.5){$3V,T_f$\\ $p$};\node[below,align=center] at (2,.2){small bulb};\node[below,align=center] at (8.5,-.3){heated bulb};
+\end{tikzpicture}\caption{Connected rigid bulbs with a negligible-volume tube. Mechanical communication equalizes pressure, while the stated thermal insulation allows different temperatures to be maintained. The arrow represents allowed exchange, not a particular net direction.}\end{figure}
+\begin{workedexample}{Connected bulbs (HW4 Q4)}
+Two connected rigid bulbs have volumes $V$ and $3V$, both initially at $T_i$ and pressure $p_i$. Heat the larger bulb while the smaller remains at $T_i$ as intended in the problem's idealization. The total amount is fixed:
+\[N_{\rm tot}=\frac{p_i V}{RT_i}+\frac{3p_iV}{RT_i}=\frac{4p_iV}{RT_i}.\]
+For final pressure $p_f=2p_i$, with large-bulb temperature $T_f$,
+\[N_{\rm tot}=\frac{2p_iV}{RT_i}+\frac{6p_iV}{RT_f}.\]
+Equating and cancelling $p_iV/R$ gives $4/T_i=2/T_i+6/T_f$. Hence $T_f=3T_i$. Gas leaves the heated bulb, so the individual mole numbers cannot be held fixed. Strictly, negligible heat conduction alone does not guarantee a fixed temperature in a bulb with matter transfer; the stated result assumes the small bulb remains at its initial temperature. If that is not intended, an energy balance and heat-transfer model are needed as additional information.
+\end{workedexample}
+\section{Limits of ideal-gas model}\label{sec:5-7}\index{Limits of ideal-gas model}
+Ideal-gas calculations simplify because $U$ has no volume dependence, $pV=NRT$ is simple, and $C_V,C_p$ may be approximately constant. In real gases, interaction energies can make $U$ a function of both $T$ and $V$. The van der Waals EOS in Chapter 3 is one correction to the thermal relation. The caloric EOS must also be consistent with that correction. At sufficiently high density, near phase transitions, or when chemical reactions change composition, the constant-capacity ideal-gas formulas can fail. Even a gas obeying the ideal thermal EOS need not have constant heat capacity at all temperatures.
+\begin{recipe}{Choose the equation from the constraints}
+\begin{enumerate}
+\item Determine whether the system has fixed amount and composition. If gas is exchanged between chambers, conserve the total amount, not each chamber's amount.
+\item Write the two ideal-gas EOS and determine which state quantities are fixed: $T$, $V$, $p$, $S$, or something else.
+\item For reversible isothermal, isobaric or isochoric paths use the corresponding work integral. For a reversible adiabatic path test whether constant $\gamma$ is justified before using $pV^\gamma=\mathrm{const}$.
+\item If the path is irreversible, use the actual work in the first law. Use entropy as a state function to assess the change independently.
+\item Report work-on-system and work-output with clearly distinguished signs; check temperature units, heat-capacity basis and endpoint consistency.
+\end{enumerate}
+\end{recipe}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}X X@{}}\toprule Path & Work on gas $W$ & Heat into gas $Q$ \\\midrule
+Isothermal, reversible & $-NRT\ln(V_f/V_i)$ & $-W$\\
+Isochoric, no other work & $0$ & $\int C_V\dd T$\\
+Isobaric, reversible & $-NR\Delta T$ & $\int C_p\dd T$\\
+Reversible adiabatic & $\int C_V\dd T$ & $0$\\
+Insulated free expansion into vacuum & $0$ & $0$\\\bottomrule
+\end{tabularx}\caption{Ideal-gas process summary at fixed amount and composition. For insulated free expansion $\Delta U=\Delta T=0$ in the ideal-gas model, but entropy increases.}\end{table}
+\begin{recap}{Chapter 5}
+For an ideal gas at fixed amount, $U=U(T)$, $C_p-C_V=NR$, $\alpha_V=1/T$ and $\kappa_T=1/p$. Equipartition explains the classical limiting values of heat capacity. Reversible adiabatic paths obey the three power laws when $\gamma$ is constant; the laws do not describe arbitrary adiabatic changes. Entropy between equilibrium endpoints follows Eq.~\eqref{eq:gasS} when capacities are constant.
+\end{recap}
+\begin{checkpoint}{Test your understanding}
+\begin{enumerate}\item Does $Q=0$ imply $pV^\gamma$ is constant? State the additional conditions.\item Why does an ideal gas have no volume dependence of internal energy at fixed temperature?\item A table gives $c_V=\tfrac32 R$ for a monatomic gas. What is the total heat required to heat 3 mol by 20 K at constant volume?\end{enumerate}
+\end{checkpoint}
+\sources{Further practice: HW1 Q5 and Q7, HW2 Q1--2, HW3 Q2 and Q9, HW4 Q1--4. Problems phrased as rapid adiabatic expansion need a separate check of the reversible-path assumption.}

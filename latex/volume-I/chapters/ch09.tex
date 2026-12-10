@@ -1,0 +1,159 @@
+\chapter{Maxwell Relations and Thermodynamic Equations}\label{ch:09}
+\sources{Lectures 16--17 (22 and 24 September), corresponding transcripts; HW6 Q1--8, with HW5 Q8 as a related application. Unary phase equilibrium at the end of L17 is developed in Chapter 10.}
+\chapterintro{Thermodynamic derivatives are not independent. By exploiting exact differentials, we can express apparently inaccessible quantities through measurable response functions.}
+\section{Reaction Gibbs energy and extent}\label{sec:9-1}\index{Reaction Gibbs energy and extent}
+At fixed temperature and pressure, $\dd G=\sum_i\mu_i\dd N_i$. For a chemical reaction write $\sum_i\nu_i A_i=0$, taking $\nu_i<0$ for reactants and $\nu_i>0$ for products. The extent of reaction $\xi$ has units mol and $\dd N_i=\nu_i\dd\xi$. Therefore
+\begin{align}\dd G&=\left(\sum_i\nu_i\mu_i\right)\dd\xi,\\ \Delta_rG&=\pd{G}{\xi}{T,p}=\sum_i\nu_i\mu_i.\end{align}
+The chemical potentials are partial molar Gibbs energies, $\mu_i=\pd{G}{N_i}{T,p,N_{j\ne i}}$. For an interior equilibrium, $\Delta_rG=0$ and the curvature along the reaction coordinate must be nonnegative. A negative $\Delta_rG$ favors forward progress, and a positive value favors reverse progress, provided the composition permits the corresponding change. At a constrained boundary the one-sided minimum condition replaces the zero derivative.
+\Needspace{4\baselineskip}
+\begin{workedexample}{Water formation}
+For $2\mathrm H_2+\mathrm O_2\rightleftharpoons2\mathrm H_2\mathrm O$, $\dd N_{\rm H_2}=-2\dd\xi$, $\dd N_{\rm O_2}=-\dd\xi$ and $\dd N_{\rm H_2O}=2\dd\xi$. Substitution gives $\Delta_rG=2\mu_{\rm H_2O}-2\mu_{\rm H_2}-\mu_{\rm O_2}$. At equilibrium, $2\mu_{\rm H_2O}=2\mu_{\rm H_2}+\mu_{\rm O_2}$. This is not equality of all three chemical potentials. Equality of a given species' chemical potential across phases is a different condition.\end{workedexample}
+\section{Mixed partial derivative method}\label{sec:9-2}\index{Mixed partial derivative method}
+Let $f=f(x,y)$ be twice continuously differentiable in a single-phase region. Write $\dd f=A\dd x+B\dd y$, where $A=(\partial f/\partial x)_y$ and $B=(\partial f/\partial y)_x$. Since mixed second derivatives commute,
+\[\pd{A}{y}{x}=\pd{B}{x}{y}.\]
+For more variables, hold all remaining natural variables constant. This identity is the entire mathematical basis of Maxwell relations. The particular potential is chosen to expose the desired conjugate quantities, not because it must be the minimum appropriate to the process being studied.
+\Needspace{4\baselineskip}
+\begin{derivation}{A Maxwell relation from Helmholtz energy}
+From $\dd F=-S\dd T-p\dd V+\mu\dd N$, at fixed $N$,
+\[\pd{F}{T}{V,N}=-S,\qquad \pd{F}{V}{T,N}=-p.\]
+Differentiate the first with respect to $V$ at fixed $T,N$ and the second with respect to $T$ at fixed $V,N$. Equating gives
+\[\boxed{\pd{S}{V}{T,N}=\pd{p}{T}{V,N}}.\]
+The difficult-to-measure entropy derivative is replaced by a thermal pressure coefficient.\end{derivation}
+\section{Maxwell relations of U,H,F,G}\label{sec:9-3}\index{Maxwell relations of U,H,F,G}
+The four familiar potentials yield the following relations. For this table assume a single-component simple system, with $N$ variable. For a mixture, replace the chemical term by a sum, hold the other amounts fixed, and use additional composition pairs as needed.
+\begin{center}\small
+\renewcommand{\arraystretch}{2.4}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Potential & Relations\\\midrule
+$U(S,V,N)$ & $\displaystyle\pd{T}{V}{S,N}=-\pd{p}{S}{V,N}$; $\displaystyle\pd{T}{N}{S,V}=\pd{\mu}{S}{V,N}$; $\displaystyle-\pd{p}{N}{S,V}=\pd{\mu}{V}{S,N}$\\
+$H(S,p,N)$ & $\displaystyle\pd{T}{p}{S,N}=\pd{V}{S}{p,N}$; $\displaystyle\pd{T}{N}{S,p}=\pd{\mu}{S}{p,N}$; $\displaystyle\pd{V}{N}{S,p}=\pd{\mu}{p}{S,N}$\\
+$F(T,V,N)$ & $\displaystyle\pd{S}{V}{T,N}=\pd{p}{T}{V,N}$; $\displaystyle-\pd{S}{N}{T,V}=\pd{\mu}{T}{V,N}$; $\displaystyle-\pd{p}{N}{T,V}=\pd{\mu}{V}{T,N}$\\
+$G(T,p,N)$ & $\displaystyle\pd{S}{p}{T,N}=-\pd{V}{T}{p,N}$; $\displaystyle-\pd{S}{N}{T,p}=\pd{\mu}{T}{p,N}$; $\displaystyle\pd{V}{N}{T,p}=\pd{\mu}{p}{T,N}$\\\bottomrule
+\end{tabularx}\end{center}
+\begin{pitfall}{Do not memorize the signs in isolation}
+Always reconstruct the differential. The $-S\dd T$ and $+V\dd p$ terms in $\dd G$ give a minus sign between the associated derivatives, whereas the two negative coefficients of $\dd F$ give a plus sign. Maxwell relations hold for differentiable equilibrium branches regardless of the external constraints of a particular experiment. At a discontinuous phase transition, one cannot blindly differentiate across the discontinuity.\end{pitfall}
+\section{Generalized Maxwell relations}\label{sec:9-4}\index{Generalized Maxwell relations}
+For a dielectric with fixed volume and composition, $\dd U=T\dd S+E\dd\rho$. Use the potential $\mathcal F_E=U-TS-E\rho$, so $\dd\mathcal F_E=-S\dd T-\rho\dd E$. Matching derivatives gives
+\[\pd{S}{E}{T}=\pd{\rho}{T}{E}.\]
+By choosing $F=U-TS$ instead, $\dd F=-S\dd T+E\dd\rho$, giving $\pd{S}{\rho}{T}=-\pd{E}{T}{\rho}$. Both are valid but have different independent variables. A magnet gives analogous identities with $E,\rho$ replaced by $H',M'$.
+\Needspace{4\baselineskip}
+\begin{workedexample}{Entropy response of a stretched wire}
+Take tensile force $F_{\rm tens}$ positive in tension and length $L$ as conjugate displacement. For fixed composition and neglected volume work, define $\mathcal G_{\rm tens}=U-TS-F_{\rm tens}L$. Then $\dd\mathcal G_{\rm tens}=-S\dd T-L\dd F_{\rm tens}$ and
+\[\pd{S}{F_{\rm tens}}{T}=\pd{L}{T}{F_{\rm tens}}=L\alpha_L.\]
+For positive expansion coefficient $\alpha_L$, increasing tension reversibly at fixed $T$ increases entropy, with $\delta Q=T L\alpha_L\dd F_{\rm tens}$. For negative $\alpha_L$ the sign reverses. The generalized response follows from the work convention, not from analogy with pressure alone.\end{workedexample}
+\section{Systematic variable elimination}\label{sec:9-5}\index{Systematic variable elimination}
+The strategy emphasized in L16 is to systematically eliminate quantities for which direct response data are difficult to obtain. At fixed composition, start with $T,p$ as a convenient pair, and use the measured material properties
+\[C_p=T\pd{S}{T}{p},\quad \alpha_V=\frac1V\pd{V}{T}{p},\quad \kappa_T=-\frac1V\pd{V}{p}{T}.\]
+\begin{recipe}{Derivative elimination in five steps}
+\begin{enumerate}
+\item If $U,H,F,G$ occurs as a held-fixed variable, move it to the numerator using a cyclic or reciprocal identity, or set its total differential to zero.
+\item Eliminate pure-substance chemical potential using $\dd\mu=-s\dd T+v\dd p$. For mixtures retain composition terms.
+\item Replace entropy derivatives by heat capacities or Maxwell relations.
+\item Replace volume derivatives by $V\alpha_V$ and $-V\kappa_T$; use reciprocal and chain rules only with the correct fixed variable.
+\item Substitute $C_V=C_p-TV\alpha_V^2/\kappa_T$ as needed. Check dimensions and the ideal-gas limit.
+\end{enumerate}\end{recipe}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,node distance=5mm, every node/.append style={align=center}]
+\node[draw=Accent,fill=Wash,minimum width=6cm,minimum height=.75cm] (a) {Target partial derivative};
+\node[draw=Rule,minimum width=6cm,minimum height=.75cm,below=of a] (b) {Potential differential / Gibbs--Duhem};
+\node[draw=Rule,minimum width=6cm,minimum height=.75cm,below=of b] (c) {Maxwell relations and chain rule};
+\node[draw=Accent,fill=Wash,minimum width=6cm,minimum height=.75cm,below=of c] (d) {$C_p,\alpha_V,\kappa_T$ and state variables};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
+\end{tikzpicture}\caption{The course's variable-elimination procedure, with measurable response functions as the endpoint.}\end{figure}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Thermal pressure coefficient}
+Since $\dd V=V\alpha_V\dd T-V\kappa_T\dd p$, at constant volume $\dd V=0$. Thus $\alpha_V\dd T=\kappa_T\dd p$ and
+\[\boxed{\pd{p}{T}{V}=\frac{\alpha_V}{\kappa_T}}.\]
+The units are $(\mathrm{K}^{-1})/(\mathrm{Pa}^{-1})=\mathrm{Pa/K}$. For an ideal gas $\alpha_V=1/T$ and $\kappa_T=1/p$, so the derivative equals $p/T$, as obtained directly from the EOS.\end{workedexample}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Three independent response coefficients (HW6 Q1 and Q3)}
+For a simple, closed system at fixed composition, $G(T,p)$ has a symmetric $2\times2$ Hessian with three independent entries:
+\[G_{TT}=-C_p/T,\quad G_{Tp}=V\alpha_V,\quad G_{pp}=-V\kappa_T.\]
+All local second-derivative response coefficients obtainable from these two independent variables can be expressed through those three entries and state quantities. This does not mean a material is specified globally by three constants: these coefficients are generally functions of state and obey integrability conditions.
+Since $\dd\ln V=\alpha_V\dd T-\kappa_T\dd p$ is exact for $V>0$, equality of mixed derivatives gives
+\[\pd{\alpha_V}{p}{T}=-\pd{\kappa_T}{T}{p}.\]
+This is the consistency condition of HW6 Q3.\end{workedexample}
+\section{Entropy and internal-energy equations}\label{sec:9-6}\index{Entropy and internal-energy equations}
+In this section $N$ is fixed and suppressed in derivative subscripts. Express $S$ in two different coordinate sets. From the definitions of heat capacities and the Maxwell relation from $G$,
+\begin{align}\dd S(T,p)&=\pd{S}{T}{p}\dd T+\pd{S}{p}{T}\dd p\\&=\frac{C_p}{T}\dd T-V\alpha_V\dd p.\end{align}
+Similarly from the relation derived from $F$,
+\begin{align}\dd S(T,V)&=\frac{C_V}{T}\dd T+\pd{p}{T}{V}\dd V\\&=\frac{C_V}{T}\dd T+\frac{\alpha_V}{\kappa_T}\dd V.\end{align}
+Multiplying either by $T$ gives the reversible heat expressions requested in HW6 Q4. In the second form use $C_V=C_p-TV\alpha_V^2/\kappa_T$ if only $C_p$ is supplied.
+\Needspace{4\baselineskip}
+\begin{derivation}{First internal-energy equation}
+Insert the second entropy differential into $\dd U=T\dd S-p\dd V$:
+\[\boxed{\dd U=C_V\dd T+\left(T\frac{\alpha_V}{\kappa_T}-p\right)\dd V}.\]
+In particular $\pd{U}{V}{T}=T\pd{p}{T}{V}-p$. This is a thermodynamic consistency relation between the thermal EOS and the caloric EOS.\end{derivation}
+\Needspace{4\baselineskip}
+\begin{derivation}{Second internal-energy equation}
+Use $\dd S(T,p)$ and $\dd V=V\alpha_V\dd T-V\kappa_T\dd p$:
+\begin{align*}\dd U&=C_p\dd T-TV\alpha_V\dd p-p(V\alpha_V\dd T-V\kappa_T\dd p)\\&=(C_p-pV\alpha_V)\dd T+V(p\kappa_T-T\alpha_V)\dd p.
+\end{align*}
+The enthalpy differential follows immediately from $\dd H=\dd U+p\dd V+V\dd p$:
+\[\boxed{\dd H=C_p\dd T+V(1-T\alpha_V)\dd p}.\]
+\end{derivation}
+\section{Isentropic and isothermal responses}\label{sec:9-7}\index{Isentropic and isothermal responses}
+For a reversible adiabatic pressure change, set $\dd S=0$ in the first entropy equation:
+\[\boxed{\pd{T}{p}{S}=\frac{TV\alpha_V}{C_p}}.\]
+At positive expansivity, compression increases temperature and expansion cools the system. The sign is not universal for materials with anomalous thermal expansion. For isentropic compression, substituting into the volume differential gives
+\begin{align*}\dd V&=V\alpha_V\frac{TV\alpha_V}{C_p}\dd p-V\kappa_T\dd p,\\ \kappa_S&=-\frac1V\pd{V}{p}{S}=\kappa_T-\frac{TV\alpha_V^2}{C_p}=\kappa_T\frac{C_V}{C_p}.
+\end{align*}
+The second equality uses the heat-capacity difference. For a stable ordinary system, $\kappa_S\leq\kappa_T$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[mtaxis] (0,0)--(6,0) node[right]{$p$};\draw[mtaxis] (0,0)--(0,3.2) node[above]{$T$};
+\node[mtpoint,label=left:$I$] at (1,1) {};\draw[mtcurve,->] (1,1)--(5,1) node[right] {$T$ fixed};\draw[mtcurve,->] (1,1) to[out=26,in=210] (4.7,2.8) node[right]{$S$ fixed};\draw[mtaux] (1,0)--(1,1);\node[below] at (1,0) {$p_i$};
+\end{tikzpicture}\caption{Qualitative pressure paths for positive thermal expansivity: reversible isothermal compression rejects heat, whereas isentropic compression heats the material.}\end{figure}
+For reversible isothermal compression $\dd T=0$, so $\delta Q=-TV\alpha_V\dd p$ and $\delta W=-p\dd V=pV\kappa_T\dd p$. Heat leaves an ordinary material with positive expansivity, while pressure work enters.
+\Needspace{4\baselineskip}
+\begin{workedexample}{Isothermal compression of copper (HW6 Q5)}
+The printed question supplies $m=0.5\,\mathrm{kg}$, density $8.96\times10^3\,\mathrm{kg/m^3}$, $T=298\,\mathrm K$, $p_f=5000\,\mathrm{atm}$ and $\kappa_T=6.18\times10^{-12}\,\mathrm{Pa^{-1}}$. The printed expansivity is $4.95\times10^5\,\mathrm{K^{-1}}$; this is implausible for copper and appears to lack a minus sign. The following numerical solution is conditional on the intended value $4.95\times10^{-5}\,\mathrm{K^{-1}}$.
+\begin{align*}V_i&=0.5/8960=5.58036\times10^{-5}\,\mathrm{m^3},\\ p_f&=5000(101325)=5.06625\times10^8\,\mathrm{Pa},\\ \kappa_Tp_f&=0.00313.\end{align*}
+With constant coefficients and the small-compression approximation $V\simeq V_i$ in the integrands,
+\begin{align*}Q&=-T V_i\alpha_V(p_f-p_i)=-417.03\,\mathrm J,\\ W&=V_i\kappa_T(p_f^2-p_i^2)/2=44.26\,\mathrm J,\\ \Delta U&=Q+W=-372.77\,\mathrm J.\end{align*}
+Although work is done on the copper, more energy leaves as heat; $U$ decreases. The supplied specific heat is unnecessary because the process is isothermal. For constant $\kappa_T$, the exact $V(p)=V_i\exp[-\kappa_T(p-p_i)]$ could instead be integrated. Using the exponent exactly as printed would produce a nonphysical heat estimate of order $10^{12}\,\mathrm J$; it has not been silently adopted.\end{workedexample}
+\section{Joule and Joule--Thomson coefficients}\label{sec:9-8}\index{Joule and Joule--Thomson coefficients}
+Free expansion and throttling are distinct irreversible processes. The former conserves the internal energy of the gas in an insulated rigid enclosure. The latter conserves enthalpy for steady adiabatic flow through a restriction when changes in kinetic and potential energy and shaft work are negligible (Chapter 8).
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[thick] (0,0) rectangle (4.3,1.65);\draw[dashed,thick] (2.15,0)--(2.15,1.65);\node at (1.05,.85) {Gas};\node at (3.2,.85) {Vacuum};\draw[->] (1.5,.4)--(2.9,.4);\node[below] at (2.15,0) {Free expansion: $U$ fixed};
+\begin{scope}[shift={(6.3,0)}]
+\draw[thick] (0,.25)--(1.7,.25)--(2.1,.6)--(2.5,.25)--(4.2,.25);\draw[thick] (0,1.4)--(1.7,1.4)--(2.1,1.05)--(2.5,1.4)--(4.2,1.4);\fill[fill=Muted!45] (2,.6) rectangle (2.2,1.05);\draw[->,thick] (.25,.825)--(1.45,.825);\draw[->,thick] (2.65,.825)--(3.95,.825);\node[above] at (.8,1.4) {$p_i$};\node[above] at (3.4,1.4) {$p_f<p_i$};\node[below] at (2.1,.25) {Throttling: $H$ fixed};
+\end{scope}
+\end{tikzpicture}\caption{Different energy constraints: free expansion of a closed gas versus steady flow through a restriction. Neither process is generally isentropic.}\end{figure}
+\Needspace{4\baselineskip}
+\begin{derivation}{Joule coefficient (HW6 Q6)}
+By definition $\eta_J=\pd{T}{V}{U}$. Set $\dd U=0$ in the first internal-energy equation and rearrange:
+\[\boxed{\eta_J=-\frac{\pd{U}{V}{T}}{C_V}=\frac{p-T\alpha_V/\kappa_T}{C_V}}.\]
+Its units are K/m$^3$ when $C_V$ and $V$ are total quantities. In the ideal gas limit $T\alpha_V/\kappa_T=p$, so the coefficient is zero. Notice that $C_V$ divides the whole numerator, not its reciprocal.\end{derivation}
+\Needspace{4\baselineskip}
+\begin{derivation}{Joule--Thomson coefficient (HW6 Q2)}
+For $H$ fixed, $0=C_p\dd T+V(1-T\alpha_V)\dd p$, so
+\[\boxed{\mu_{JT}=\pd{T}{p}{H}=\frac{V(T\alpha_V-1)}{C_p}}.\]
+A pressure drop cools the gas if $\mu_{JT}>0$, heats it if $\mu_{JT}<0$, and leaves temperature unchanged to first order if $\mu_{JT}=0$. The ideal gas has $\alpha_V=1/T$, hence $\mu_{JT}=0$. Finite pressure changes in a real gas require integration along the isenthalp.\end{derivation}
+\begin{pitfall}{Adiabatic does not identify the potential}
+A reversible adiabatic piston process is isentropic. A free expansion is isoenergetic under its specific isolation constraints. A steady throttle is isenthalpic under the assumptions above. Setting $\dd S=0$ for all three produces incorrect results.\end{pitfall}
+\section{Consistency of real-gas EOS}\label{sec:9-9}\index{Consistency of real-gas EOS}
+For a van der Waals gas, with molar parameters $a,b$ and fixed $N$,
+\[p=\frac{NRT}{V-Nb}-\frac{aN^2}{V^2},\qquad V>Nb.\]
+Using the first internal-energy equation,
+\begin{align*}\pd{p}{T}{V}&=\frac{NR}{V-Nb},\\ \pd{U}{V}{T}&=T\frac{NR}{V-Nb}-p=\frac{aN^2}{V^2},\\ U(T,V)&=U_0(T)-\frac{aN^2}{V}.
+\end{align*}
+If $a=0$ but $b>0$, the gas has $U=U_0(T)$ even though $pV\ne NRT$. This answers HW6 Q8: a caloric EOS may coincide with the ideal-gas form without the thermal EOS being ideal. Conversely, for $a>0$ and positive $C_V$, $\eta_J=-aN^2/(C_VV^2)<0$; free expansion cools this model gas. If $C_V$ is constant and $N$ fixed, $T_f-T_i=(aN^2/C_V)(1/V_f-1/V_i)$.
+\Needspace{4\baselineskip}
+\begin{workedexample}{Two isothermal expansions (HW6 Q7)}
+The given initial volume is $V_i=10^{-3}\,\mathrm{m^3}$, final volume $2V_i$, $T=298\,\mathrm K$, and the EOS parameters are labeled $a^{\rm gas}=0$, $b^{\rm gas}=40\times10^{-6}\,\mathrm{m^3}$. Interpret $b^{\rm gas}$ as the total excluded volume $B=Nb$. Then
+\begin{align*}W_{\rm rev,out}&=NRT\ln\frac{V_f-B}{V_i-B}=NRT\ln\frac{1.96\times10^{-3}}{0.96\times10^{-3}},\\ W_{\rm ext,out}&=p_{\rm ext}(V_f-V_i)=10(101325)(10^{-3})=1013.25\,\mathrm J.\end{align*}
+The problem does not explicitly provide $N$ or state whether the endpoint equilibrates with the external pressure. If $N=1$ mol is assumed, the reversible output is $1768.4\,\mathrm J$ approximately; the constant-pressure endpoint is then mechanically constrained. If instead $p_f=p_{\rm ext}$ is imposed, $N=p_f(V_f-B)/(RT)\simeq0.802\,\mathrm{mol}$ and the reversible output is about $1417.5\,\mathrm J$. These are conditional results, not two values for a uniquely specified problem. Slow motion at fixed external pressure need not be reversible because $p$ and $p_{\rm ext}$ can differ.\end{workedexample}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Polytropic ideal-gas heat capacity (HW5 Q8)}
+For a reversible ideal-gas path $pV^c=k$, logarithmic differentiation and $pV=NRT$ give $\dd T/T=(1-c)\dd V/V$. Therefore $\delta Q=C_V\dd T+p\dd V$ yields, for $c\ne1$,
+\[C_{\rm poly}=\frac{\delta Q}{\dd T}=C_V+\frac{NR}{1-c}=\frac{C_p-cC_V}{1-c}.\]
+When $c=\gamma=C_p/C_V$, this is zero, consistent with a reversible adiabat. For $c=1$ the path is isothermal and $\delta Q/\dd T$ is not a finite ordinary heat capacity. The same expression holds for molar quantities if every capacity uses that basis.\end{workedexample}
+The next chapter uses these methods to compare phases. For two pure phases at the same $T,p$, the stable bulk phase has the lower molar Gibbs energy; coexistence requires equality. Its derivatives $-s$ and $v$ then determine how stability changes with temperature and pressure.
+\Needspace{4\baselineskip}
+\begin{checkpoint}{Chapter 9}
+\begin{enumerate}\item Given $\dd G=-S\dd T+V\dd p$, derive the Maxwell relation involving $S$ and $p$.\item Why can a gas with $a=0$ and $b>0$ have $U=U(T)$ without being an ideal gas?\item What quantities are constant in free expansion, throttling and reversible adiabatic compression?\end{enumerate}\end{checkpoint}
+\Needspace{4\baselineskip}
+\begin{recap}{What to retain}
+Generate Maxwell relations from potential differentials. Express $\dd S$ in $T,p$ or $T,V$ and insert it into the fundamental relation. Then impose the process constraint only after deriving the general state differential. Most local responses of a simple closed system follow from $C_p,\alpha_V,\kappa_T$.\end{recap}

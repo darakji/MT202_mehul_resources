@@ -1,0 +1,105 @@
+\chapter{Partial Molar Quantities and Properties of Mixing}
+\label{ch:14}
+\sources{Lectures 22--23 (14 pages each); L22 0--50 min, L23 5--50 min; HW9 Q2, Q6.}
+\chapterintro{A solution is not a collection of isolated pure substances. Its properties depend on composition and on interactions between components. We need quantities that tell us what happens when we add one component to an existing solution.}
+\section{Mole and mass fractions}\label{sec:14-1}\index{Mole and mass fractions}
+A solution is a homogeneous phase containing more than one component. The solvent is conventionally the major component and the solutes the minor components; the distinction is not a new thermodynamic constraint. Write $N_i$ for the number of moles of species $i$, $N=\sum_iN_i$, and $\mathcal M_i$ for molar mass. Then
+\begin{align}
+x_i&=N_i/N, & w_i&=N_i\mathcal M_i/\sum_j N_j\mathcal M_j,\\
+\sum_i x_i&=1, & \sum_i w_i&=1.
+\end{align}
+For a binary solution, specifying $x_B$ fixes $x_A=1-x_B$. In general, $C$ components have $C-1$ independent composition variables. All mole fractions are dimensionless intensive quantities; doubling every amount leaves them unchanged.
+\begin{workedexample}{Converting weight percent to mole percent}
+For an illustrative Fe--C alloy containing 1 wt\% C, choose a 100 g basis. With $\mathcal M_{\rm C}=12.01$ and $\mathcal M_{\rm Fe}=55.85$ g/mol,
+\[N_{\rm C}=1/12.01=0.08326,\quad N_{\rm Fe}=99/55.85=1.773\ \mathrm{mol}.\]
+Thus $x_{\rm C}=0.08326/(0.08326+1.773)=0.0449$, i.e. 4.49 mol\%. This is a composition conversion, not a claim that a homogeneous ferrite phase can contain this concentration.
+\end{workedexample}
+Molality $m_i$ is the amount of solute per kilogram of solvent, whereas molarity is per litre of solution. In an aqueous binary solution on a 1 kg solvent basis, $N_A=1000/\mathcal M_A$ if the mass is in grams and $N_B=m_B\,(1\ \mathrm{kg})$. Conversion to mole fraction is $x_B=N_B/(N_A+N_B)$. Do not differentiate with respect to molality without keeping the solvent mass fixed.
+\section{Extensive versus molar versus partial molar quantities}\label{sec:14-2}\index{Extensive versus molar versus partial molar quantities}
+Let $Z$ be an extensive state function such as $V,H,S$ or $G$. Its molar value $z=Z/N$ belongs to the \emph{whole homogeneous solution}; it is not the property of one component. A pure-component molar property $z_i^0(T,p)$ refers to pure $i$ in a specified phase and reference state. A partial molar property $\bar z_i$ instead describes the incremental contribution of $i$ when added to the solution. It is composition dependent and need not lie between the pure-component values.
+\begin{intuition}{Adding carbon to iron}
+The lecture considers carbon added to ferrite at fixed iron amount. The change in volume per mole of added carbon depends on how the lattice accommodates it, not simply on the volume of a piece of pure carbon. Solute addition may even make a solution contract. A partial molar volume can be negative although the total and pure-component molar volumes are positive.
+\end{intuition}
+\section{Partial molar definitions}\label{sec:14-3}\index{Partial molar definitions}
+For a homogeneous phase in equilibrium, at fixed $T,p$ define
+\begin{equation}\boxed{\bar z_i=\pd{Z}{N_i}{T,p,N_{j\ne i}}.}\label{eq:partial-molar}
+\end{equation}
+The differential at fixed $T,p$ is $\dd Z=\sum_i\bar z_i\dd N_i$. In particular, $\bar g_i=\mu_i$, $\bar v_i=(\partial V/\partial N_i)_{T,p,N_j}$. Smoothness and equality of mixed partials give
+\[\bar s_i=-\pd{\mu_i}{T}{p,\{N_j\}},\qquad \bar v_i=\pd{\mu_i}{p}{T,\{N_j\}},\qquad \bar h_i=\mu_i+T\bar s_i.\]
+The derivatives in $T,p$ are taken at fixed composition (or fixed amounts). These identities follow by differentiating $S=-G_T$ and $V=G_p$ with respect to $N_i$.
+\begin{workedexample}{HW9 Q2: partial molar volume of magnesium sulfate}
+The measured relation at 18 $^\circ$C and 1 atm, per kilogram of water, is
+\[V(\mathrm{cm^3})=1000.21+34.96(m-0.07)^2.\]
+On the 1 kg solvent basis, $\dd N_{\rm MgSO_4}=1\ \mathrm{kg}\,\dd m$, so numerically
+\[\bar v_{\rm MgSO_4}=69.92(m-0.07)\ \mathrm{cm^3/mol}.\]
+At $m=0.05$, $\bar v=-1.3984$ cm$^3$/mol; at $m=0.10$, $\bar v=2.0976$ cm$^3$/mol. The negative value is not a negative physical volume of a salt molecule: it is a derivative of the solution volume. Hydration and rearrangement of the solvent can produce contraction.
+
+The same solution volume as pure water (as defined by the supplied fit) occurs when $(m-0.07)^2=0.07^2$, i.e. $m=0$ or $0.14$ mol/kg. To change the horizontal axis to mole fraction, use $m=55.51x/(1-x)$ numerically for 1 kg water. Beyond saturation the single-phase fit is not applicable to the entire system: a saturated solution and a precipitated solid coexist. On the same solvent basis $V_{\rm tot}=V(m_{\rm sat})+(N_B-N_{B,\rm sat})\mathcal M_B/\rho_B$, assuming pure anhydrous precipitate and additive phase volumes. The given solubility 0.351 g/cm$^3$ requires specifying whether its volume basis is solvent or solution before a precise numerical saturation composition is assigned.
+\end{workedexample}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mtplot,width=.47\linewidth,height=5cm,xlabel={$m$ (mol/kg)},ylabel={$V$ (cm$^3$)},domain=0:.2,samples=81,xtick={0,.05,.1,.15,.2},scaled x ticks=false,xticklabel style={/pgf/number format/fixed}]
+\addplot[Accent,thick]{1000.21+34.96*(x-.07)^2};\addplot[Muted,dashed] coordinates{(0,1000.381304)(.2,1000.381304)};
+\end{axis}
+\begin{axis}[mtplot,at={(7cm,0)},anchor=south west,width=.47\linewidth,height=5cm,xlabel={$m$ (mol/kg)},ylabel={$\bar v_B$ (cm$^3$/mol)},domain=0:.2,samples=41,xtick={0,.05,.1,.15,.2},scaled x ticks=false,xticklabel style={/pgf/number format/fixed}]
+\addplot[Accent,thick]{69.92*(x-.07)};\addplot[Muted,dashed] coordinates{(0,0)(.2,0)};
+\end{axis}
+\end{tikzpicture}\caption{HW9 Q2: measured volume relation and its derivative on the fixed-solvent basis. The range shown is illustrative; the empirical expression should not be extrapolated blindly.}\end{figure}
+\section{Euler and Gibbs--Duhem for solutions}\label{sec:14-4}\index{Euler and Gibbs--Duhem for solutions}
+Extensivity at fixed $T,p$ means $Z(T,p,\{\lambda N_i\})=\lambda Z(T,p,\{N_i\})$. Differentiating with respect to $\lambda$ at unity,
+\begin{align}
+Z&=\sum_i N_i\bar z_i, & z&=\sum_i x_i\bar z_i.\label{eq:partial-euler}
+\end{align}
+Now differentiate the first equation at fixed $T,p$: $\dd Z=\sum_i\bar z_i\dd N_i+\sum_iN_i\dd\bar z_i$. Comparing with the definition gives $\sum_i x_i\dd\bar z_i=0$. In particular,
+\begin{equation}\boxed{\sum_i x_i\dd\mu_i=0\quad(T,p\ \text{fixed}).}\label{eq:gd-solution}
+\end{equation}
+For variable $T,p$ the full relation is $\sum_iN_i\dd\mu_i=-S\dd T+V\dd p$. Partial molar quantities are intensive, but they are not independently assignable functions of composition. For example, in a binary solution, $\dd\mu_A/\dd x_B=-x_B(\dd\mu_B/\dd x_B)/x_A$ away from endpoints.
+\section{Unmixed reference state}\label{sec:14-5}\index{Unmixed reference state}
+The reference for mixing is the same amounts of the components before mixing, at the same $T,p$ and with specified pure-component reference phases. Their combined property is $Z_{\rm ref}=\sum_i N_i z_i^0$. A mixing property is the difference
+\[\Delta Z_{\rm mix}=Z_{\rm sol}-\sum_iN_i z_i^0,\qquad \Delta z_{\rm mix}=z-\sum_i x_i z_i^0.\]
+When comparing two solution structures, each structure may have its own pure endmember energies (including metastable reference states). To compare absolute phase stability, add the appropriate reference energies back or use a common reference for both phases. Subtracting a different line from each curve and comparing those curves directly is not valid.
+\section{Integral and partial mixing properties}\label{sec:14-6}\index{Integral and partial mixing properties}
+At constant $T,p$,
+\begin{align}
+\Delta g_{\rm mix}&=\Delta h_{\rm mix}-T\Delta s_{\rm mix},\\
+\Delta\bar z_i&=\bar z_i-z_i^0, &\Delta z_{\rm mix}&=\sum_i x_i\Delta\bar z_i.
+\end{align}
+The integral property gives the change per mole of solution; the partial mixing property describes addition of one mole of component at fixed amounts of the others. For a solution using pure endmember reference states, the integral mixing properties vanish at both endpoints. At fixed $T,p$, mixing relative to the unmixed reference is favorable if $\Delta g_{\rm mix}<0$. This alone does not guarantee homogeneous stability against demixing into two intermediate compositions.
+\begin{workedexample}{HW9 Q6: sign of enthalpy and entropy of mixing}
+Assume the indicated signs persist in the temperature range and compare at a fixed composition. For positive $T$:
+\begin{center}\begin{tabular}{ccc l}\toprule
+$\Delta h$&$\Delta s$&Criterion&Interpretation\\\midrule
+$+$&$+$&$T>\Delta h/\Delta s$&High $T$ favors mixing\\
+$+$&$-$&Never&Both contributions oppose mixing\\
+$-$&$+$&All $T>0$&Both contributions favor mixing\\
+$-$&$-$&$T<\Delta h/\Delta s$&Low $T$ favors mixing\\\bottomrule\end{tabular}\end{center}
+Equality corresponds to equal energy of the specified mixed and unmixed states. A competing phase or a two-phase mixture can still be more stable. If the quantities depend on temperature, solve $\Delta h(T)-T\Delta s(T)=0$ instead of treating their ratio as a constant.
+\end{workedexample}
+\section{Binary tangent-intercept method}\label{sec:14-7}\index{Binary tangent-intercept method}
+Write $x=x_B$ and $Z=Nz(x)$ with fixed $T,p$. At fixed $N_A$, $\partial x/\partial N_B=(1-x)/N$; at fixed $N_B$, $\partial x/\partial N_A=-x/N$. Therefore
+\begin{align}
+\bar z_A&=z-xz', & \bar z_B&=z+(1-x)z',\\
+z'&=\bar z_B-\bar z_A.\label{eq:intercept}
+\end{align}
+The tangent at $x=x_0$ has equation $y=z(x_0)+z'(x_0)(x-x_0)$. Its intercepts at $x=0$ and $x=1$ are $\bar z_A$ and $\bar z_B$, respectively. The construction applies to any differentiable molar extensive property, not only Gibbs energy. Applied to the mixing curve instead of the absolute curve, the intercepts give $\Delta\bar z_i$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mtplot,xmin=0,xmax=1,ymin=0,ymax=5,xlabel={$x_B$},ylabel={$z$},xtick={0,.4,1},xticklabels={$0$,$x_0$,$1$},ytick=\empty,domain=0:1,samples=100]
+\addplot[Accent,thick]{2+2*x-3*x*(1-x)};
+\addplot[Muted,dashed]{2+2*x};
+\addplot[Ink,thick]{1.52+1.4*x};
+\addplot[only marks,mark=*,Ink] coordinates{(.4,2.08)(0,1.52)(1,2.92)};
+\node[anchor=south west] at(axis cs:0,1.52){$\bar z_A$};\node[anchor=north east] at(axis cs:1,2.92){$\bar z_B$};
+\node[anchor=south] at(axis cs:.62,3.3){pure reference};
+\end{axis}\end{tikzpicture}\caption{Tangent intercepts for $z=2+2x-3x(1-x)$ at $x_0=0.4$. The pure-reference line is a secant, not the tangent.}\end{figure}
+\begin{workedexample}{Interpreting a molar volume curve}
+Suppose $v=2+2x-3x(1-x)$ in cm$^3$/mol. At $x=0.4$, $v=2.08$, $v'=1.4$. The two partial molar volumes are $1.52$ and $2.92$ cm$^3$/mol. Check: $0.6(1.52)+0.4(2.92)=2.08$. The mixing contribution $\Delta v=-3x(1-x)=-0.72$ cm$^3$/mol. This is a constructed example to illustrate the method.
+\end{workedexample}
+\begin{recap}{What to retain}
+Use total amounts in extensivity, molar values for curves, and partial molar values for incremental transfer. The tangent slope is $\bar z_B-\bar z_A$, not either partial molar property. A mixing free energy is a difference relative to a specified pure reference.
+\end{recap}
+\begin{checkpoint}{Chapter 14}\begin{enumerate}
+\item Why can a partial molar volume be negative when a molar volume cannot?
+\item Is overall mole fraction extensive? What happens if all amounts double?
+\item What reference is used for $\Delta g_{\rm mix}$ and what does its negative sign establish?
+\end{enumerate}\end{checkpoint}

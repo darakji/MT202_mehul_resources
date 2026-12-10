@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{mt202}
+\hypersetup{pdftitle={Thermodynamics and Kinetics - Volume III: Rapid revision handbook}}
+\geometry{inner=19mm,outer=19mm,top=21mm,bottom=22mm}
+\fancyhead[LO,RE]{\small\sffamily\color{Muted} MT202 / Volume III / Rapid revision}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\sheet}[3]{\clearpage\pdfbookmark[0]{Sheet #1: #2}{sheet.#1}\hypertarget{revision.#1}{}\noindent{\sffamily\color{Accent}\large REVISION SHEET #1}\par\vspace{2mm}{\sffamily\bfseries\color{Ink}\LARGE #2}\par\vspace{2mm}{\color{Accent}\rule{\linewidth}{.8pt}}\par{\small\sffamily\color{Muted}Volume I: #3}\par\medskip}
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\color{Accent}#1}\par\smallskip}
+\newcommand{\trap}[1]{\par\medskip\textbf{Exam trap.} #1\par}
+\newcommand{\ex}[1]{\par\textbf{Practice.} #1\par}
+\begin{document}
+\begin{titlepage}\vspace*{22mm}{\sffamily\color{Accent}\large MT202 STUDENT COMPANION\par}\vspace{10mm}{\sffamily\bfseries\color{Ink}\Huge Thermodynamics and Kinetics\par}\vspace{4mm}{\color{Accent}\rule{\linewidth}{1.1pt}}\par\vspace{7mm}{\sffamily\LARGE Volume III: Rapid revision handbook\par}\medskip Formulae, assumptions, derivation recipes and exam traps.\par\vspace{8mm}
+\begin{tabularx}{\linewidth}{@{}rXrX@{}}\toprule 1&\hyperlink{revision.01}{Foundations}  &9&\hyperlink{revision.09}{Vapour and humidity} \\2&\hyperlink{revision.02}{Equilibrium}  &10&\hyperlink{revision.10}{Generalized transitions} \\3&\hyperlink{revision.03}{Work and responses}  &11&\hyperlink{revision.11}{Partial molar properties} \\4&\hyperlink{revision.04}{Ideal gases}  &12&\hyperlink{revision.12}{Activity and electrochemistry} \\5&\hyperlink{revision.05}{Second law and cycles}  &13&\hyperlink{revision.13}{Ideal solutions and phase rule} \\6&\hyperlink{revision.06}{Potentials}  &14&\hyperlink{revision.14}{Regular solutions} \\7&\hyperlink{revision.07}{Maxwell and derivatives}  &15&\hyperlink{revision.15}{Convex hulls} \\8&\hyperlink{revision.08}{Unary transitions}  &16&\hyperlink{revision.16}{Binary phase diagrams} \\ &&17&\hyperlink{revision.17}{Defects and applications} \\\bottomrule\end{tabularx}\par
+\vspace{8mm}\noindent\textbf{How to use.} Each sheet is self-contained for revision, not a substitute for the full derivations. Read the constraints first, reproduce the short derivation, then solve a question in Volume II without looking at its solution. All temperatures in thermodynamic ratios are absolute. Use consistent per-mole, per-particle or total units.\par\vfill
+{\sffamily\large 2026 edition / v1.2\par}\medskip Unofficial companion to the course taught by Sai Gautam Gopalakrishnan. Prepared with AI assistance from the lecture archive and reviewed Volume I; not an official course handout. Shared with the MT202 class Teams group.\end{titlepage}
+\sheet{01}{Foundations and admissibility}{Chapters 1--3; L1--6}
+\topic{First law and state functions}
+$\dd U=\delta Q+\delta W$ (work on system positive). For a closed system with no macroscopic kinetic/potential change, $\Delta U=Q+W$. Include $\Delta E_k,\Delta E_g$ separately where necessary. $U,S,V,N_i$ are state variables; $Q,W$ are path dependent. Reversible hydrostatic work $\delta W=-p\dd V$; actual boundary work $-p_{\rm ext}\dd V$. A cycle gives $\Delta U=0$.
+\topic{Fundamental relation}
+\[\dd U=T\dd S-p\dd V+\sum_i\mu_i\dd N_i,\qquad \dd S=\frac{\dd U+p\dd V-\sum_i\mu_i\dd N_i}{T}.\]
+Read conjugates from coefficients: $T=U_S$, $p=-U_V$, $\mu_i=U_{N_i}$ at fixed other natural variables. Entropy representation: $S_U=1/T$, $S_V=p/T$, $S_{N_i}=-\mu_i/T$.
+\topic{Euler and Gibbs--Duhem (homogeneous bulk)}
+Scale all extensive variables by $\lambda$. If $U(\lambda S,\lambda V,\lambda N_i)=\lambda U$, differentiate in $\lambda$ at 1:
+\[ U=TS-pV+\sum_i\mu_i N_i,\quad G=\sum_i\mu_iN_i.\]
+Subtract the fundamental differential from the differential of Euler:
+\[S\dd T-V\dd p+\sum_iN_i\dd\mu_i=0.\]
+This assumes first-degree extensivity with no unaccounted surface or finite-size contribution.
+\topic{Testing a proposed fundamental relation}
+1. Check units and degree-one scaling of the total quantity. 2. Calculate $T$ or $1/T$, check domain, invertibility. 3. Check stability: e.g. $S_{UU}=-1/(T^2 C_V)$ must be nonpositive for ordinary stable equilibrium. 4. Check third-law limit if the model claims validity down to zero temperature; $S$ should approach the appropriate ground-state entropy, zero for a perfect unique ground state. 5. Check other curvature directions/constraints; one test alone is insufficient.
+\trap{An equation $U=U(T,N)$ is a caloric EOS, not by itself a fundamental relation. Positive $T$ and extensivity do not establish stability.}
+\ex{HW1 Q6; 2021 M1 Q3; 2025 Final Q2.}
+\sheet{02}{Equilibrium and constrained systems}{Chapters 1--3, 8; L2--6,14--15}
+\topic{Isolated composite}
+Maximize $S_{\rm tot}$ under conservation of $U,V,N_i$ and all walls. For two subsystems,
+\[\dd S_{\rm tot}=(1/T^\alpha-1/T^\beta)\dd U^\alpha
++(p^\alpha/T^\alpha-p^\beta/T^\beta)\dd V^\alpha
+-\sum_i(\mu_i^\alpha/T^\alpha-\mu_i^\beta/T^\beta)\dd N_i^\alpha.\]
+Only set a coefficient to zero if its variation is independently allowed. A conducting rigid wall permits energy transfer, so $T^\alpha=T^\beta$. With freely movable, diathermal walls and no external load, $p^\alpha=p^\beta$. Permeability to $i$ also enforces $\mu_i^\alpha=\mu_i^\beta$ when $T$ is common. An insulating movable piston can have unequal temperatures at mechanical balance. Include load or gravity in mechanical balance if present.
+\topic{Ideal-gas piston recipe}
+For isolated ideal gases with fixed amounts, constant $C_{V,i}$ and no final piston energy, solve
+\[\sum_i C_{V,i}T_{i,f}=\sum_i C_{V,i}T_{i,0},\qquad \sum_i V_{i,f}=V_{\rm tot},\qquad p_{i,f}V_{i,f}=N_i RT_{i,f}.\]
+If final $p$ is common, $p_f=R\sum_i N_iT_{i,f}/V_{\rm tot}$. If diathermal equilibrium, $T_f=\sum C_{V,i}T_{i,0}/\sum C_{V,i}$. Otherwise extra information about entropy generation or heat transfer may be needed. Check each compartment's entropy and the combined second law. If reversible adiabatic paths are imposed, test $pV^\gamma=\text{const}$ against both conservation laws; do not assume compatibility.
+\topic{Reservoir constraints}
+At fixed $T,V$ minimize $F$; at fixed $T,p$ minimize $G$; at fixed $T,V,\mu_i^{\rm res}$ minimize $F-\sum_{i\in I}\mu_i^{\rm res}N_i$. A selective membrane fixes only exchangeable species' chemical potentials. Equality of derivatives is stationarity, not necessarily global minimum.
+\trap{A piston which stops moving is not necessarily in full thermal or chemical equilibrium. An arbitrary irreversible path cannot be replaced by a reversible path for work, only for state-function changes.}
+\ex{HW2; HW3 Q2; 2021 M2 Q5; 2022 M1 Q4.}
+\sheet{03}{Work and material responses}{Chapter 4; L7--8}
+\topic{Generalized work terms (scalar course convention)}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule Mode & Work on system, reversible & Transform for fixed force\\\midrule Hydrostatic&$-p\dd V$&$+pV$\\Tensile&$F_{\rm tens}\dd L$&$-F_{\rm tens}L$\\Surface&$\Gamma\dd A$&$-\Gamma A$\\Electric&$E\dd\rho$&$-E\rho$\\Magnetic&$H'\dd M'$&$-H'M'$\\Charge&$\varphi\dd Z$&$-\varphi Z$\\\bottomrule\end{tabularx}
+Here $\rho$ is total polarization, $H'=\mu_0 H$, $M'$ total moment. Force terms must match the energy convention. Work = integral of actual applied conjugate over displacement. For an elastic linear wire, $W=F^2L_0/(2YA)$ from zero force (small strain, fixed temperature, constant $Y,A$).
+\topic{Thermal expansion and compressibility}
+\[\alpha_V=\frac1V\pd{V}{T}{p},\quad \kappa_T=-\frac1V\pd{V}{p}{T},\quad \dd\ln V=\alpha_V\dd T-\kappa_T\dd p.\]
+For constant coefficients, $V_f/V_i=\exp(\alpha_V\Delta T-\kappa_T\Delta p)$. At fixed volume, $\dd p/\dd T=\alpha_V/\kappa_T$. Small-strain wire: $\dd L/L=\alpha_L\dd T+\dd F/(YA)$; fixed length yields $\Delta F=-YA\alpha_L\Delta T$. For isotropic infinitesimal strain, $\alpha_V\simeq3\alpha_L$.
+\topic{Heat capacities and work integral}
+\[C_p=T\pd{S}{T}{p},\ C_V=T\pd{S}{T}{V},\ C_p-C_V=\frac{TV\alpha_V^2}{\kappa_T}.\]
+At fixed $T$, $Q_{rev}=-TV\alpha_V\dd p$ integrated along path. Hydrostatic reversible work $-\int p\dd V$. With constant $\kappa_T$, $\dd V=-\kappa_T V\dd p$; keep $V(p)$ inside integral unless small strains justify $V\simeq V_0$.
+\trap{Do not confuse force on system with restoring force or total polarization with polarization density. Celsius increments equal kelvin increments, but absolute $T$ is in kelvin.}
+\ex{HW3, HW6 Q5; 2021 M1 Q4; 2025 M1 Q2.}
+\sheet{04}{Ideal gas and entropy of processes}{Chapters 5--6; L9--11}
+\topic{EOS and caloric relations}
+\[pV=NRT,\quad \dd U=C_V\dd T,\quad \dd H=C_p\dd T,\quad C_p-C_V=NR.\]
+$N$ in mol, $C$ total. For classical equipartition with $f$ active quadratic degrees of freedom, $c_V=fR/2$, $c_p=c_V+R$, $\gamma=c_p/c_V$. Monatomic $f=3$; rigid diatomic $f=5$ when rotations active and vibrations frozen. Each fully active harmonic vibration contributes two quadratic terms.
+\topic{Reversible ideal-gas processes (constant capacities)}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule Process & Work on gas & Heat into gas\\\midrule Isochoric & $0$ & $C_V\Delta T$\\Isobaric & $-p\Delta V$ & $C_p\Delta T$\\Isothermal & $-NRT\ln(V_2/V_1)$ & $NRT\ln(V_2/V_1)$\\Adiabatic & $C_V\Delta T$ & $0$\\\bottomrule\end{tabularx}
+Reversible adiabatic: from $C_V\dd T=-p\dd V$,
+\[TV^{\gamma-1}=\mathrm{const},\quad pV^\gamma=\mathrm{const},\quad T^\gamma p^{1-\gamma}=\mathrm{const}.\]
+For any equilibrium endpoints of a fixed ideal-gas amount,
+\[\Delta S=C_V\ln(T_2/T_1)+NR\ln(V_2/V_1)=C_p\ln(T_2/T_1)-NR\ln(p_2/p_1).\]
+Variable $C$: integrate $C(T)\dd T/T$ instead of pulling it outside. Free expansion into vacuum in an isolated rigid vessel: $W=Q=0$, $\Delta U=0$, ideal gas $T_2=T_1$, $\Delta S=NR\ln(V_2/V_1)>0$.
+\topic{Real-gas energy dependence}
+For molar van der Waals $p=RT/(v-b)-a/v^2$,
+\[\dd u=c_V\dd T+(a/v^2)\dd v,\quad \Delta u=c_V\Delta T+a(1/v_1-1/v_2).\]
+Constant $c_V$, reversible adiabat $T(v-b)^{R/c_V}=\mathrm{const}$; for $N$ moles use $v=V/N$ and multiply molar energies by $N$.
+\trap{The adiabatic power law requires a reversible ideal-gas path; an irreversible adiabatic path still generates entropy.}
+\ex{HW4; HW6 Q7; 2025 M2 Q3.}
+\sheet{05}{Second law, entropy and cycles}{Chapters 6--7; L10--13}
+\topic{Entropy accounting}
+\[\Delta S_{\rm tot}=\Delta S_{\rm sys}+\Delta S_{\rm surr}\ge0,\qquad \Delta S_{\rm sys}=\int_{1}^{2}\frac{\delta Q_{\rm rev}}{T}.\]
+Use any reversible path between the same states for the system; for a reservoir $\Delta S_{\rm res}=-Q_{\rm sys}/T_{\rm res}$ with actual heat. For a closed system $\Delta S=\int\delta Q/T_b+S_{\rm gen}$ at the heat-transfer boundary. For heating at fixed constraint, $\Delta S=\int C\dd T/T$; reversible latent heat adds $\Delta h/T_{\rm tr}$ per mole. Two finite bodies isolated: energy balance first, sum $C_i\ln(T_f/T_i)$ afterwards. Clausius inequality $\oint \delta Q/T_b\le0$.
+\topic{Carnot cycle: universal method}
+Four reversible legs: hot isotherm $A\to B$ with entropy gain $\Delta S$; adiabat $B\to C$; cold isotherm $C\to D$ with entropy loss $\Delta S$; adiabat $D\to A$.
+\[Q_H=T_H\Delta S,\quad |Q_L|=T_L\Delta S,\quad W_{\rm out}=Q_H-|Q_L|,\quad \eta=1-T_L/T_H.\]
+\begin{center}\begin{tikzpicture}[scale=.85]\draw[mtaxis](0,0)--(5,0)node[right]{$S$};\draw[mtaxis](0,0)--(0,3.3)node[above]{$T$};\draw[mtcurve,-{Stealth}] (1,2.8)--(4,2.8)node[above right]{$B$};\draw[mtcurve,-{Stealth}] (4,2.8)--(4,1)node[below right]{$C$};\draw[mtcurve,-{Stealth}](4,1)--(1,1)node[below left]{$D$};\draw[mtcurve,-{Stealth}](1,1)--(1,2.8)node[above left]{$A$};\node[left] at (0,2.8){$T_H$};\node[left] at (0,1){$T_L$};\end{tikzpicture}\end{center}
+For refrigerator $\mathrm{COP}=T_L/(T_H-T_L)$, heat pump $\mathrm{COP}=T_H/(T_H-T_L)$ (reversible). For generalized work $Y\dd X$, derive $S(T,X)$ using $S_X=-Y_T$, integrate isentropes and check $\oint Y\dd X=-W_{\rm out}$. If $Y=kTX$, constant $C_X$, then $S=C_X\ln T-kX^2/2+S_0$, $T/T_0=e^{k(X^2-X_0^2)/(2C_X)}$.
+\trap{If a printed EOS and assumed $U(T)$ disagree, test $U_X=Y-TY_T$ before constructing the cycle. A temperature-independent $Y(X)$ does not yield the usual nontrivial Curie-model cycle.}
+\ex{HW5 Q10; 2022 M2 Q2; 2023 M2 Q2 and Final Q1; 2024 Final Q1.}
+\sheet{06}{Potentials and Legendre transformations}{Chapter 8; L14--15}
+\topic{Derive, do not memorize signs}
+Start from $\dd U=T\dd S-p\dd V+\sum\mu_i\dd N_i$. Exchange a variable $X$ for its conjugate $Y$ by subtracting $YX$. For volume the conjugate is $-p$, hence add $pV$.
+\[\begin{aligned}F&=U-TS,&\dd F&=-S\dd T-p\dd V+\sum\mu_i\dd N_i,\\H&=U+pV,&\dd H&=T\dd S+V\dd p+\sum\mu_i\dd N_i,\\G&=U-TS+pV,&\dd G&=-S\dd T+V\dd p+\sum\mu_i\dd N_i.\end{aligned}\]
+\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule Potential & Fixed controls & Criterion\\\midrule $U$&$S,V,N_i$&Minimum internal energy\\$H$&$S,p,N_i$&Minimum enthalpy\\$F$&$T,V,N_i$&Minimum Helmholtz energy\\$G$&$T,p,N_i$&Minimum Gibbs energy\\$\Phi=F-\sum_{i\in I}\mu_i^{res}N_i$&$T,V,\mu_i^{res}$&Minimum; fixed impermeable amounts\\\bottomrule\end{tabularx}
+Criteria apply to admissible variations in the specified reservoir model; use reservoir values for off-equilibrium functional. For a fully open homogeneous simple bulk, $\Phi=-pV$ at equilibrium, if all species transformed. At fixed generalized force add $-YX$; e.g. $G_*=G-H'M'$.
+\topic{Reaction and work}
+$\dd N_i=\nu_i\dd\xi$, products positive. At fixed $T,p$, $\dd G=\Delta_rG\dd\xi$, $\Delta_rG=\sum\nu_i\mu_i$. Forward spontaneous if $\Delta_rG<0$, interior equilibrium if zero and stable. Maximum delivered non-PV work at fixed $T,p$ is $-\Delta G$ (reversible; reservoir work conventions). At fixed $T,V$, max total nonexpansion work is $-\Delta F$.
+\topic{Steady-flow throttling}
+With negligible kinetic and potential changes, no heat or shaft work: $h_2=h_1$. For a two-phase final state $h=(1-f)h^\alpha+fh^\beta$; solve for $f$ and check $0\le f\le1$. Ideal gas throttling leaves temperature unchanged.
+\trap{Do not minimize $U$ simply because a process is adiabatic: determine the actual constraint.}\ex{HW5 Q7; HW6; HW8 Q1; 2021 M2 Q3.}
+\sheet{07}{Maxwell relations and derivative elimination}{Chapter 9; L16--17}
+\topic{Four Maxwell relations, fixed composition}
+\[\pd{T}{V}{S}=-\pd{p}{S}{V},\quad \pd{T}{p}{S}=\pd{V}{S}{p},\quad \pd{S}{V}{T}=\pd{p}{T}{V},\quad \pd{S}{p}{T}=-\pd{V}{T}{p}.\]
+Read from the mixed second derivatives of $U,H,F,G$ in that order. For generalized $\dd F=-S\dd T+Y\dd X$, $S_X=-Y_T$.
+\topic{Response-function toolkit}
+\[\begin{aligned}\dd V&=V\alpha\dd T-V\kappa_T\dd p,\\\dd S&=(C_p/T)\dd T-V\alpha\dd p,\\\dd S&=(C_V/T)\dd T+\pd{p}{T}{V}\dd V.\end{aligned}\]
+At constant $V$, $p_T=\alpha/\kappa_T$. Insert into $\dd U=T\dd S-p\dd V$ and $\dd H=T\dd S+V\dd p$:
+\[\begin{aligned}\dd U&=C_V\dd T+[T(p_T)_V-p]\dd V,\\\dd H&=C_p\dd T+V(1-T\alpha)\dd p.\end{aligned}\]
+\[\begin{aligned}C_p-C_V&=TV\alpha^2/\kappa_T,&\kappa_S&=\kappa_T C_V/C_p,\\\pd{T}{p}{S}&=TV\alpha/C_p,&\pd{T}{p}{H}&=V(T\alpha-1)/C_p,\\\pd{T}{V}{U}&=[p-T(p_T)_V]/C_V.\end{aligned}\]
+\topic{General derivative recipe}
+1. Choose natural coordinates with known coefficients. 2. Write differential of held variable and set it to zero. 3. Solve for unwanted differential. 4. Insert into numerator differential; divide by denominator. 5. Check units and ideal-gas limit. Useful reciprocal and cyclic rules:
+\[\pd{x}{y}{z}=1/\pd{y}{x}{z},\quad \pd{x}{y}{z}\pd{y}{z}{x}\pd{z}{x}{y}=-1.\]
+\trap{Hold the correct third variable. Joule free expansion ($U$ fixed) is not Joule--Thomson throttling ($H$ fixed).}
+\ex{HW6; HW7; HW8 Q3,Q8.}
+\sheet{08}{Unary transitions and Clapeyron}{Chapters 10--11; L18--19}
+\topic{Read the Gibbs curve}
+$\mu=g$ for pure substance; $s=-g_T$, $v=g_p$, $c_p=-Tg_{TT}$, $\kappa_T=-g_{pp}/v$. At fixed $T,p$ stable phase is lowest $g$. At first-order coexistence two $g$ branches cross, at least one first derivative jumps. Latent heat $\Delta h=T\Delta s$. A continuous transition has continuous first derivatives, but second derivatives can jump or diverge.
+\topic{Clapeyron: derive along coexistence}
+Equate $g^\alpha=g^\beta$; $-s^\alpha\dd T+v^\alpha\dd p=-s^\beta\dd T+v^\beta\dd p$:
+\[\boxed{\frac{\dd p}{\dd T}=\frac{\Delta s}{\Delta v}=\frac{\Delta h}{T\Delta v}}.\]
+Use $\Delta=\beta-\alpha$ consistently. Local linear shift $\Delta T\simeq T_0\Delta v\Delta p/\Delta h$. Constant $\Delta h,\Delta v$: $p-p_0=(\Delta h/\Delta v)\ln(T/T_0)$. With ideal vapour and negligible condensed-phase volume:
+\[\ln(p/p_0)=-\frac{\Delta h}{R}(1/T-1/T_0).\]
+If latent heat varies, integrate the differential rather than constant-$\Delta h$ result. Ordinary ice melting has $\Delta v<0$, $\Delta h>0$, hence negative slope. Triple point: solve two coexistence equations, then check physical domain.
+\topic{Constrained path and phase fractions}
+Draw coexistence curves and actual process path on $p$--$T$ axes. Isentropic compression follows $\dd T/\dd p=TV\alpha/C_p$ within a single phase. Fixed volume heating has slope $\dd p/\dd T=\alpha/\kappa_T$. First intersection marks onset. At coexistence use $z=(1-f)z^\alpha+fz^\beta$ for $v,s,h$ as appropriate.
+\trap{A formal intersection at negative absolute vapour pressure is not a physical triple point. Zero latent heat alone does not rule out a first-order transition.}
+\ex{HW7 Q7--10; HW8 Q1--5; 2021 M2 Q4.}
+\sheet{09}{Vapour pressure, humidity and condensation}{Chapter 12; L20}
+\topic{Actual versus saturation pressure}
+For ideal vapour $p_v=N_vRT/V_g$. Saturation $p_s(T)$ is set by condensed/vapour chemical-potential equality. For pure water over liquid, constant latent heat approximation:
+\[p_s(T)=p_0\exp[-\Delta h_{vap}/R(1/T-1/T_0)].\]
+Relative humidity fraction $r=p_v/p_s(T)$; multiply by 100 for percent. Absolute humidity (mass per volume) is proportional to $p_v/T$ for ideal gas, not simply $p_v$. Below freezing use saturation relative to the specified phase (ice or liquid).
+\topic{Dew point algorithm}
+1. Compute $p_v$ at the initial temperature. 2. Identify constraint on cooling: constant water partial pressure or constant vapour density, for example. 3. Solve trial $p_v(T_d)=p_s(T_d)$. If partial pressure is constant,
+\[T_d=\left[T_0^{-1}-(R/\Delta h_{vap})\ln(p_v/p_0)\right]^{-1}.\]
+For fixed volume and fixed vapour amount before condensation, $p_v(T)=p_{v,i}T/T_i$; solve numerically. After condensation, if equilibrium with liquid holds, $p_v=p_s(T)$ and $N_{v,f}=p_s(T)V_g/(RT)$; condensed amount $N_{tot}-N_{v,f}$. If total water is insufficient, no liquid remains and partial pressure is below saturation. With a moving boundary use the actual gas volume.
+\topic{Mixtures and heating/cooling schedules}
+For time-dependent data, interpolate the supplied $T(t)$ and humidity variable on their own prescribed intervals; calculate $r(t)$. Find crossings $r=1$ and check between them, not just at extrema. Convert density to partial pressure using the ideal EOS if required. A trial $r>1$ is a thermodynamic driving force for condensation, not proof of precipitation, duration of surface wetness or amount of water retained.
+\trap{Do not confuse a percentage relative humidity with a percentage change of vapour density. Saturated vapour compressed isothermally condenses rather than simply doubling $p_v$.}
+\ex{HW8 Q7; 2023 Final Q6; 2024 Final Q2; 2025 Final Q4.}
+\sheet{10}{Generalized phase equilibria}{Chapter 13; L21}
+\topic{Start with the correct potential}
+For $\dd U=T\dd S-p\dd V+Y\dd X$, define $G_*=U-TS+pV-YX$, so $\dd G_*=-S\dd T+V\dd p-X\dd Y$ at fixed amounts. Equate molar $g_*^\alpha=g_*^\beta$ and differentiate:
+\[-\Delta s\dd T+\Delta v\dd p-\Delta x\dd Y=0.\]
+At fixed pressure $\dd T_c/\dd Y=-\Delta x/\Delta s$. For tension use $X=L,Y=F_{\rm tens}$; for field use $X=M',Y=H'$ (same normalization on both sides); for electric use $X=\rho,Y=E$. At fixed $T$, $\dd p_c/\dd Y=\Delta x/\Delta v$.
+\topic{Magnetic toy model}
+If the high-$T$ phase has two orientations per ion, $\Delta S=N_{\rm ion}k_B\ln2$. If the moment difference is $\Delta M'=-4N_{\rm ion}\mu_B$, then
+\[\frac{\dd T_c}{\dd H'}=\frac{4\mu_B}{k_B\ln2}\simeq3.88\ \mathrm{K/T}.\]
+$N_{\rm ion}$ cancels. This is a first-order toy model; it is not a universal Curie-temperature slope. $\mu_B=5.78838\times10^{-5}$ eV/T, $k_B=8.61733\times10^{-5}$ eV/K.
+\topic{Magnetic property matrix (fixed amounts)}
+At fixed $T,p,H'$ define $\alpha=V_T/V$, $\kappa=-V_p/V$, $\gamma=V_{H'}/V$, $\chi=M'_{H'}/V$, $\beta=M'_T$, $C=T S_T$. From Hessian symmetry:
+\[\begin{pmatrix}\dd S\\\dd V\\\dd M'\end{pmatrix}=\begin{pmatrix}C/T&-V\alpha&\beta\\V\alpha&-V\kappa&V\gamma\\\beta&-V\gamma&V\chi\end{pmatrix}\begin{pmatrix}\dd T\\\dd p\\\dd H'\end{pmatrix}.\]
+The Hessian of $G_*$ has rows corresponding to $-S,V,-M'$. At fixed $p,M'$, $0=\beta\dd T+V\chi\dd H'$, hence
+\[\alpha_{V,M'}=\alpha_{V,H'}-\gamma\beta/(V\chi).\]
+\trap{No universal sign of magnetostriction or $\beta$; no universal ordering of these expansion coefficients. Verify which magnetic field and moment conventions are used.}
+\ex{HW7 Q6; HW8 Q8; 2022 M2 Q1; 2022 M3 Q1; 2024 M3 Q1.}
+\sheet{11}{Partial molar quantities and common tangents}{Chapter 14 and 15; L22--24}
+\topic{Composition bookkeeping}
+$N=\sum N_i$, $x_i=N_i/N$, $w_i=N_iM_i/\sum N_j M_j$. From mass fraction $x_i=(w_i/M_i)/\sum_j(w_j/M_j)$. Overall binary fraction $z_B$ is intensive; phase fractions are separate variables.
+\topic{Partial molar quantities}
+$\bar z_i=(\partial Z/\partial N_i)_{T,p,N_{j\ne i}}$; extensivity gives $Z=\sum N_i\bar z_i$, $z=Z/N=\sum x_i\bar z_i$. At fixed $T,p$, $\sum x_i\dd\bar z_i=0$. For binary $x=x_B$, differentiating $Z=Nz(x)$ gives
+\[\boxed{\bar z_A=z-xz',\qquad \bar z_B=z+(1-x)z'.}\]
+Tangent intercept at $x=0$ is $\bar z_A$, at $x=1$ is $\bar z_B$. For $Z=G$, these are $\mu_A,\mu_B$. Slope $z'=\bar z_B-\bar z_A$.
+\begin{center}\begin{tikzpicture}[scale=.85]\draw[mtaxis](0,0)--(6,0)node[right]{$x_B$};\draw[mtaxis](0,0)--(0,3.5)node[above]{$z$};\draw[mtcurve,domain=0:5.5,samples=70] plot(\x,{.14*(\x-2.75)^2+.22*\x+.85});\draw[mtaux](0,.85)--(5.5,2.06);\draw[mtaux](2.75,0)--(2.75,1.455);\fill[Ink](2.75,1.455)circle(2pt);\node[below]at(0,0){0};\node[below]at(5.5,0){1};\node[below]at(2.75,0){$x$};\node[left]at(0,.85){$\bar z_A$};\node[right]at(5.5,2.06){$\bar z_B$};\end{tikzpicture}\end{center}
+\topic{Common supporting tangent}
+Two branches coexist at $x^\alpha,x^\beta$ if $g_\alpha'=g_\beta'=m$ and $g_\alpha-mx^\alpha=g_\beta-mx^\beta$. The same tangent then has both chemical-potential intercepts equal. It must be below all allowed branches for stable coexistence. Compare all phases, not only curves crossing at the overall composition.
+Mixing relative to pure constituents: $\Delta z_{mix}=z-\sum x_i z_i^0$, $\Delta Z_{mix}=N\Delta z_{mix}$. Partial mixing quantity $\bar z_i-z_i^0$.
+\trap{Equal Gibbs energies at different compositions do not imply coexistence; equal slopes alone also fail. Negative partial molar volume is possible.}
+\ex{HW9 Q1--2; HW10 Q3; 2021 Final Q3.}
+\sheet{12}{Activity, reactions and electrochemistry}{Chapter 15; L24--25}
+\topic{Chemical activity and vapour equilibria}
+\[\mu_i=\mu_i^\circ+RT\ln a_i,\quad a_i=\gamma_i x_i.\]
+Activity dimensionless; ideal solution has $a_i=x_i$ with pure-phase reference. Raoult ideal vapour/solution: $p_i=x_i p_i^*$; Henry dilute solute: $p_i=K_i x_i$ (different reference). Dalton $p=\sum_i p_i$, gas mole fraction $y_i=p_i/p$. Equality of $\mu_i$ across phases. For ideal gas $a_i=p_i/p^\circ$.
+\topic{Chemical reaction}
+For $\sum\nu_i A_i=0$, $\nu_i>0$ products, $N_i=N_{i,0}+\nu_i\xi$. Then $\Delta_rG=\Delta_rG^\circ+RT\ln Q_r$, $Q_r=\prod a_i^{\nu_i}$. Interior equilibrium $Q_r=K=\exp[-\Delta_rG^\circ/(RT)]$; solve for physically allowed extent and compare boundary states if necessary.
+\topic{Electrochemical equilibrium}
+$\tilde\mu_i=\mu_i+z_i\mathcal F\varphi$, with $z_i$ signed valence and $\mathcal F=N_Ae$. For transfer of a permeable ion, set $\tilde\mu_i^\alpha=\tilde\mu_i^\beta$. Thus
+\[\varphi^\beta-\varphi^\alpha=\frac{RT}{z_i\mathcal F}\ln(a_i^\alpha/a_i^\beta)\]
+if the same standard state applies. Reversible cell $\Delta_rG=-n_e\mathcal F E_{cell}$ for reaction as written delivering work, $E=E^\circ-(RT/n_e\mathcal F)\ln Q_r$. Water electrolysis standard energy 2.46 eV per H$_2$O, two electrons: 1.23 V reversible threshold (standard-state model). Cell voltage is a difference, not either electrode's potential vs SHE.
+\topic{Osmosis and solubility}
+For incompressible solvent, $\mu_w^0(p+\Pi)-\mu_w^0(p)\simeq v_w\Pi$. Equality across solvent-permeable membrane gives $\Pi=-(RT/v_w)\ln a_w$. Dilute ideal solution $\Pi\simeq c_{solute}RT$ (include particle count for dissociation if specified). Reverse osmosis needs imposed pressure difference greater than threshold. Ionic electrochemical equilibrium is not by itself a neutral-water transport mechanism.
+\trap{Always state activity convention and electron count; do not confuse eV per particle with J/mol or applied cell voltage with SHE potential.}
+\ex{HW9 Q3--5; 2022 M3 Q3; 2025 Final Q3.}
+\sheet{13}{Ideal solutions, lever rule and phase rule}{Chapter 16; L26--27}
+\topic{Ideal mixing}
+$\Delta h_{mix}=0$, $\Delta s_{mix}=-R\sum x_i\ln x_i$, $\Delta g_{mix}=RT\sum x_i\ln x_i$. From $\mathcal W=N_{\rm part}!/\prod N_{i,\rm part}!$, Stirling gives $S=k_B\ln\mathcal W$; convert particle counts to moles with $R=N_Ak_B$.
+\topic{Ideal solid--liquid coexistence}
+$\mu_i^L=g_i^{L,0}+RT\ln x_i^L$, $\mu_i^s=g_i^{s,0}+RT\ln x_i^s$. Equality gives $x_i^s/x_i^L=\exp[(g_i^{L,0}-g_i^{s,0})/(RT)]\equiv k_i$. Near melting, for constant fusion enthalpy, $g_i^{L,0}-g_i^{s,0}\simeq\Delta h_{fus,i}(1-T/T_{m,i})$. For binary:
+\[x_B^L=\frac{1-k_A}{k_B-k_A},\quad x_B^s=k_Bx_B^L.\]
+Check fractions in $[0,1]$; when $k_A=k_B$ use equations directly. For dilute impurity excluded from phase $\beta$, equilibrium $g_A^{\alpha,0}+RT\ln x_A^\alpha=g_A^{\beta,0}$. If $\Delta s=s^\beta-s^\alpha$ is constant and $T_0$ pure transition, $-\Delta s(T-T_0)=RT\ln x_A^\alpha$; sign follows phase definition. Leading shift replaces $T$ by $T_0$ only for small shifts.
+\topic{Lever rule (molar basis)}
+For endpoints $x^\alpha<x^\beta$ and overall $z$, solve $f^\alpha+f^\beta=1$, $z=f^\alpha x^\alpha+f^\beta x^\beta$:
+\[f^\alpha=\frac{x^\beta-z}{x^\beta-x^\alpha},\quad f^\beta=\frac{z-x^\alpha}{x^\beta-x^\alpha}.\]
+Ternary: solve $z_i=\sum_j f^j x_i^j$ for three phase fractions with normalization; reject negative solutions. At tie-triangle edge one fraction vanishes.
+\topic{Gibbs phase rule}
+$F=C-P+2$ for ordinary nonreacting bulk; at fixed $p$, $F=C-P+1$. For binary two phases at fixed $T,p$, $F=0$ (where those controls can be independently chosen). Phase compositions fixed, phase fractions still vary. At invariant points, already-fixed controls are not independent extra constraints.
+\trap{Overall mole fraction is intensive but not an extra Gibbs phase-rule degree of freedom. Do not confuse molar and mass-based lever rules.}
+\ex{HW9 Q7; HW10 Q4--5; 2024 M3 Q1--2.}
+\sheet{14}{Regular solutions and miscibility gaps}{Chapters 17,20; L28,32}
+\topic{Bond model}
+For random occupancy on a lattice of coordination number $z$, there are $z/2$ bonds per atom. With bond energies $\omega_{AA},\omega_{BB},\omega_{AB}$ (per bond), $\Omega=zN_A[\omega_{AB}-(\omega_{AA}+\omega_{BB})/2]$ per mole (drop $N_A$ if the $\omega$ are molar, as in L28). Mean-field random mixing gives $\Delta h_{mix}=\Omega x(1-x)$, with $x=x_B$. Ideal configurational entropy gives
+\[\Delta g_{mix}=\Omega x(1-x)+RT[x\ln x+(1-x)\ln(1-x)].\]
+$\Omega>0$ favours demixing energetically; $\Omega<0$ favours unlike neighbours, possibly ordering (random solution model does not describe order explicitly).
+\topic{Chemical potentials and stability}
+Use intercept rule: $\mu_A=\mu_A^0+RT\ln(1-x)+\Omega x^2$; $\mu_B=\mu_B^0+RT\ln x+\Omega(1-x)^2$.
+\[g''=\frac{RT}{x(1-x)}-2\Omega,\quad T_{sp}=\frac{2\Omega}{R}x(1-x).\]
+Symmetric binodal (pure reference linear terms do not affect contacts): solve $g'_{mix}=0$ at noncentral roots,
+\[\Omega(1-2x)+RT\ln[x/(1-x)]=0.\]
+$T_c=\Omega/(2R)$, $x_c=1/2$ for $\Omega>0$. For $\Omega\le0$, no demixing in this model.
+\begin{center}\begin{tikzpicture}[scale=.82]\draw[mtaxis](0,0)--(6,0)node[right]{$x_B$};\draw[mtaxis](0,0)--(0,3.35)node[above]{$T/T_c$};\draw[mtcurve,domain=.002:.498,samples=100]plot({5.6*\x},{3*2*(1-2*\x)/ln((1-\x)/\x)});\draw[mtcurve,domain=.502:.998,samples=100]plot({5.6*\x},{3*2*(1-2*\x)/ln((1-\x)/\x)});\draw[mtaux,domain=0:1,samples=80]plot({5.6*\x},{12*\x*(1-\x)});\fill[Ink](2.8,3)circle(2pt);\node[left]at(0,3){1};\node[below]at(0,0){0};\node[below]at(5.6,0){1};\node[below]at(2.8,0){.5};\node[font=\scriptsize]at(2.8,1.1){unstable};\node[font=\scriptsize,rotate=62]at(.75,1.75){metastable};\end{tikzpicture}\end{center}
+Solid: binodal; dashed: spinodal. Inside binodal, global equilibrium splits; between binodal and spinodal, homogeneous state locally stable (metastable); inside spinodal $g''<0$ (unstable). Spinodal decomposition kinetics is beyond L28 scope.
+\trap{Negative $\Delta g_{mix}$ versus pure phases is not sufficient for homogeneity. Asymmetric miscibility gaps need other models.}
+\ex{HW10 Q3; 2025 Final Q1.}
+\sheet{15}{Convex hulls and compound stability}{Chapter 18; L29}
+\topic{Normalize, then calculate}
+For X$_a$Y$_b$, $x_Y=b/(a+b)$. Convert formation energies per formula unit to per atom: $e=\Delta E_f/(a+b)$. If energies already per common amount of atoms, do not divide again. Pure element formation energies zero by reference. At fixed composition compare every structure; at fixed overall composition compare mixtures too. For finite $T,p$ the relevant hull is Gibbs energy, not generally zero-K static enthalpy.
+\topic{Successive-slope method (fast exam recipe)}
+Sort by $x$. At each equal $x$ keep the lowest candidate (record degeneracies). Append in order. If the slope from previous vertex to middle exceeds slope from middle to new point, remove middle and repeat until slopes are nondecreasing. Collinear points may be recorded as degenerate; they are not necessarily distinct strict vertices. Independently check every final extended edge is on or below every point.
+\begin{center}\includegraphics[width=.72\linewidth]{figures/hull2025.pdf}\end{center}
+\small 2025 Final Q5 calculated hull (numbered candidates identified in Volume II). XY is above the hull.\normalsize
+\topic{Tie line and chemical potentials}
+For adjacent hull points $(x_1,e_1),(x_2,e_2)$:
+\[m=(e_2-e_1)/(x_2-x_1),\quad c=e_1-mx_1,\quad e_h(x)=c+mx.\]
+$\Delta\mu_X=c$, $\Delta\mu_Y=c+m$ relative to same elemental references. At a strict vertex, admissible slope range bounded by adjacent edges; no unique chemical potentials unless environment specified. For metastable compound, $e-e_h(x)$ is energy above hull per atom. Decomposition fractions by lever rule, then convert to formula-unit amounts if required.
+\trap{Lowest energy at each composition is not sufficient; the entire lower supporting envelope determines stability.}
+\ex{HW11 Q5, annex Q7; 2021 Final Q5; 2023--2025 Final hull questions.}
+\sheet{16}{Constructing binary phase diagrams}{Chapter 19; L30--31}
+\topic{Four invariant reactions (on cooling)}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule Type&Reaction&Composition of phase consumed/formed\\\midrule Eutectic&$L\to\alpha+\beta$&Liquid in middle\\Peritectic&$L+\alpha\to\beta$&Product in middle\\Eutectoid&$\gamma\to\alpha+\beta$&Parent solid in middle\\Peritectoid&$\alpha+\gamma\to\beta$&Product in middle\\\bottomrule\end{tabularx}
+At fixed pressure $C=2,P=3$, invariant $F=0$; horizontal line joins outer reaction compositions. Congruent melting/solidification preserves the phase composition (a maximum or minimum may occur). Polymorphic transition is solid structure change, not melting. Liquidus separates liquid from liquid+solid; solidus separates all-solid from liquid+solid; solvus separates single solid solution from multiphase solid.
+\topic{Draw in this order}
+1. Set axes $T,x$ and fixed pressure. Mark pure melting and polymorphic transitions; mark compounds at stoichiometries (finite homogeneity range if given). 2. Place congruent and invariant points with specified temperatures/compositions. 3. Identify middle composition by reaction mass balance; connect correct liquidus/solidus/solvus branches. 4. Label every region, test a horizontal tie line and vertical cooling path. 5. Sketch $g(x)$ curves at selected temperatures: stable states and common supporting tangents must match the phase diagram. 6. For suppressed phases, recompute the envelope of allowed phases. Explicitly label schematic choices where data incomplete.
+\begin{center}\begin{tikzpicture}[scale=.78]\draw[mtaxis](0,0)--(5.3,0)node[right]{$x_B$};\draw[mtaxis](0,0)--(0,3.6)node[above]{$T$};\draw[mtcurve](0,3.2)--(2.6,1.55)--(5,3.4);\draw[mtcurve](0,3.2)--(.65,1.55)--(.3,.15);\draw[mtcurve](5,3.4)--(4.35,1.55)--(4.7,.15);\draw[mtcurve](.65,1.55)--(4.35,1.55);\node at(2.6,2.85){$L$};\node[font=\scriptsize]at(1.1,2.08){$\alpha+L$};\node[font=\scriptsize]at(3.95,2.12){$\beta+L$};\node at(2.55,.8){$\alpha+\beta$};\node at(.21,.8){$\alpha$};\node at(4.8,.8){$\beta$};\node[below]at(0,0){A};\node[below]at(5,0){B};\end{tikzpicture}\end{center}
+Illustrative eutectic with terminal solid solubilities. At $T_E$ the three compositions satisfy $x^\alpha<x^L<x^\beta$. Below $T_E$ the central field is two solids.
+\trap{Do not force a unique diagram from missing invariant assignments. A congruent minimum is not a eutectic; the phases have identical composition there.}
+\ex{HW11 Q2--4, annex Q1--6; 2021 Final Q2--3; 2023 Final Q2; 2025 Final Q1.}
+\sheet{17}{Point defects, applications and constants}{Chapters 20--22; L32--34}
+\topic{Formation energy and populations}
+$n_i>0$ for atoms added to crystal; $q>0$ when electrons removed. In the reservoir convention,
+\[\Delta g_f=G_{def}-G_0-\sum_i n_i\mu_i+q\mu_e.\]
+Kröger--Vink superscripts: $\times$ neutral effective charge, $\bullet$ positive, prime negative; charge relative to perfect site. Balance atoms, charge and sublattice sites. For Zn substituting Ga: neutral $\Delta g_f=G_{def}-G_0-\mu_{Zn}+\mu_{Ga}$; ionized acceptor additionally $-\mu_e$. Compound reservoir constraints e.g. $\mu_{Zn}+\mu_S=g_{ZnS}$.
+For $L$ independent equivalent sites, $n=Lx$, $\mathcal W=L!/[n!(L-n)!]$. Minimize $Lx\Delta g_f^0+Lk_BT[x\ln x+(1-x)\ln(1-x)]$:
+\[x=\frac1{1+e^{\Delta g_f^0/k_BT}}\simeq e^{\Delta s_f^{nc}/k_B}e^{-\Delta h_f/(k_BT)}.\]
+Dilute limit for positive large $\Delta g_f^0$; Arrhenius plot slope $-\Delta h_f/k_B$, intercept $+\Delta s_f^{nc}/k_B$. Competing site families: occupancy fraction times site count; coupled charged defects require neutrality, not independent Boltzmann factors. Molar version replace $k_B$ with $R$.
+\topic{Applications}
+Calorimetry: $h(T)=h(T_0)+\int c_p\dd T$, $s(T)=s(T_0)+\int c_p\dd T/T$, include latent heats and entropy jumps; $g=h-Ts$. CALPHAD minimizes modeled Gibbs energies. DFT static energies approximate zero-K inputs; vibrations, magnetic/electronic/configurational entropy and strain may change finite-$T$ stability. Battery $E_{rev}=-\Delta_rG/(n_e\mathcal F)$; specific capacity $n_e\mathcal F/(3.6 M)$ mAh/g for $M$ in g/mol. Optical threshold $\lambda\simeq1239.84/E_g$ nm for $E_g$ in eV; absorption alone does not guarantee collection.
+\topic{Constants and units}
+\begin{tabularx}{\linewidth}{@{}lXlX@{}}\toprule $R$&8.314 J/(mol K)&$k_B$&$8.61733\times10^{-5}$ eV/K\\$N_A$&$6.02214\times10^{23}$ mol$^{-1}$&$\mathcal F$&96485 C/mol\\$\mu_B$&$5.78838\times10^{-5}$ eV/T&1 eV/particle&96.485 kJ/mol\\1 atm&101325 Pa&1 L&$10^{-3}$ m$^3$\\\bottomrule\end{tabularx}
+\trap{Per defect, formula unit, atom and mole are distinct normalizations. Check whether antisites are independent or bound pairs.}
+\ex{HW10 Q2; HW11 Q6; 2021 Final Q4; Volume I Ch22.}
+\end{document}

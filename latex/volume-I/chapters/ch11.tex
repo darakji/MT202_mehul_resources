@@ -1,0 +1,91 @@
+\chapter{The Clapeyron Equation}\label{ch:11}
+\sources{Lecture 19, pp. 2--16 and transcript L19; HW7 Q7--10; HW8 Q3--4; 2021 Midterm 2 Q4.}
+\chapterintro{The equality of two Gibbs energies fixes a phase boundary. Its slope can be predicted from measurable differences in entropy and volume, without calculating either Gibbs energy absolutely.}
+\section{Equality along coexistence}\label{sec:11-1}\index{Equality along coexistence}
+Consider two pure phases $\alpha,\beta$ on a first-order boundary. At $(T,p)$ their molar Gibbs energies coincide. A small change \emph{along the boundary} must preserve that equality:
+\begin{align}
+\dd g^\alpha&=\dd g^\beta,\\
+-s^\alpha\dd T+v^\alpha\dd p&=-s^\beta\dd T+v^\beta\dd p,\\
+\Delta v\dd p&=\Delta s\dd T.
+\end{align}
+Here and throughout this chapter $\Delta z=z^\beta-z^\alpha$. The latent heat relation $\Delta h=T\Delta s$ yields
+\begin{keyresult}{Exact Clapeyron equation}\begin{equation}\boxed{\left.\frac{\dd p}{\dd T}\right|_{\rm coex}=\frac{\Delta s}{\Delta v}=\frac{\Delta h}{T\Delta v}.}\label{eq:clapeyron}\end{equation}
+Use all differences on the same basis (total for equal amounts, molar, mass specific, or per particle). The derivative is a slope of the coexistence curve, not a single-phase equation of state.\end{keyresult}
+The differential equation also applies locally to a solid--solid transition. If $\Delta v=0$ but $\Delta s\ne0$, the tangent has $\dd T=0$. If both differences vanish, the equation is indeterminate; the continuous-transition analysis requires higher derivatives.
+\section{Slope and sign}\label{sec:11-2}\index{Slope and sign}
+The sign can be predicted before numbers are substituted. For melting, $\Delta s>0$ when the liquid is the high-temperature stable phase. For ordinary substances $\Delta v>0$, so increasing $p$ increases the melting temperature. For ice near atmospheric pressure $\Delta v<0$, and increasing pressure lowers the melting temperature.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\draw[mtaxis](0,0)--(5,0)node[right]{$T$};\draw[mtaxis](0,0)--(0,3.8)node[above]{$p$};\draw[mtcurve](1.1,.3)--(3.7,3.5);\node at(1.3,2.6){Solid};\node at(4,1.2){Liquid};\node at(2.8,.35){$\Delta v>0$};
+\begin{scope}[xshift=7cm]\draw[mtaxis](0,0)--(5,0)node[right]{$T$};\draw[mtaxis](0,0)--(0,3.8)node[above]{$p$};\draw[mtcurve](3.7,.3)--(1.1,3.5);\node at(.95,.9){Ice};\node at(3.8,2.6){Liquid};\node at(2.4,.25){$\Delta v<0$};\end{scope}
+\end{tikzpicture}\caption{Positive and negative melting slopes. At a common temperature increasing pressure favors the phase with smaller volume.}\end{figure}
+\section{Solid--liquid and solid--solid transitions}\label{sec:11-3}\index{Solid--liquid and solid--solid transitions}
+If $\Delta h$ and $\Delta v$ remain approximately constant over a limited range, separation of variables gives
+\begin{equation}p_2-p_1=\frac{\Delta h}{\Delta v}\ln\frac{T_2}{T_1}.\label{eq:clap-condensed}\end{equation}
+For very small shifts, $\ln(T_2/T_1)\simeq (T_2-T_1)/T_1$. The local linear approximation is $\Delta T\simeq T_1\Delta v\Delta p/\Delta h$. It is a different assumption to take the slope constant, rather than taking $\Delta h,\Delta v$ constant.
+\begin{workedexample}{HW7 Q7: suppressing lead melting}
+$T_1=600\,\mathrm K$, $T_2=620\,\mathrm K$, $\Delta v=0.55\,\mathrm{cm^3/mol}=5.5\times10^{-7}\,\mathrm{m^3/mol}$, $\Delta h=4810\,\mathrm{J/mol}$.
+\begin{align*}
+p_2-p_1&=\frac{4810}{5.5\times10^{-7}}\ln\frac{620}{600}\\&=2.868\times10^8\,\mathrm{Pa}=286.8\,\mathrm{MPa}.
+\end{align*}
+The absolute threshold is $p_1+286.8\,\mathrm{MPa}$; equality means coexistence and pressure above it favors solid. The estimate neglects the pressure dependence of the given material properties.
+\end{workedexample}
+\begin{workedexample}{HW7 Q8: pressure-melting explanation of ice skating}
+Take $T_1=273.15\,\mathrm K$, $T_2=266.15\,\mathrm K$, $\Delta v=-9.05\times10^{-5}\,\mathrm{m^3/kg}$ and $\Delta h=3.34\times10^5\,\mathrm{J/kg}$. Then
+\[\Delta p_{\rm req}=\frac{3.34\times10^5}{-9.05\times10^{-5}}\ln\frac{266.15}{273.15}\simeq 9.58\times10^7\,\mathrm{Pa}.\]
+A 100 kg skater on $10^{-3}\,\mathrm{m^2}$ supplies $mg/A\simeq9.81\times10^5\,\mathrm{Pa}$, roughly 100 times smaller. The local melting-temperature decrease is only about $0.073\,\mathrm K$. On the supplied assumptions, pressure alone cannot explain melting at $-7^\circ$C. This thermodynamic estimate does not settle the separate roles of friction and interfacial premelting.
+\end{workedexample}
+\begin{workedexample}{HW8 Q3: intersecting an isentrope and melting curve}
+The ice is initially at $T_i=270\,\mathrm K$, $p_i=1\,\mathrm{atm}$. From $\dd s=(c_p/T)\dd T-v\alpha_V\dd p$,
+\[a=\left.\frac{\dd p}{\dd T}\right|_s=\frac{2010}{270(1.09\times10^{-3})(1.58\times10^{-4})}=4.322\times10^7\,\mathrm{Pa/K}.\]
+With the problem's constant-slope approximation, the solid isentrope is $p=p_i+a(T-270)$, whereas the melting line is $p=p_i+b(T-273.15)$, $b=-1.35\times10^7\,\mathrm{Pa/K}$. Equating yields
+\[T=\frac{270a-273.15b}{a-b}=270.75\,\mathrm K,\quad p\simeq32.5\,\mathrm{MPa}.\]
+If the course uses $273\,\mathrm K$ instead of 273.15 K, the result is about $270.71\,\mathrm K$. The pressure estimate is illustrative because the response coefficients are treated as constant.
+\end{workedexample}
+\begin{figure}[H]\centering
+\begin{tikzpicture}\draw[mtaxis](0,0)--(8,0)node[right]{$T$};\draw[mtaxis](0,0)--(0,4.1)node[above]{$p$};\draw[mtcurve](2,.3)--(3.8,3.7)node[above]{Isentrope};\draw[mtcurve](1,3.95)--(6,.3)node[right]{Melting curve};\node[mtpoint]at(3.11,2.4){};\node[above left]at(3.11,2.4){Onset};\draw[mtaux](2,0)node[below]{$T_i$}--(2,.3);\draw[mtaux](6,0)node[below]{$T_m^0$}--(6,.3);\draw[mtaux](3.11,0)node[below]{$T_*$}--(3.11,2.4);\end{tikzpicture}\caption{Intersection method for HW8 Q3 (schematic, not to scale). The sample warms along the isentrope while the equilibrium melting temperature decreases with pressure.}\end{figure}
+\section{Vaporization and sublimation}\label{sec:11-4}\index{Vaporization and sublimation}
+For transitions to a dilute gas, $v_g\gg v_{\rm condensed}$ and $v_g=RT/p$. Then $\Delta v\simeq RT/p$, hence
+\begin{align} \frac{\dd p}{\dd T}&\simeq \frac{p\Delta h}{RT^2},\\ \frac{\dd\ln p}{\dd T}&=\frac{\Delta h}{RT^2},\\ \frac{\dd\ln p}{\dd(1/T)}&=-\frac{\Delta h}{R}.\end{align}
+The final two forms are the ideal-vapour Clausius--Clapeyron equation. They cannot generally be used near a critical point, or for melting where neither phase is dilute. For sublimation substitute $\Delta h_{s\to g}$ and the solid reference pressure.
+\section{Integration with stated approximations}\label{sec:11-5}\index{Integration with stated approximations}
+For constant latent heat,
+\begin{equation}\boxed{\ln\frac{p_2}{p_1}=\frac{\Delta h}{R}\left(\frac1{T_1}-\frac1{T_2}\right).}\label{eq:cc-vap}\end{equation}
+The reference pressure and temperature must belong to the same phase boundary. Pressure units must match within the ratio, temperatures must be in kelvin, and $\Delta h$ must be in J/mol if $R=8.314\,\mathrm{J/(mol\,K)}$.
+\begin{recipe}{Choose the correct integration}\begin{enumerate}\item Identify the two coexisting phases and the direction of transition.\item If a condensed-phase volume change is provided, use Eq.~\eqref{eq:clap-condensed} or a stated constant-slope approximation.\item If the final phase is a dilute gas, use Eq.~\eqref{eq:cc-vap}.\item Check whether the answer is consistent with the sign of $\Delta s/\Delta v$ and the relevant phase boundary.\end{enumerate}\end{recipe}
+\begin{figure}[H]\centering
+\begin{tikzpicture}\draw[mtaxis](0,0)--(8,0)node[right]{$1/T$};\draw[mtaxis](0,0)--(0,4)node[above]{$\ln(p/p^\circ)$};\draw[mtcurve](.8,3.5)--(7.1,.5);\node at(4.8,2.9){Slope $-\Delta h/R$};\node[mtpoint]at(2.9,2.5){};\node[mtpoint]at(5,1.5){};\draw[mtaux](2.9,0)--(2.9,2.5);\draw[mtaux](5,0)--(5,1.5);\end{tikzpicture}\caption{The ideal-vapour approximation with constant latent heat gives a straight line versus inverse absolute temperature.}\end{figure}
+\section{Latent heat and heat-capacity corrections}\label{sec:11-6}\index{Latent heat and heat-capacity corrections}
+At fixed reference pressure, $\pd{h}{T}{p}=c_p$. Thus, neglecting pressure effects on $h$ over the integration path,
+\begin{align}
+\Delta h(T)&=\Delta h(T_r)+\int_{T_r}^T\Delta c_p(T')\dd T'.
+\end{align}
+For constant $\Delta c_p=c_p^\beta-c_p^\alpha$, define $A=\Delta h(T_r)-T_r\Delta c_p$. Then $\Delta h(T)=A+\Delta c_p T$. Substitution into the ideal-vapour equation gives
+\begin{align}
+\ln\frac{p_2}{p_1}&=\frac1R\int_{T_1}^{T_2}\left(\frac A{T^2}+\frac{\Delta c_p}T\right)\dd T\\
+&=\frac A R\left(\frac1{T_1}-\frac1{T_2}\right)+\frac{\Delta c_p}{R}\ln\frac{T_2}{T_1}.
+\end{align}
+Equivalently, $\ln(p/p^\circ)=-A/(RT)+(\Delta c_p/R)\ln(T/T_r)+C$. This is the dimensionally explicit version of the lecture's $-A/T+B\ln T+C$ form. In general $\dd h=c_p\dd T+[v-T(\partial v/\partial T)_p]\dd p$; the neglected pressure correction must be small for this integration to be reliable.
+\section{Reference enthalpies}\label{sec:11-7}\index{Reference enthalpies}
+An absolute zero of enthalpy is arbitrary. The standard formation-enthalpy convention takes pure elements in their reference states at the specified reference temperature and pressure as zero (the lecture uses 298 K and 1 atm). Thus graphite can have zero reference enthalpy while diamond does not. For a compound one may choose an internal reference for calculating phase changes, but its standard formation enthalpy is generally nonzero. Always subtract enthalpies with a common reference. At fixed $p$ use $h^\alpha(T)=h^\alpha(T_r)+\int c_p^\alpha\dd T$ and include any latent heat when changing phase.
+\section{Triple-point construction}\label{sec:11-8}\index{Triple-point construction}
+At solid--liquid--gas coexistence the vapour pressures of the solid and liquid agree. More generally, if two equilibrium vapour-pressure branches share the same temperature and pressure, all three chemical potentials coincide. Finding this intersection estimates the triple point, which may differ from the normal melting point.
+\begin{workedexample}{HW8 Q4: lithium vapour pressure and melting estimate}
+The liquid boils at 1620 K and 1 atm. With $\Delta h_{l\to g}=156000\,\mathrm{J/mol}$,
+\[\ln(p_l/\mathrm{atm})=\frac{156000}{8.314}\left(\frac1{1620}-\frac1{1000}\right)=-7.181,\]
+so $p_l(1000\,\mathrm K)\simeq7.61\times10^{-4}\,\mathrm{atm}$. At an arbitrary $T$, $\ln(p_l/\mathrm{atm})=11.5824-18763.5/T$. The given solid line is $13.049-19314/T$. Equality gives
+\[T=\frac{19314-18763.5}{13.049-11.5824}\simeq375\,\mathrm K.\]
+This is the intersection implied by the supplied approximate curves. The question calls it the standard melting point; strictly it is the estimated triple-point temperature, used as an approximation to melting at 1 atm when the condensed-phase pressure correction is negligible. The result depends strongly on the fitted slopes and is not a tabulated melting value.
+\end{workedexample}
+\begin{workedexample}{2021 Midterm 2 Q4: a nonideal-gas triple point}
+The supplied normal melting and boiling temperatures are 280 K and 380 K. The molar volumes of solid, liquid and gas are 19.6, 18 and 2200 cm$^3$/mol. The latent heats are 6007 and 40657 J/mol, respectively. Unlike an ideal-vapour problem, the question explicitly assumes constant gas volume. Treat the supplied condensed volumes and latent heats as constant as well. Set
+\[ A=\frac{6007}{-1.6\times10^{-6}},\qquad B=\frac{40657}{2182\times10^{-6}}.\]
+Both curves begin at 1 atm at their respective reference temperatures. At their intersection $T_t$,
+\begin{align*}A\ln(T_t/280)&=B\ln(T_t/380),\\ \ln T_t&=\frac{A\ln280-B\ln380}{A-B}.\end{align*}
+The formal solution is $T_t=280.42$ K and $p_t=101325+A\ln(T_t/280)=-5.56$ MPa. The negative absolute pressure is not accessible for an ordinary equilibrium gas: the extrapolated triple point is not physically realizable under the model. Do not switch to the ideal-gas equation simply to obtain a positive result.
+\end{workedexample}
+\begin{pitfall}{Zero slope and fixed volume (HW7 Q9--10)}
+A finite nonzero $\Delta v$ with $\Delta s=0$ gives a zero $\dd p/\dd T$; zero latent heat alone does not exclude a first-order volume discontinuity. For a heated fixed-volume solid, the pressure path is $\dd p/\dd T=\alpha_V/\kappa_T$. With positive expansion and positive melting slope, constraint-induced pressure can delay melting relative to constant pressure. Without the sign of expansion and a path intersection, the outcome cannot be asserted universally.
+\end{pitfall}
+\begin{recap}{Phase-boundary calculations}The exact slope is $\Delta h/(T\Delta v)$. Decide which approximations apply before integration. The dilute-gas result gives a linear inverse-temperature plot only for constant latent heat.\end{recap}
+\begin{checkpoint}{Chapter 11}\begin{enumerate}\item Why is the ordinary melting curve often much steeper than the boiling curve?\item What is the sign of the pressure-induced melting shift for ice?\item What assumptions are needed for a straight $\ln p$ versus $1/T$ graph?\end{enumerate}\end{checkpoint}

@@ -1,0 +1,53 @@
+\chapter{Homework 9: Solutes and solvents and phases}
+\sources{MT202\_Homework9.pdf, pp. 1--2. Volume I, Chapters 14--16.}
+\section{Q1. Raoultian behaviour and Gibbs--Duhem}
+At fixed $T,p$, $\mu_i=\mu_i^*+RT\ln(x_i\gamma_i)$, and $\sum_i x_i\dd\mu_i=0$. Since $\sum_i\dd x_i=0$,
+\[\sum_i x_i\dd\ln\gamma_i=0.\]
+For a binary, if $\gamma_A=1$ throughout, then $x_B\dd\ln\gamma_B=0$. Thus $\gamma_B$ is constant in the interior; at pure B, $\gamma_B\to1$, so $\boxed{\gamma_B=1}$. This is the intended binary proof.
+
+For arbitrary multicomponent solutions the assertion as printed does not follow. A counterexample is a ternary whose excess Gibbs energy is
+\[G^E=\Omega\frac{N_BN_C}{N_B+N_C},\]
+with $G^E=0$ when both B and C vanish. This is extensive and independent of $N_A$. Hence $RT\ln\gamma_A=\pd{G^E}{N_A}{T,p,N_B,N_C}=0$, but
+\[RT\ln\gamma_B=\Omega\frac{N_C^2}{(N_B+N_C)^2},\quad RT\ln\gamma_C=\Omega\frac{N_B^2}{(N_B+N_C)^2}.\]
+These are generally nonzero and satisfy Gibbs--Duhem. The model can be made stable by sufficiently small positive $\Omega$ (the ideal curvature dominates). The pure-B and pure-C Raoult reference limits are satisfied. Extra assumptions are therefore necessary to generalize the binary result.
+\section{Q2. Partial molar volume of magnesium sulfate}
+Use 1 kg water, so $N_w=1000/18.015=55.51$ mol, and numerically $N_s=m$ mol. The given relation is $V=1000.21+34.96(m-0.07)^2$ cm$^3$. Thus
+\[\bar v_s=\pd{V}{N_s}{T,p,N_w}=69.92(m-0.07)\ \mathrm{cm^3/mol}.\]
+At $m=0.05$, $\boxed{\bar v_s=-1.3984\ \mathrm{cm^3/mol}}$; at $m=0.1$, $\boxed{\bar v_s=2.0976\ \mathrm{cm^3/mol}}$. Negative partial molar volume means that adding solute contracts the system, e.g. through hydration, not that the solute has negative geometrical volume.
+
+\textbf{(a)} The pure-water volume in the fit is $1000.21+34.96(0.07)^2=1000.381304$ cm$^3$. Solving $(m-0.07)^2=0.07^2$ gives $m=0$ or $\boxed{m=0.14\ \mathrm{mol/kg}}$.
+
+\textbf{(b)} With mole fraction $x_s=m/(55.51+m)$, substitute $m=55.51x_s/(1-x_s)$ in both expressions. The volume minimum and derivative zero correspond to $x_s=0.07/(55.51+0.07)=0.001259$. The curves are no longer a parabola and a straight line as functions of $x_s$.
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{figures/mg.pdf}\caption{Calculated volume and partial molar volume on both composition scales. Shown near the minimum; no extrapolation of the fit beyond its known range is implied.}\end{figure}
+\textbf{(c)} If 0.351 g/cm$^3$ refers to mass per solvent volume, then $m_{sat}=0.351(1000.3813)/120.37=2.917$ mol/kg, $x_{sat}=2.917/(55.51+2.917)=0.04993$. If the denominator instead means solution volume, the condition is $120.37m=0.351 V(m)$; the supplied quadratic fit actually yields no real root (its concentration maximum is below the stated solubility), so it cannot consistently be extrapolated to that saturation point. The precise interpretation is not specified. For the solvent-volume interpretation and assuming the fit remains valid to saturation, $V_{sat}\simeq1283.6$ cm$^3$. For $x>x_{sat}$, the saturated liquid retains its composition and volume, and added salt precipitates. Assuming anhydrous pure MgSO$_4$ solid,
+\[V_{\rm tot}(x)=V_{sat}+\frac{120.37}{2.66}\left(\frac{55.51x}{1-x}-m_{sat}\right)\ \mathrm{cm^3}.\]
+The added-solid slope is 45.25 cm$^3$/mol; the liquid-only volume remains constant. Hydrated precipitates would require a different material balance. The plotted continuation is conditional, not a measured concentrated-solution EOS.
+\begin{figure}[H]\centering\includegraphics[width=.73\linewidth]{figures/mgsat.pdf}\caption{Conditional extrapolation on a fixed 1 kg water basis. The saturated liquid alone stays at fixed volume while the total volume grows.}\end{figure}
+\section{Q3. Reverse osmosis}
+At the threshold, equality of solvent chemical potentials gives $\mu_w^*(T,p_0)=\mu_w^*(T,p_0+\Delta p)+RT\ln x_w$. Assuming incompressible water, $\bar v_w\Delta p=-RT\ln(1-0.0216)$. The molar volume is $18.015$ cm$^3$/mol, so with the requested small-$x$ approximation,
+\[\Delta p\simeq\frac{8.314(298)(0.0216)}{18.015\times10^{-6}}=\boxed{2.971\ \mathrm{MPa}}\quad (29.32\ \mathrm{atm}).\]
+Without the approximation the threshold is 3.003 MPa. Actual reverse flow requires pressure above the threshold. The amount of water extracted does not set the instantaneous osmotic pressure; for a finite feed it changes composition and therefore the pressure requirement. No further dissociation factor is needed because the effective mole fraction is supplied.
+\section{Q4. Water-gas shift equilibrium}
+Interpret the given reaction Gibbs energy as $\Delta_r g^\circ$ (otherwise the equilibrium constant cannot be found). Take one mole of the initial mixture. The reaction CO$_2$+H$_2\rightleftharpoons$H$_2$O+CO preserves total moles. At extent $\xi$, the amounts are $0.4-\xi,0.4-\xi,0.1+\xi,0.1+\xi$, respectively. At $T=1773.15$ K,
+\[K=\exp(-\Delta_r g^\circ/RT)=\exp(9627.34/[8.314(1773.15)])=1.92140.\]
+The ideal gas activities are $y_ip/p^\circ$; pressure cancels since $\Delta\nu=0$.
+\[\frac{(0.1+\xi)^2}{(0.4-\xi)^2}=K,\quad \xi=\frac{0.4\sqrt K-0.1}{1+\sqrt K}=0.19046.\]
+Only the positive square-root ratio is physically permissible. Thus the final mole percentages are \boxed{20.954\%} each CO$_2$ and H$_2$, and \boxed{29.046\%} each CO and H$_2$O. These are equilibrium values, not complete consumption of reactants.
+\section{Q5. Lithium concentration cell}
+For the stipulated Raoultian lithium chemical potential, $\mu_{Li}=\mu^*+RT\ln x$. The spontaneous transfer is from B ($x=0.8$) to A ($x=0.2$); oxidation occurs at B, reduction at A. The cell voltage is
+\[E=\frac{\mu_B-\mu_A}{\mathcal F}=\frac{8.314(298)}{96485}\ln4=\boxed{0.03560\ \mathrm V}.\]
+A is the positive electrode (cathode), B has greater neutral-Li chemical potential.
+
+\textbf{(a)} If both electrodes have finite positive numbers of host sites and remain in the ideal solution phase, Li transfer makes their occupancies equal. Then $E=0$. For equal host amounts, $x_A=x_B=0.5$; otherwise it is their site-number-weighted average. \textbf{(b)} At 298 K, $E=4$ V would require $x_B/x_A=\exp(4\mathcal F/RT)=10^{67.65}$, impossible for a practical macroscopic cell. The formal ideal model has a divergent chemical potential at zero occupancy, but finite capacity and real nonideality prevent the proposed practical voltage.
+\section{Q6. Enthalpy and entropy of mixing}
+At fixed $p$ compare the homogeneous solution with unmixed pure components, $\Delta g_{mix}=\Delta h_{mix}-T\Delta s_{mix}$. With $T>0$ and temperature-independent supplied signs:
+\begin{center}\begin{tabular}{lll}\toprule Case & Condition for $\Delta g_{mix}<0$ & Interpretation\\\midrule (a) $\Delta h>0,\Delta s>0$ & $T>\Delta h/\Delta s$ & High $T$ favours mixing\\(b) $\Delta h>0,\Delta s<0$ & Never & Both oppose mixing\\(c) $\Delta h<0,\Delta s>0$ & All $T>0$ & Both favour mixing\\(d) $\Delta h<0,\Delta s<0$ & $T<\Delta h/\Delta s$ & Low $T$ favours mixing\\\bottomrule\end{tabular}\end{center}
+Equality gives equal Gibbs energies relative to pure unmixed endpoints, not necessarily stable coexistence. Negative $\Delta g_{mix}$ alone does not guarantee global stability against demixing or other structures; the lower convex envelope must also be checked.
+\section{Q7. Ideal Au--Pt solid--liquid equilibrium}
+At $T=1800$ K, equate $\mu_i^s=\mu_i^L$:
+\[RT\ln(x_i^s/x_i^L)=g_i^{L,*}-g_i^{s,*}\simeq\Delta h_{f,i}(1-T/T_{m,i}).\]
+Define $k_i=x_i^s/x_i^L=\exp[(\Delta h_{f,i}/R)(1/T-1/T_{m,i})]$. The supplied heats are $2955(4.1858)=12369.039$ J/mol and $4700(4.1858)=19673.26$ J/mol (constant latent heats assumed). Then $k_{Au}=1/1.332497=0.75047$, $k_{Pt}=1/0.855735=1.16859$. With $y=x_{Pt}^L$, $1=k_{Au}(1-y)+k_{Pt}y$,
+\[y=\frac{1-k_{Au}}{k_{Pt}-k_{Au}}=0.59679,\quad x_{Pt}^s=k_{Pt}y=0.69741.\]
+\[\boxed{x_{Au}^L=0.40321,\ x_{Pt}^L=0.59679;\qquad x_{Au}^s=0.30259,\ x_{Pt}^s=0.69741.}\]
+The higher-melting element Pt preferentially enters the solid. Phase fractions require an overall composition, which is not asked for.
+\begin{figure}[H]\centering\includegraphics[width=.72\linewidth]{figures/aupt.pdf}\caption{Ideal-solution equilibrium diagram calculated with the stated heats and melting temperatures; the tie line at 1800 K connects the two calculated compositions.}\end{figure}

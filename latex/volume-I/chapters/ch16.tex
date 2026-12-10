@@ -1,0 +1,146 @@
+\chapter{Ideal Solutions, Lever Rule and Gibbs Phase Rule}
+\label{ch:16}
+\sources{Lectures 26--27 (15 and 14 pages); L26 5--55 min, L27 0--55 min; HW9 Q7, HW10 Q1, Q4--5; 2024 Midterm 3 Q1--2.}
+\chapterintro{The ideal solution provides a simple model for mixing and phase coexistence. Once the compositions of coexisting phases are known, conservation of matter determines their amounts.}
+\section{Ideal mixing}\label{sec:16-1}\index{Ideal mixing}
+In an ideal solution every component obeys $a_i=x_i$ on its pure-phase standard over the entire composition range. The chemical potential is $\mu_i=\mu_i^0+RT\ln x_i$. Using Euler's equation,
+\begin{align}
+g&=\sum_i x_i\mu_i=\sum_i x_i\mu_i^0+RT\sum_i x_i\ln x_i,\\
+\boxed{\Delta g_{\rm mix}^{\rm id}=RT\sum_i x_i\ln x_i.}\label{eq:ideal-gmix}
+\end{align}
+Since $0<x_i<1$ for a mixed solution, every nonzero term $x_i\ln x_i$ is negative. Define its limiting value at zero to be zero. The binary curve is symmetric about $x_B=1/2$ and has its minimum there; the absolute $g$ curve need not be symmetric because the reference line is generally inclined.
+\section{Configurational entropy}\label{sec:16-2}\index{Configurational entropy}
+At constant $p$ and composition, $s=-\pd{g}{T}{p,x}$. Therefore
+\begin{align}
+\Delta s_{\rm mix}^{\rm id}&=-R\sum_i x_i\ln x_i,\\
+\Delta h_{\rm mix}^{\rm id}&=\Delta g_{\rm mix}+T\Delta s_{\rm mix}=0,\\
+\Delta v_{\rm mix}^{\rm id}&=\pd{\Delta g_{\rm mix}}{p}{T,x}=0.
+\end{align}
+Here ideal behavior is assumed over the relevant $T,p$ range, not merely at a single point. A microscopic supplementary derivation is obtained from random mixing on equivalent sites. For $\mathcal N_i$ particles of species $i$, the number of arrangements is $W=\mathcal N!/\prod_i\mathcal N_i!$, where $\mathcal N=\sum_i\mathcal N_i$. Using Stirling's approximation,
+\begin{align*}
+S_{\rm config}&=k_B\ln W\simeq k_B\left[\mathcal N\ln\mathcal N-\sum_i\mathcal N_i\ln\mathcal N_i\right]\\
+&=-k_B\mathcal N\sum_i x_i\ln x_i=-NR\sum_i x_i\ln x_i.
+\end{align*}
+The number of possible arrangements is greatest near equimolar composition. The entropy contribution to Gibbs energy grows in magnitude as temperature increases.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mtplot,xmin=0,xmax=1,ymin=-1.5,ymax=.1,xlabel={$x_B$},ylabel={$\Delta g_{\rm mix}/(RT_0)$},legend pos=south east,domain=.001:.999,samples=120]
+\addplot[Accent,thick]{x*ln(x)+(1-x)*ln(1-x)};\addlegendentry{$T=T_0$}
+\addplot[Muted,thick,dashed]{2*(x*ln(x)+(1-x)*ln(1-x))};\addlegendentry{$T=2T_0$}
+\addplot[Ink,thin]coordinates{(0,0)(1,0)};
+\end{axis}\end{tikzpicture}\caption{Ideal mixing free energy at two temperatures on a common energy scale. The endpoints are zero and the curve is strictly convex at all positive temperatures.}\end{figure}
+\begin{workedexample}{Maximum ideal mixing entropy}
+For 2 mol of A and 2 mol of B, $x_A=x_B=1/2$. The molar entropy of mixing is $R\ln2=5.763$ J/(mol K). The total entropy change is $4R\ln2=23.05$ J/K and, at 300 K, $\Delta G_{\rm mix}=-6.916$ kJ. The enthalpy of mixing is zero. The factor of 4 must not be lost by using a molar formula for a total quantity.
+\end{workedexample}
+\section{Chemical potentials}\label{sec:16-3}\index{Chemical potentials}
+For the binary model, set $x=x_B$. Differentiating the molar Gibbs energy gives
+\[g'=\mu_B^0-\mu_A^0+RT\ln[x/(1-x)].\]
+Applying the intercept rule,
+\[\mu_A=\mu_A^0+RT\ln(1-x),\qquad \mu_B=\mu_B^0+RT\ln x.\]
+The ideal model is internally consistent with Gibbs--Duhem: $(1-x)\dd\ln(1-x)+x\dd\ln x=0$. As $x\to0$, the chemical potential of B tends to $-\infty$ in the mathematical ideal model even though its extensive contribution $N_B\mu_B$ tends to zero. A perfectly insoluble phase is a restricted composition domain, not an ideal solution evaluated at zero concentration for a forbidden component.
+\section{Two-phase mass balance}\label{sec:16-4}\index{Two-phase mass balance}
+Let $N^\alpha,N^\beta$ denote total moles of each phase on the same composition basis. Define $f^\alpha=N^\alpha/N$, $f^\beta=N^\beta/N$. If $z_B$ is overall composition,
+\begin{align}
+N_B&=N^\alpha x_B^\alpha+N^\beta x_B^\beta,\\
+z_B&=f^\alpha x_B^\alpha+f^\beta x_B^\beta,\quad f^\alpha+f^\beta=1.\label{eq:balance}
+\end{align}
+The same linear combination holds for any additive molar property $z$ in the bulk two-phase approximation, e.g. $g=f^\alpha g^\alpha+f^\beta g^\beta$. A plot of the two-phase molar Gibbs energy against overall composition is therefore the straight segment joining the two phase points. It is not a new homogeneous-phase branch.
+\section{Lever rule and phase fractions}\label{sec:16-5}\index{Lever rule and phase fractions}
+Solve \cref{eq:balance} for $x_B^\alpha<x_B^\beta$:
+\begin{equation}\boxed{f^\alpha=\frac{x_B^\beta-z_B}{x_B^\beta-x_B^\alpha},\qquad f^\beta=\frac{z_B-x_B^\alpha}{x_B^\beta-x_B^\alpha}.}\label{eq:lever}
+\end{equation}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\draw[mtaxis](0,0)--(10,0)node[right]{$x_B$};\draw[mtaxis](0,0)--(0,4)node[above]{$T$};
+\draw[mtcurve](.4,.4)to[out=65,in=-105](3,2)to[out=65,in=-100](5,3.8);\draw[mtcurve](5,.4)to[out=75,in=-120](8,2)to[out=60,in=-105](9.4,3.8);
+\draw[very thick,Ink](3,2)--(8,2);\draw[mtaux](3,0)node[below]{$x^\alpha$}--(3,2);\draw[mtaux](8,0)node[below]{$x^\beta$}--(8,2);\draw[mtaux](5,0)node[below]{$z_B$}--(5,2);
+\foreach \x in {3,5,8}\fill[Ink](\x,2)circle(2pt);
+\draw[<->](3,1.65)--(5,1.65)node[midway,below]{for $f^\beta$};\draw[<->](5,1.65)--(8,1.65)node[midway,below]{for $f^\alpha$};
+\node at(1.5,2.6){$\alpha$};\node at(8.8,1.4){$\beta$};\node at(5.6,2.65){$\alpha+\beta$};
+\end{tikzpicture}\caption{Tie line at fixed temperature. Phase fractions are proportional to the opposite lever arms. The phase-boundary curves are schematic.}\end{figure}
+\begin{workedexample}{Binary phase fractions}
+If $x_B^\alpha=0.20$, $x_B^\beta=0.70$ and $z_B=0.40$, then $f^\alpha=(0.70-0.40)/0.50=0.60$ and $f^\beta=0.40$. Check: $0.60(0.20)+0.40(0.70)=0.40$. At either endpoint one phase has vanishing fraction. Outside the segment the calculated negative fraction signals that this two-phase mixture cannot represent the overall composition.
+\end{workedexample}
+Mass fractions are not the same as molar phase fractions if molar masses differ. Convert using $w^\alpha=f^\alpha\mathcal M^\alpha/\sum_\phi f^\phi\mathcal M^\phi$. For ternary three-phase coexistence, solve three linear equations (two independent component balances plus normalization).
+\begin{workedexample}{HW10 Q4: ternary phase fractions}
+The given phase compositions in $(x_A,x_B,x_C)$ are $\alpha=(.1,.1,.8)$, $\beta=(.5,.25,.25)$ and $\gamma=(.9,.05,.05)$. For overall $(.6,.2,.2)$,
+\begin{align*}
+.1 f^\alpha+.5 f^\beta+.9 f^\gamma&=.6,\\
+.1 f^\alpha+.25 f^\beta+.05 f^\gamma&=.2,\\
+f^\alpha+f^\beta+f^\gamma&=1.
+\end{align*}
+Subtract the C and B balances: $0.7 f^\alpha=0$, so $f^\alpha=0$. The first equation becomes $.5(1-f^\gamma)+.9 f^\gamma=.6$, giving $f^\gamma=.25$ and $f^\beta=.75$. Despite the stated three-phase equilibrium, this particular bulk composition lies on the $\beta$--$\gamma$ edge of the tie triangle: the amount of $\alpha$ is zero. Three nonzero phase amounts would require a bulk composition strictly inside the triangle.
+\end{workedexample}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.63]
+% triangular composition diagram: A=(0,0), B=(8,0), C=(4,6.928)
+\draw[mtcurve](0,0)--(8,0)--(4,6.928)--cycle;
+\node[below left]at(0,0){A};\node[below right]at(8,0){B};\node[above]at(4,6.928){C};
+\coordinate (a) at(4,5.5424);\coordinate(b)at(3,1.732);\coordinate(c)at(.6,.3464);\coordinate(z)at(2.4,1.3856);
+\fill[Wash](a)--(b)--(c)--cycle;\draw[Ink,thick](a)--(b)--(c)--cycle;
+\fill[Ink](a)circle(2pt)node[above left]{$\alpha$};\fill[Ink](b)circle(2pt)node[right]{$\beta$};\fill[Ink](c)circle(2pt)node[above left]{$\gamma$};\fill[Accent](z)circle(2.8pt)node[below right]{$z$};
+\end{tikzpicture}\caption{HW10 Q4 on a ternary composition triangle. The overall point $z$ is exactly on the $\beta$--$\gamma$ edge; the tie-triangle area fraction associated with $\alpha$ is zero. The triangle vertices represent the pure elements.}\end{figure}
+\section{Ideal solid--liquid equilibrium}\label{sec:16-6}\index{Ideal solid--liquid equilibrium}
+Assume A and B both form ideal solid and ideal liquid phases. At fixed pressure, let $\Delta g_i^0=g_i^{0,L}-g_i^{0,s}$ be the pure Gibbs energy of melting at the same $T,p$. Equal component potentials require
+\begin{align}
+g_i^{0,s}+RT\ln x_i^s&=g_i^{0,L}+RT\ln x_i^L,\\
+\frac{x_i^s}{x_i^L}&=\exp(\Delta g_i^0/RT)\equiv K_i.\label{eq:solid-liquid-ratio}
+\end{align}
+If heat-capacity differences are neglected, $\Delta g_i^0\simeq\Delta h_{i,\rm fus}(1-T/T_{m,i})$. For a given $T$ the equations for the two phases are $1-x_B^s=K_A(1-x_B^L)$ and $x_B^s=K_Bx_B^L$. Thus
+\begin{equation}\boxed{x_B^L=\frac{1-K_A}{K_B-K_A},\qquad x_B^s=K_Bx_B^L.}\label{eq:ideal-binary}
+\end{equation}
+Assume $T_{m,A}<T_{m,B}$. If $T_{m,A}<T<T_{m,B}$, then $K_A<1<K_B$, giving two interior compositions with $x_B^s>x_B^L$: the solid is enriched in the higher-melting component. Both pure endmembers favor the same phase when $T$ lies outside the melting interval; there is no interior coexistence of these two ideal branches under the model. If $K_A=K_B=1$, both branches coincide at that temperature and the division formula is singular.
+\begin{workedexample}{HW9 Q7: ideal Au--Pt at 1800 K}
+The problem gives $T_{m,\rm Au}=1336$ K, $T_{m,\rm Pt}=2042$ K and fusion enthalpies 2955 and 4700 cal/mol. Convert with the stated $1\ \mathrm{cal}=4.1858\ \mathrm J$. Thus
+\begin{align*}
+\Delta g_{\rm Au}^0&=2955(4.1858)(1-1800/1336),\\
+\Delta g_{\rm Pt}^0&=4700(4.1858)(1-1800/2042),\\
+K_{\rm Au}&=e^{\Delta g_{\rm Au}^0/(8.314\times1800)}=0.75047,\\
+K_{\rm Pt}&=e^{\Delta g_{\rm Pt}^0/(8.314\times1800)}=1.16859,\\
+x_{\rm Pt}^L&=(1-0.75047)/(1.16859-0.75047)=0.59679,\\
+x_{\rm Pt}^s&=1.16859(0.59679)=0.69741.
+\end{align*}
+The liquid is 59.68 mol\% Pt and solid 69.74 mol\% Pt. Au mole fractions are the respective complements. If the overall Pt content is 0.65, $f^s=(0.65-0.59679)/(0.69741-0.59679)=0.529$.
+\end{workedexample}
+\section{Liquidus and solidus}\label{sec:16-7}\index{Liquidus and solidus}
+The liquidus separates the liquid-only field from liquid plus solid; the solidus separates the solid-only field from liquid plus solid. At fixed $T$, the endpoints of a horizontal tie line are the liquid and solid compositions obtained above. By sweeping temperature one traces the two curves; the overall composition sets the fractions along a tie line. A fully soluble binary system with this shape is called isomorphous.
+\begin{figure}[H]\centering\includegraphics[width=.77\linewidth]{figures/au-pt.pdf}\caption{Computed ideal Au--Pt temperature--composition diagram using the HW9 Q7 data and constant fusion enthalpies. The 1800 K tie line shows the calculated coexistence compositions.}\end{figure}
+\begin{workedexample}{2024 Midterm 3 Q2: two ideal solid phases}
+Replace $s,L$ with $\alpha,\beta$ in \cref{eq:solid-liquid-ratio}. Define $D_i=g_i^{0,\beta}-g_i^{0,\alpha}$ and $K_i=e^{D_i/RT}$. Coexistence requires $x_i^\alpha=K_i x_i^\beta$ and normalization in both phases. For distinct interior compositions, one $K_i$ must be above unity and the other below unity: the pure A and B endmembers prefer opposite structures. If both pure endmembers prefer the same structure, ideal mixing contributes the same function to both branches and that structure is lower everywhere. If both $D_i=0$, the branches coincide; otherwise a zero endmember difference at one endpoint gives an endpoint degeneracy, not a finite two-phase tie line. Under the assumption that pure A and pure B undergo first-order polymorphic transformations in the same direction with distinct temperatures, an isomorphous-like two-solid lens exists between those temperatures. The y-axis is temperature, and endpoints are \emph{solid--solid transformation temperatures}, not melting points.
+\end{workedexample}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\draw[mtaxis](0,0)--(8,0)node[right]{$x_B$};\draw[mtaxis](0,0)--(0,5)node[above]{$T$};\draw[mtcurve](0,1.1)to[out=45,in=200](8,4.3);\draw[mtcurve](0,1.1)to[out=15,in=230](8,4.3);\draw[mtaux](0,4.3)node[left]{$T_{\rm tr,B}$}--(8,4.3);\node[left]at(0,1.1){$T_{\rm tr,A}$};\node[below]at(0,0){A};\node[below]at(8,0){B};\node at(3,3.7){$\beta$};\node at(4,2.65){$\alpha+\beta$};\node at(5,1){$\alpha$};\end{tikzpicture}\caption{Illustrative 2024 M3 Q2 topology for $\alpha$ stable below and $\beta$ stable above each pure transformation temperature. No liquid is involved.}\end{figure}
+\section{Dilute impurity shifts}\label{sec:16-8}\index{Dilute impurity shifts}
+If B mixes ideally in liquid A but is completely insoluble in solid A, coexistence of A requires
+\[RT\ln(1-x_B^L)=-\Delta g_{A,\rm fus}^0.\]
+For $x_B^L\ll1$ and $T\simeq T_{m,A}$,
+\[\boxed{T-T_{m,A}\simeq-\frac{RT_{m,A}^2}{\Delta h_{A,\rm fus}}x_B^L.}\]
+Adding B stabilizes the liquid by increasing configurational entropy. It is not necessary that the solid have zero total entropy. Conversely, if the solid mixes ideally and the liquid is pure A (HW10 Q5), $RT\ln(1-x_B^s)=\Delta g_{A,\rm fus}^0$ and $T-T_{m,A}\simeq+RT_{m,A}^2x_B^s/\Delta h_{A,\rm fus}$. This relation describes the solid coexistence endpoint; the liquid composition is the pure endpoint, so a regular composition-dependent liquidus curve through interior liquid compositions does not exist under strict liquid insolubility. Do not confuse the overall composition axis with a liquid-phase composition.
+\begin{workedexample}{2024 Midterm 3 Q1: Cu impurity in Ni}
+Treat the FM-to-PM transition as first-order as specified, with $T_0=630$ K and $\Delta h=55$ kJ/mol. Cu is almost insoluble in FM and mixes ideally in PM, so coexistence requires $\mu_{\rm Ni}^{0,FM}=\mu_{\rm Ni}^{0,PM}+RT\ln(1-x_{\rm Cu}^{PM})$. Approximating the pure transition Gibbs energy by $\Delta h(1-T/T_0)$,
+\[\Delta h(1-T/T_0)+RT\ln(0.99)=0.\]
+Using $x_{\rm Cu}^{PM}=0.01$ gives
+\[T=\frac{55000}{55000/630-8.314\ln(0.99)}=629.40\ \mathrm K.\]
+The PM phase is stabilized, reducing the transition temperature by about 0.60 K. This is the boundary at which the homogeneous PM solution of composition 1\% Cu coexists with an incipient FM phase. A fixed overall 1\% Cu sample may have a two-phase interval; the PM phase composition can vary as its fraction changes. The result is based on the exam's idealized first-order assumption, not a prediction for real continuous Ni magnetism.
+\end{workedexample}
+\section{Gibbs phase rule}\label{sec:16-9}\index{Gibbs phase rule}
+Let $C$ denote the number of independent components and $P$ the number of coexisting phases. In a hydrostatic system, common $T,p$ supply two intensive variables, and each phase has $C-1$ independent compositions. The number of candidate variables is $2+P(C-1)$. Equality of each component chemical potential across all phases gives $C(P-1)$ constraints. Therefore
+\begin{equation}\boxed{F=2+P(C-1)-C(P-1)=C-P+2.}\label{eq:phase-rule}
+\end{equation}
+This count assumes bulk phases with all components independently exchangeable, no further constraints, and independent equilibrium equations. If pressure is fixed, $F_p=C-P+1$; if both $T,p$ are independently fixed, subtract two when compatible. A unary triple point has $F=0$; a binary three-phase invariant at fixed pressure has $F_p=0$.
+\section{Overall versus phase compositions}\label{sec:16-10}\index{Overall versus phase compositions}
+For a binary two-phase system at fixed compatible $T,p$, $F_{T,p}=2-2=0$. Thus $x_B^\alpha$ and $x_B^\beta$ are fixed by chemical equilibrium. However, $z_B$ is not another phase-rule degree of freedom: it is an overall mixture specification and changes the phase amounts. It is intensive, not extensive, even though it depends on extensive amounts. For example, when the tie line joins $x^\alpha=.2$ and $x^\beta=.7$, changing $z_B$ from .3 to .6 changes $f^\beta$ from .2 to .8, without changing the compositions or potentials of the coexisting phases. Gibbs phase rule counts independent intensive state variables of the phases, excluding their relative amounts. The overall composition does not uniquely determine phase compositions without equilibrium conditions.
+\begin{pitfall}{Negative phase-rule counts}
+A negative result obtained by fixing extra intensive variables does not mean negative physical degrees of freedom. It indicates that those controls cannot all be independently assigned while retaining the specified phase coexistence. At fixed pressure, a binary invariant already fixes its temperature; imposing that particular temperature does not remove an additional independent variable.
+\end{pitfall}
+\section{Generalized constraints}\label{sec:16-11}\index{Generalized constraints}
+If all phases share a scalar magnetic field $H'$ as an additional independent intensive control, the starting count increases by one. Under the same exchange assumptions and no additional constraints, $F=C-P+3$. Thus in HW10 Q1 for a three-component, three-phase paramagnetic system at constant $T,p$, one independent intensive degree remains (the common field can vary, with compositions adjusting). If the field is also prescribed, none remain. The phrase ``constant magnetic field'' for phase equilibrium is interpreted as the same field across the phases, not necessarily a preassigned numerical value; if the question fixes that numerical value, the answer is zero. For additional independent shared field controls, repeat the variable-and-constraint count rather than automatically adding terms when fields are constrained or phases are nonhydrostatic.
+\begin{recap}{What to retain}
+The ideal solution has $\Delta h_{\rm mix}=0$, positive mixing entropy and negative mixing Gibbs energy. Solve chemical-potential equalities for phase compositions, then solve the lever rule for phase amounts. Phase-rule freedoms refer to intensive phase states, not fractions of phases.
+\end{recap}
+\begin{checkpoint}{Chapter 16}\begin{enumerate}
+\item Why can the overall composition vary even when $F_{T,p}=0$ for two binary phases?
+\item Why must the lever rule use a consistent mole or mass basis?
+\item What fixes the two phase compositions at given $T,p$?
+\end{enumerate}\end{checkpoint}

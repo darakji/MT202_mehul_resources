@@ -1,0 +1,80 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mt202}[2026/12/09 MT202 companion style]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{libertinus}
+\RequirePackage{libertinust1math}
+\RequirePackage{microtype}
+\RequirePackage[a4paper,inner=23mm,outer=21mm,top=24mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\RequirePackage{graphicx,booktabs,tabularx,array,float,needspace}
+\RequirePackage{enumitem,etoolbox,xcolor,titlesec,fancyhdr,caption}
+\RequirePackage{siunitx}
+\RequirePackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{makeidx}
+\makeindex
+\definecolor{Ink}{HTML}{21313C}
+\definecolor{Accent}{HTML}{204C60}
+\definecolor{Muted}{HTML}{52636B}
+\definecolor{Rule}{HTML}{D0D9DD}
+\definecolor{Wash}{HTML}{F3F6F7}
+\definecolor{Warm}{HTML}{F7F4EF}
+\RequirePackage[colorlinks=true,linkcolor=Accent,citecolor=Accent,urlcolor=Accent,bookmarksnumbered=true]{hyperref}
+\RequirePackage[nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={Thermodynamics and Kinetics - MT202 Student Companion},pdfauthor={MT202 student contributors},pdfsubject={Unofficial MT202 student companion}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.06}
+\setlist{nosep,leftmargin=*,topsep=4pt,itemsep=3pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{chapter}
+\titleformat{\chapter}[display]{\normalfont\sffamily\bfseries\color{Ink}}{\color{Accent}\large\MakeUppercase{\chaptertitlename}\ \thechapter}{6pt}{\Huge\raggedright}[\vspace{4pt}\color{Rule}\titlerule]
+\titlespacing*{\chapter}{0pt}{4pt}{18pt}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{Accent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{Ink}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt plus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\sffamily\color{Muted}\thepage}
+\fancyhead[LO]{\small\sffamily\color{Muted}MT202\enspace /\enspace Course companion}
+\fancyhead[RE]{\small\sffamily\color{Muted}Thermodynamics and Kinetics}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Muted}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\captionsetup{font=small,labelfont={bf,sf},labelsep=period,justification=raggedright,singlelinecheck=false}
+\sisetup{per-mode=symbol,detect-all}
+\tcbset{mtbase/.style={enhanced,breakable,sharp corners,boxrule=0pt,frame hidden,colback=Wash,coltext=Ink,borderline west={1.2pt}{0pt}{Accent},left=9pt,right=9pt,top=6pt,bottom=6pt,before skip=9pt,after skip=9pt,fonttitle=\sffamily\bfseries,coltitle=Accent,colbacktitle=Wash,attach title to upper={\par\smallskip},title style={draw=none}}}
+\newtcolorbox{intuition}[1]{mtbase,title={Physical intuition\enspace/\enspace #1}}
+\newtcolorbox{assumptions}[1]{mtbase,title={Assumptions\enspace/\enspace #1}}
+\newtcolorbox{keyresult}[1]{mtbase,title={Key result\enspace/\enspace #1}}
+\newtcolorbox{derivation}[1]{mtbase,colback=white,colbacktitle=white,title={Derivation\enspace/\enspace #1}}
+\newtcolorbox[auto counter,number within=chapter]{workedexample}[2][]{mtbase,title={Worked example~\thetcbcounter\enspace/\enspace #2},#1}
+\newtcolorbox{recipe}[1]{mtbase,title={Method\enspace/\enspace #1}}
+\newtcolorbox{pitfall}[1]{mtbase,colback=Warm,colbacktitle=Warm,borderline west={1.2pt}{0pt}{Muted},title={Common mistake\enspace/\enspace #1}}
+\newtcolorbox{checkpoint}[1]{mtbase,title={Checkpoint\enspace/\enspace #1}}
+\newtcolorbox{recap}[1]{mtbase,title={Chapter recap\enspace/\enspace #1}}
+\newcommand{\sources}[1]{\par\noindent{\small\sffamily\color{Muted}\textbf{Source guide}\enspace #1}\par}
+\newcommand{\chapterintro}[1]{\par\noindent{\large\itshape\color{Muted}#1}\par\medskip}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\pd}[3]{\left(\frac{\partial #1}{\partial #2}\right)_{#3}}
+\newcommand{\mures}{\mu_{\mathrm{res}}}
+\newcommand{\Npart}{N_{\mathrm{part}}}
+\newcommand{\Nsites}{N_{\mathrm{sites}}}
+\newcommand{\kb}{k_{\mathrm B}}
+\newcommand{\pExt}{p_{\mathrm{ext}}}
+\newcommand{\Qrev}{\delta Q_{\mathrm{rev}}}
+\newcommand{\transdelta}[3]{\Delta_{#1\to #2}#3}
+\tikzset{mtaxis/.style={-{Stealth[length=2mm]},draw=Ink,line width=.7pt},mtcurve/.style={draw=Accent,line width=1pt},mtaux/.style={draw=Muted,dashed,line width=.7pt},mtpoint/.style={circle,fill=Ink,inner sep=1.5pt},every node/.append style={font=\small}}
+\pgfplotsset{mtplot/.style={axis lines=left,axis line style={Ink},tick align=outside,major tick length=3pt,label style={font=\small},tick label style={font=\small},legend style={draw=Rule,font=\small},width=.8\linewidth,height=.46\linewidth}}
+
+% Part I spacing adjustment; original design retained.
+\newcommand{\partoneformat}{\setlength{\parskip}{4pt plus 1pt minus 1pt}\titlespacing*{\section}{0pt}{13pt plus 2pt}{5pt}\tcbset{mtbase/.append style={before skip=6pt,after skip=6pt,lines before break=3}}}
+
+% Leave any recto-alignment blank page genuinely blank.
+\makeatletter
+\def\cleardoublepage{\clearpage\if@twoside\ifodd\c@page\else\hbox{}\thispagestyle{empty}\newpage\if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother

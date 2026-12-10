@@ -1,0 +1,3 @@
+# Exam-ready solution — copy prompt
+
+Solve [year/exam/question] using the original paper and relevant lecture PDF/transcript/HW. Inspect every subpart and figure; retain marks and notation. Identify given/asked and constraints; use the simplest rigorous course method, show mark-worthy derivations and numerical substitutions with units, and box conclusions. Verify signs, units, normalization, assumptions, equilibrium and diagrams independently. Flag missing or inconsistent data and conditional interpretations. Never invent values. For PDF output, render and inspect each page for clipping, diagram errors and completeness.

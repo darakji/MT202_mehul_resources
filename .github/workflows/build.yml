@@ -1,0 +1,31 @@
+name: Compile companion PDFs
+"on":
+  push:
+    branches: [main]
+    paths: ['latex/**', 'scripts/build.sh', '.github/workflows/build.yml']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-pictures
+      - name: Build and check PDFs
+        run: bash scripts/build.sh
+      - name: Upload review artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: compiled-companion
+          path: build/*.pdf
+          if-no-files-found: error
+          retention-days: 14

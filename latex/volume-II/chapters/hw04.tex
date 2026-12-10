@@ -1,0 +1,55 @@
+\chapter{Homework 4: Ideal gas}
+\sources{MT202\_Homework4.pdf, p. 1. Volume I, Chapters 4--5, 7 and 9.}
+\section{Q1. Isothermal and adiabatic expansion}
+Let $N$ be fixed, $p_i>p_f$, and $W_{\rm out}$ denote work done by the gas. For quasi-static mechanically reversible expansion, $\delta W_{\rm out}=p\dd V$.
+
+\textbf{Isothermal:} $pV=NRT=p_iV_i$ and $V_f/V_i=p_i/p_f$. Thus
+\begin{align*}
+W_{\rm out}&=\int_{V_i}^{V_f}\frac{NRT}{V}\dd V=NRT\ln\frac{V_f}{V_i}\\
+&=\boxed{NRT\ln(p_i/p_f)}=p_iV_i\ln(p_i/p_f).
+\end{align*}
+$\Delta U=0$, so $Q=W_{\rm out}$. Work on the gas is negative.
+
+\textbf{(a) Reversible adiabatic:} For an ideal gas of constant heat-capacity ratio $\gamma=C_p/C_V$, $\delta Q=0$ implies
+\[C_V\dd T=-p\dd V=-NRT\frac{\dd V}{V},\quad \frac{\dd T}{T}=-(\gamma-1)\frac{\dd V}{V}.\]
+Integrating gives $TV^{\gamma-1}=\text{constant}$ or $pV^\gamma=p_iV_i^\gamma$. Therefore
+\[V_f=V_i(p_i/p_f)^{1/\gamma}.\]
+\begin{align*}
+W_{\rm out}&=p_iV_i^\gamma\int_{V_i}^{V_f}V^{-\gamma}\dd V\\
+&=\frac{p_iV_i-p_fV_f}{\gamma-1}\\
+&=\boxed{\frac{p_iV_i}{\gamma-1}\left[1-\left(\frac{p_f}{p_i}\right)^{(\gamma-1)/\gamma}\right]}.
+\end{align*}
+Equivalently $W_{\rm out}=C_V(T_i-T_f)$ and $T_f/T_i=(p_f/p_i)^{(\gamma-1)/\gamma}$. Quasi-static motion by itself does not rule out friction; the standard formula assumes reversibility and constant $\gamma$.
+\begin{figure}[H]\centering
+\includegraphics[width=.75\linewidth]{figures/hw04_paths.pdf}
+\caption{Illustrative normalized paths with the same initial and final pressures, not the same final volume. The adiabatic pressure falls faster than the isothermal pressure.}
+\end{figure}
+\section{Q2. Gr\"uneisen constant}
+Given $pv+f(v)=\Gamma u$, where $u,v$ are molar quantities and $\Gamma$ is constant (or depends only on volume). Differentiate at fixed $v$:
+\[v\pd pT v=\Gamma\pd uT v=\Gamma c_V.\]
+The volumetric expansion coefficient and isothermal compressibility satisfy
+\[\alpha_V=\frac1v\pd vT p,\quad \kappa_T=-\frac1v\pd vp T,\quad \frac{\dd v}{v}=\alpha_V\dd T-\kappa_T\dd p.\]
+At fixed $v$, $\pd pT v=\alpha_V/\kappa_T$. Substituting,
+\[\boxed{\Gamma=\frac{\alpha_V v}{c_V\kappa_T}}.\]
+The units cancel: $(\mathrm{K}^{-1})(\mathrm{m^3/mol})/[(\mathrm{J/(mol\,K)})(\mathrm{Pa}^{-1})]=1$. If $\Gamma$ depends on temperature, a further derivative term appears.
+\section{Q3. Isentropic compressibility}
+For fixed $N$ and a constant $\gamma$, $pV^\gamma=\mathrm{const}$ along an isentrope. Differentiate:
+\[V^\gamma\dd p+\gamma pV^{\gamma-1}\dd V=0,\quad \pd Vp S=-\frac{V}{\gamma p}.\]
+Hence $\boxed{\kappa_S=-V^{-1}(\partial V/\partial p)_S=1/(\gamma p)}$. Also $\kappa_T=1/p$, so $\kappa_S=\kappa_T/\gamma$. The local result holds with the local heat-capacity ratio even if it varies with temperature.
+\section{Q4. Connected bulbs}
+Let the rigid volumes be $V$ and $3V$. Initially both are at $T_i$ and a common pressure $p_i$. The total amount is
+\[N=\frac{4p_iV}{RT_i}.\]
+Finally the small bulb is assumed maintained at $T_i$, while the large bulb reaches $T_f$; the common pressure is $2p_i$. The tube volume is negligible and no gas leaves the assembly. Therefore
+\begin{align*}N&=\frac{2p_iV}{RT_i}+\frac{2p_i(3V)}{RT_f},\\
+\frac4{T_i}&=\frac2{T_i}+\frac6{T_f},\qquad \boxed{T_f=3T_i}.\end{align*}
+The small bulb then contains half the total gas rather than one quarter. The usual textbook answer assumes its temperature stays fixed. Neglecting heat conduction through the connecting tube does not alone prevent energy transport by gas flow; if the small bulb is instead strictly adiabatic while gas enters, its final temperature must be specified or obtained from an open-system energy balance. In that case the general relation is $1/T_{\rm small}+3/T_f=2/T_i$.
+\section{Q5. Adiabatic expansion of a hot ideal-gas sphere}
+Use the supplied idealized initial and final temperatures $T_i=300000\,\mathrm K$, $T_f=3000\,\mathrm K$ and initial radius $r_i=40\,\mathrm{ft}$. In the course's monatomic, reversible-adiabatic model $\gamma=5/3$, so
+\[TV^{2/3}=\mathrm{const},\quad V=\frac{4\pi r^3}{3}\ \Rightarrow\ Tr^2=\mathrm{const}.\]
+Hence
+\[r_f=r_i\sqrt{T_i/T_f}=40\sqrt{100}=\boxed{400\,\mathrm{ft}=121.92\,\mathrm m}.\]
+This is a formal ideal-gas exercise, not a physical prediction for an actual fireball. Fast expansion alone establishes neither reversibility nor a constant heat-capacity ratio; the question does not provide a dynamical model. Without the assumed isentropic path the radius is not determined by the temperatures alone.
+\section{Q6. Ocean thermal energy conversion}
+Yes. Take warm surface water as the hot reservoir ($T_H$) and cold deep water as the cold reservoir ($T_L<T_H$). In a cyclic engine,
+\[W_{\rm out}=Q_H-|Q_L|,\qquad \Delta S_{\rm univ}=\frac{|Q_L|}{T_L}-\frac{Q_H}{T_H}\ge0.\]
+Consequently $\eta\le 1-T_L/T_H$. Heat is rejected to a colder reservoir; the engine does not convert all the absorbed heat into work. The Kelvin--Planck statement is therefore respected. The small temperature difference limits efficiency; practical pumping and heat-transfer losses reduce the net output further.

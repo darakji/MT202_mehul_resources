@@ -1,0 +1,95 @@
+\chapter{Regular Solutions and Miscibility Gaps}
+\label{ch:17}
+\sources{Lecture 28 (13 pages), transcript L28 0--50 min; HW10 Q3; HW9 Q6.}
+\chapterintro{An ideal solution assumes that mixing has no enthalpic cost. A regular solution retains the entropy of random mixing but adds an energy penalty or reward for forming unlike bonds. This competition explains why a material may be soluble at high temperature and separate into two phases at low temperature.}
+\section{Bond model and interaction parameter}\label{sec:17-1}\index{Bond model and interaction parameter}
+Assume a substitutional binary lattice with $\mathcal N=N N_{\rm Av}$ sites, coordination number $z$, and nearest-neighbor pair energies $\omega_{AA},\omega_{BB},\omega_{AB}$ (energy per bond), as in Lecture 28. In this chapter a plain $z$ is the coordination number; overall compositions always carry a subscript ($z_B$). We use signed bond energies, not positive bond-breaking energies. Each site has $z$ neighbors; each bond connects two sites, so the total number of bonds is $\mathcal Nz/2$. In a random solution the probabilities for an AA, BB and AB bond are $x_A^2$, $x_B^2$ and $2x_Ax_B$ respectively. The last factor of two accounts for either order of the two atoms. They sum to $(x_A+x_B)^2=1$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.86]
+\foreach \k/\t in {0/{pure A},5/{pure B},10/{random solution}}{
+\begin{scope}[xshift=\k cm]
+\foreach \i in {0,1,2,3}{\foreach \j in {0,1,2,3}{\ifnum\i<3\draw[Rule,thick](\i,\j)--(\i+1,\j);\fi\ifnum\j<3\draw[Rule,thick](\i,\j)--(\i,\j+1);\fi}}
+\foreach \i in {0,1,2,3}{\foreach \j in {0,1,2,3}{\pgfmathtruncatemacro{\b}{mod(\i*7+\j*3+\i*\j,5)}\ifnum\k=0\def\fillc{Accent}\else\ifnum\k=5\def\fillc{white}\else\ifnum\b<2\def\fillc{Accent}\else\def\fillc{white}\fi\fi\fi\draw[Ink,fill=\fillc] (\i,\j)circle(.17);}}
+\node at(1.5,-.5){\t};\end{scope}}
+\end{tikzpicture}\caption{Schematic lattice before and after mixing. Filled and open sites represent A and B. Actual bond probabilities refer to the random ensemble, not one particular finite arrangement.}\end{figure}
+The energy before mixing, at the same structure and coordination number, is
+\[U_0=\frac{\mathcal Nz}{2}(x_A\omega_{AA}+x_B\omega_{BB}).\]
+After mixing,
+\[U=\frac{\mathcal Nz}{2}(x_A^2\omega_{AA}+x_B^2\omega_{BB}+2x_Ax_B\omega_{AB}).\]
+Subtract and use $x_i^2-x_i=-x_Ax_B$ for both species:
+\begin{align}
+\Delta U_{\rm mix}&=\mathcal Nz x_Ax_B\left[\omega_{AB}-\frac{\omega_{AA}+\omega_{BB}}2\right],\\
+\Omega&=N_{\rm Av}z\left[\omega_{AB}-\frac{\omega_{AA}+\omega_{BB}}2\right].\label{eq:omega}
+\end{align}
+Lecture 28 writes $\Omega=z[\omega_{AB}-(\omega_{AA}+\omega_{BB})/2]$ with molar bond energies. Here the explicit Avogadro factor ensures $\Omega$ is in J/mol when $\omega$ is in J/bond. If bond energies are already molar, omit that factor. Positive $\Omega$ means unlike bonds cost energy relative to the mean of like bonds; negative $\Omega$ means unlike bonds are energetically favored.
+\section{Regular-solution enthalpy and entropy}\label{sec:17-2}\index{Regular-solution enthalpy and entropy}
+The lecture neglects $p\Delta V_{\rm mix}$ for solid mixing. Under that approximation, $\Delta h_{\rm mix}\simeq\Delta u_{\rm mix}=\Omega x_Ax_B$. More generally the regular-solution model specifies the molar mixing enthalpy directly as this expression. Random mixing gives the same entropy as the ideal solution. For constant $\Omega$,
+\begin{align}
+\Delta h_{\rm mix}&=\Omega x_Ax_B,\\
+\Delta s_{\rm mix}&=-R(x_A\ln x_A+x_B\ln x_B).
+\end{align}
+Even if $\Omega>0$, entropy favors mixing. At high enough $T$, the entropy contribution can dominate. At low enough $T$, the energy penalty may cause separation. For $\Omega<0$ both enthalpy and entropy favor mixing in this model; it does not describe long-range ordering into a different lattice.
+\begin{workedexample}{Bond-energy normalization}
+Consider an illustrative lattice with $z=8$, and $\omega_{AB}-(\omega_{AA}+\omega_{BB})/2=0.010$ eV/bond. Since $1$ eV per particle corresponds to $96.485$ kJ/mol,
+\[\Omega=8(0.010)(96.485)=7.719\ \mathrm{kJ/mol}.\]
+At $x_B=0.25$, $\Delta h_{\rm mix}=7.719(0.25)(0.75)=1.447$ kJ/mol. The calculation is on a mole-of-sites basis. No second factor of two is required: it was already included in the unlike-bond probability.
+\end{workedexample}
+\section{Mixing Gibbs energy}\label{sec:17-3}\index{Mixing Gibbs energy}
+Set $x=x_B$. Combining the enthalpy and entropy contributions gives
+\begin{equation}\boxed{\Delta g_{\rm mix}=\Omega x(1-x)+RT[(1-x)\ln(1-x)+x\ln x].}\label{eq:regular-g}
+\end{equation}
+The absolute $g$ is obtained by adding the pure reference line. Since a common linear function changes neither the curvature nor the touching compositions of a supporting tangent, the mixing curve suffices when both phases share the same structure and reference. It is symmetric about $x=1/2$ even when the absolute curve is not.
+\begin{figure}[H]\centering\includegraphics[width=.86\linewidth]{figures/regular-curves.pdf}\caption{Computed regular-solution free energies for positive $\Omega$ on a common scale. The dashed line is the unmixed endpoint reference. Below $T_c$, the homogeneous curve can have two wells; above it the curve is convex.}\end{figure}
+\begin{pitfall}{Negative mixing free energy is not enough}
+At a composition where $\Delta g_{\rm mix}<0$, a homogeneous solution is lower in energy than the two pure separated components. It may still be higher than a mixture of two non-pure solutions. To identify the stable state, use the lower convex envelope, not just the sign of $\Delta g_{\rm mix}$.
+\end{pitfall}
+\section{Chemical potentials}\label{sec:17-4}\index{Chemical potentials}
+HW10 Q3 asks for the chemical potential of A. Differentiate the absolute molar curve:
+\[g'=\mu_B^0-\mu_A^0+\Omega(1-2x)+RT\ln\frac{x}{1-x}.\]
+Substitute into $\mu_A=g-xg'$ and $\mu_B=g+(1-x)g'$:
+\begin{align}
+\boxed{\mu_A=\mu_A^0+RT\ln(1-x)+\Omega x^2,}\\
+\boxed{\mu_B=\mu_B^0+RT\ln x+\Omega(1-x)^2.}\label{eq:regular-mu}
+\end{align}
+For instance the enthalpic term for A is $\Omega[x(1-x)-x(1-2x)]=\Omega x^2$. The logarithmic term simplifies to $RT\ln(1-x)$. Therefore the activity coefficients are $\ln\gamma_A=\Omega x^2/(RT)$ and $\ln\gamma_B=\Omega(1-x)^2/(RT)$. Positive $\Omega$ gives positive deviations from Raoultian behavior, consistent with unfavorable unlike bonds. These expressions satisfy the binary Gibbs--Duhem relation by construction.
+\section{Curvature and local stability}\label{sec:17-5}\index{Curvature and local stability}
+Consider two equal amounts of solution with compositions $x+\delta$ and $x-\delta$ so their mean is $x$. Taylor expansion gives
+\[\frac{g(x+\delta)+g(x-\delta)}2-g(x)=\frac12g''(x)\delta^2+O(\delta^4).\]
+Thus $g''>0$ indicates local stability to infinitesimal composition fluctuations, whereas $g''<0$ indicates instability. For the regular solution,
+\begin{equation}\boxed{g''(x)=-2\Omega+RT\left(\frac1x+\frac1{1-x}\right)=-2\Omega+\frac{RT}{x(1-x)}.}\label{eq:regular-curv}
+\end{equation}
+If $\Omega\le0$ and $T>0$, $g''>0$ everywhere inside the composition range. A strictly convex function has no common tangent between two distinct interior points. Equivalently $\mu_A'=-xg''<0$ for all $0<x<1$, so its value cannot be equal at two distinct compositions. This completes the reasoning requested by HW10 Q3: $\Omega>0$ is necessary for phase separation in this same-structure regular solution. It is not sufficient at every temperature.
+\section{Binodal from common tangent}\label{sec:17-6}\index{Binodal from common tangent}
+The binodal (coexistence curve, or solvus in the solid-state diagram) is the locus of two compositions $x^\alpha,x^\beta$ sharing a supporting tangent. Because the regular mixing curve is symmetric, for the miscibility gap $x^\beta=1-x^\alpha$ and the common tangent on the mixing curve is horizontal. Hence $\Delta g_{\rm mix}'(x^\alpha)=0$:
+\begin{equation}\boxed{\Omega(1-2x)+RT\ln\frac{x}{1-x}=0.}\label{eq:binodal}
+\end{equation}
+The central root $x=1/2$ always exists by symmetry, but below $T_c$ it is a maximum, not a binodal point. Find the noncentral root on $0<x<1/2$ and reflect it. For a given composition on the binodal,
+\[T_{\rm bin}(x)=\frac{\Omega(1-2x)}{R\ln[(1-x)/x]}\quad(x\ne1/2).\]
+At $x=1/2$ take the limit. This explicit formula and the numerical example below are supplementary derivations of the lecture's common-tangent construction. A non-symmetric model requires solving both chemical-potential equalities, not forcing a horizontal tangent.
+\section{Spinodal points}\label{sec:17-7}\index{Spinodal points}
+The spinodal is the boundary of local stability, where $g''=0$:
+\[x(1-x)=\frac{RT}{2\Omega},\quad \boxed{x_{\rm sp}^{\pm}=\frac{1\pm\sqrt{1-2RT/\Omega}}{2}.}\]
+Equivalently $T_{\rm sp}(x)=2\Omega x(1-x)/R$. Between the spinodal points $g''<0$; infinitesimal composition variations reduce energy. Between binodal and spinodal, a homogeneous phase may be locally stable ($g''>0$) but globally metastable, because a finite composition change can lower the Gibbs energy. Outside the binodal the homogeneous solution is globally stable within the model. The lecture explicitly excludes spinodal decomposition kinetics; here we discuss equilibrium and local stability only.
+\begin{figure}[H]\centering\includegraphics[width=.86\linewidth]{figures/regular-tangent.pdf}\caption{At $T/T_c=0.7$, the supporting tangent touches the two binodal compositions (filled circles); the inflection points are spinodals (open circles). The central homogeneous branch is locally unstable between the inflection points.}\end{figure}
+\section{Critical solution temperature}\label{sec:17-8}\index{Critical solution temperature}
+At the symmetric critical point the two binodal compositions merge at $x_c=1/2$. By symmetry $g'''(1/2)=0$, and setting $g''(1/2)=0$ gives
+\[\boxed{T_c=\Omega/(2R),\qquad x_c=1/2\quad(\Omega>0).}\]
+For $T>T_c$ the curvature is positive everywhere; at $T=T_c$ it vanishes only at the central composition. In this model the fourth derivative there is positive. This produces an upper critical solution temperature (UCST) with a closed miscibility gap at high temperature, not a universal feature of all solutions.
+\begin{workedexample}{Computing the miscibility gap}
+Take $\Omega=10.0$ kJ/mol, a constructed example. Then $T_c=10000/(2\times8.314)=601.4$ K. At $T=0.7T_c=421.0$ K, $2RT/\Omega=0.7$ and $x_{\rm sp}^{-}=(1-\sqrt{0.3})/2=0.2261$, $x_{\rm sp}^{+}=0.7739$. The noncentral solution of $1-2x+0.35\ln[x/(1-x)]=0$ is approximately $x=0.0857$, so $x^\alpha=0.0857$ and $x^\beta=0.9143$. A sample with overall $z_B=0.4$ has $f^\beta=(0.4-0.0857)/(0.9143-0.0857)\simeq0.379$. The other fraction is about 0.621. At $z_B=0.15$ the homogeneous state is metastable; at $z_B=0.4$ it is locally unstable. Both compositions lie within the binodal.
+\end{workedexample}
+\begin{figure}[H]\centering\includegraphics[width=.82\linewidth]{figures/regular-phase.pdf}\caption{Calculated symmetric regular-solution diagram. Solid binodal encloses the two-phase equilibrium field; dashed spinodal bounds the region of homogeneous instability. Both merge at the critical point.}\end{figure}
+\clearpage
+\section{Limits and model assumptions}\label{sec:17-9}\index{Limits and model assumptions}
+The model assumes random occupation of equivalent sites, common crystal structure, fixed coordination, pairwise energetics summarized by a composition-independent $\Omega$, ideal configurational entropy, and negligible other mixing contributions. Strong ordering, coherent elastic strain, changes of structure, vibrational entropy and composition-dependent interactions may invalidate these assumptions. A negative $\Omega$ does not prove that a real material has no ordered compounds. At zero temperature the random-solution entropy assumption can conflict with an ordered ground state; the model is not an exact microscopic low-temperature theory.
+\begin{recipe}{Regular solution exam algorithm}
+Write $g(x)$ with a consistent reference and normalization. Differentiate once for chemical potentials or the symmetric tangent condition, twice for local stability. Calculate $T_c$ and compare the actual $T$ with it. If $T<T_c$, obtain the binodal compositions from equality of potentials and the spinodal from $g''=0$. Draw the diagram with separate curves; use the lever rule only between binodal endpoints. Check whether other crystal structures are allowed before concluding global stability.
+\end{recipe}
+\begin{recap}{What to retain}
+Positive mixing enthalpy competes with entropy; negative mixing Gibbs energy relative to pure phases is not a proof of homogeneity. Binodal is a global coexistence boundary, spinodal a local stability boundary. The simple symmetric model has $T_c=\Omega/(2R)$.
+\end{recap}
+\begin{checkpoint}{Chapter 17}\begin{enumerate}
+\item Why can positive $\Delta h_{\rm mix}$ still permit a stable solution?
+\item How do binodal and spinodal differ mathematically and physically?
+\item Does the course's spinodal discussion include decomposition kinetics?
+\end{enumerate}\end{checkpoint}

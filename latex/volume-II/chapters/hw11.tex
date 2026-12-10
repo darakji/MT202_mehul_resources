@@ -1,0 +1,53 @@
+\chapter{Homework 11: Phase diagrams}
+\sources{MT202\_Homework11.pdf, pp. 1--3. Volume I, Chapters 18--21.}
+\section{Q1. Compound or ideal solution?}
+Both phases must be compared at $x_B=0.5$ on the same atomic basis. One mole AB contains two moles atoms, so $\Delta g_{AB}=-10000/2=-5000$ J/mol atoms (formation entropy neglected). Ideal mixing has zero mixing enthalpy, so at $1000$ K,
+\[\Delta g_{id}=RT[.5\ln .5+.5\ln .5]=-8.314(1000)\ln2=-5762.83\ \mathrm{J/mol\ atoms}.\]
+Thus the ideal solution is lower by 762.83 J/mol atoms; $\boxed{\text{ideal solution preferred at equiatomic composition}}$. The crossover occurs at $T=5000/(R\ln2)=867.6$ K. This is a comparison of the two stated candidates, not a complete global stability calculation against every possible competing phase. Pure-component reference energies must be common to both phases.
+\section{Q2. Aluminium--zinc diagram}
+Read the original diagram using the bottom (atomic-percent Zn) axis. It shows the eutectic at $381^\circ$C:
+\[L(0.887)\to\alpha(0.670)+\eta(0.972),\]
+and the solid-state decomposition at $277^\circ$C:
+\[\alpha_2(0.590)\to\alpha_1(0.165)+\eta(0.984).\]
+The latter is a monotectoid reaction (eutectoid-type topology, with two compositionally distinct branches of FCC Al). At $351.5^\circ$C the FCC miscibility gap closes at a critical point; this is not a three-phase invariant. At the two invariants the isobaric binary phase rule gives $F=C-P+1=0$.
+
+\textbf{(a)} At the eutectic, draw three branches tangent to the same supporting line at $0.670,0.887,0.972$. At the monotectoid, the FCC curve has two minima relative to a common supporting line touching at $0.165,0.590$, and the Zn-rich branch touches at $0.984$. An arbitrary common affine reference can be subtracted to make the tangent horizontal. The liquid lies above the support line at 277 $^\circ$C. Figure below uses model curves, not fitted Gibbs energies.
+\begin{figure}[H]\centering\includegraphics[width=.98\linewidth]{figures/alzn_g.pdf}\caption{Common supporting tangents at the two invariant temperatures, with the supplied contact compositions. The dashed liquid branch at 277 $^\circ$C is illustrative and not stable.}\end{figure}
+\textbf{(b)} At 381 $^\circ$C and overall $z_{Zn}=0.5$, the vertical cooling line lies within the FCC single-phase field (left of 0.670), so $x_{Zn}^\alpha=0.50$ and $f_\alpha=1$. At 276 $^\circ$C, the equilibrium is Al-rich FCC plus Zn-rich HCP. Read the endpoints near the 277 $^\circ$C invariant, $x_{Zn}^{\alpha_1}\simeq0.165$, $x_{Zn}^\eta\simeq0.984$. Then
+\[f_\eta\simeq\frac{0.5-0.165}{0.984-0.165}=0.4090,\quad f_{\alpha_1}\simeq0.5910.\]
+These are approximate molar phase fractions. The precise 276 $^\circ$C endpoints require a higher resolution diagram or thermodynamic model.
+
+\textbf{(c)} If the FCC free-energy branch is made convex (suppression of its demixing), the two FCC branches merge into one; the miscibility dome and 277 $^\circ$C monotectoid disappear. The FCC--HCP solvus must be reconstructed from equality of both chemical potentials. Its quantitative shape is not recoverable from the supplied diagram. The following is one schematic assuming that the high-temperature eutectic is unaffected and the FCC--HCP coexistence boundary continues smoothly below it. A physical suppression mechanism that changes the Gibbs energies at high $T$ could also shift that eutectic.
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{figures/alzn_supp.pdf}\caption{Original topology (left) and one constrained schematic without the FCC miscibility gap (right). The lower solvus on the right is illustrative, not uniquely determined.}\end{figure}
+\section{Q3. Construct a partially specified A--B diagram}
+Place A at $(0,840)$ and B at $(1,1452)$ in units of mole fraction and $^\circ$C. The compound compositions are $AB_2:2/3$, $AB_3:3/4$, $A_2B_7:7/9$, $AB_5:5/6$. Mark the congruent maximum of $AB_5$ at 1185 $^\circ$C, and the eutectic at $(0.15,623)$. A consistent possibility is to assign the peritectics as follows (asterisk means assumed, not supplied):
+\begin{center}\begin{tabular}{lrr}\toprule Reaction on cooling & $T$ ($^\circ$C) & $x_L$\\\midrule $L+AB_5\to A_2B_7$ & $1100^*$ & $0.72^*$\\$L+A_2B_7\to AB_3$ & 1012 & $0.62^*$\\$L+AB_3\to AB_2$ & $850^*$ & $0.40^*$\\$L\to A+AB_2$ & 623 & 0.15\\$L\to AB_5+B$ & $1050^*$ & $0.92^*$\\\bottomrule\end{tabular}\end{center}
+The product composition in each peritectic lies strictly between the parent solid and liquid compositions, as required by mass balance. The extra B-rich eutectic is one possible closure of the branches between the congruent compound and pure B. Join the liquidus through the listed liquid compositions in order of $x_L$, and at each peritectic draw the isotherm from $x_L$ to the parent solid. Terminate the product compound line there and continue adjacent two-solid regions below. The diagram is not unique because two peritectic temperatures and all their liquid compositions are unknown. Other assignments may satisfy the same source data.
+\begin{figure}[H]\centering\includegraphics[width=.99\linewidth]{figures/hw11-construction.pdf}\caption{One admissible construction; starred temperatures are assumed. The numbered solid fields are keyed below the plot.}\end{figure}
+\section{Q4. Pressure--composition diagram}
+At 340 K the supplied benzene--toluene plot has pure saturation pressures approximately $p^*_{bz}=0.66$ bar and $p^*_{tol}=0.24$ bar. It does not specify a pressure for $z_{tol}=0.5$ within the two-phase region; no unique phase compositions or fractions follow. Under the ideal solution approximation consistent with the drawn curves,
+\[p=(1-x_{tol})p^*_{bz}+x_{tol}p^*_{tol},\quad y_{tol}=x_{tol}p^*_{tol}/p.\]
+The endpoints at overall composition 0.5 are $p_{bubble}=0.45$ bar and $p_{dew}=[.5/.66+.5/.24]^{-1}=0.352$ bar. For illustration choose $p=0.40$ bar, so
+\[x_{tol}=\frac{0.66-0.40}{0.66-0.24}=0.61905,\quad y_{tol}=0.37143,\quad f_L=\frac{0.5-y_{tol}}{x_{tol}-y_{tol}}=0.51923,\quad f_g=0.48077.\]
+The general answer is the same formula at the specified pressure. Gas is benzene-rich compared to liquid.
+
+\textbf{(a)} For a gas in equilibrium with pure A liquid, $p_A=y_Ap=p_A^*$, so the A-rich vapour boundary is $p=p_A^*/(1-y_B)$. For small $y_B$, $p\simeq p_A^*(1+y_B)$: the dew pressure increases, not decreases. If a trace of B forms a separate pure liquid, the initial bubble pressure is instead $p_A^*+p_B^*$ while both liquids are present. Thus the wording ``vaporus (boiling line)'' conflates two boundaries; the plotted vaporus is the dew curve. Neglect liquid pressure dependence.
+
+\textbf{(b)} For immiscible liquids and an ideal vapour, the limiting invariant is $p_I=p_C^*+p_D^*$, $y_D^I=p_D^*/p_I$. At smaller pressure, the gas is stable in the central interval. The two gas--liquid boundaries connect the pure saturation pressures to the invariant gas composition, as in (a) and its D-rich analogue. Above the invariant the two liquids coexist over their immiscible composition range. Small finite liquid solubility shifts the terminal compositions inward and the invariant pressure through liquid activities. The topology is eutectic-like, but it occurs upon \emph{compression}, not cooling: $g\to L_C+L_D$. At fixed $T$, three coexisting phases in a binary give $F=C-P+1=0$. 
+\begin{figure}[H]\centering\includegraphics[width=.98\linewidth]{figures/px.pdf}\caption{Left: illustrative pressure choice in the supplied ideal benzene--toluene system. Right: limiting immiscible-liquid construction; small finite solubilities displace the vertical pure-liquid boundaries to narrow terminal fields.}\end{figure}
+\section{Q5. X--Y convex hull}
+Normalize every energy per atom: for $X_aY_b$, $x_Y=b/(a+b)$ and $h=H_f/(a+b)$. Include pure X and Y at zero formation enthalpy. The normalized data and distance above the hull are
+\input{figures/hull_main_table.tex}
+From X to XY, slope $m=-1.5/0.5=-3$ eV/atom per unit $x$. From XY to Y, $m=+3$. Every other point lies strictly above these two segments (see positive residuals), so the piecewise-linear curve is convex and supports all points. Equivalently, removing any intermediate point whenever consecutive slopes decrease yields the same vertices.
+\[\boxed{\text{stable vertices: X, XY, Y.}}\]
+For $x<0.5$ the equilibrium mixture is X+XY with atomic-basis fraction $f_{XY}=2x$; for $x>0.5$ it is XY+Y with $f_{XY}=2(1-x)$. The energy above the hull is the excess over this equilibrium mixture; positive values imply instability against decomposition at 0 K in the given candidate set.
+\begin{figure}[H]\centering\includegraphics[width=.78\linewidth]{figures/hull_main.pdf}\caption{Calculated from the formula-unit energies in HW11 Q5, normalized per atom.}\end{figure}
+\section{Q6. Zinc substitution in GaAs}
+For one substitution $Zn_{Ga}$, add one Zn from its reservoir and return one Ga to its reservoir. The change of Gibbs energy of the enlarged system is
+\[\boxed{\Delta G_f=G_{def}-G_{perfect}-\mu_{Zn}+\mu_{Ga}}.\]
+For the separately charged acceptor $Zn_{Ga}'$, with charge $q=-1$ and the convention that $q>0$ means removal of electrons, add $q\mu_e=-\mu_e$ (plus any required charged-cell corrections). If the neutral substitution calculation includes the compensating hole, do not count the electron-reservoir term twice.
+
+\textbf{(a)} For pure Zn metal, $\mu_{Zn}=g_{Zn}^{metal}$. If ZnS equilibrates with a sulfur reservoir, $\mu_{Zn}+\mu_S=g_{ZnS}$. Relative to elemental references $\Delta\mu_{Zn}=\Delta g_f^{ZnS}-\Delta\mu_S$. In S-rich conditions, $\Delta\mu_S=0$, so stable ZnS lowers $\mu_{Zn}$ and increases the defect formation energy by $-\Delta g_f^{ZnS}$. Without a sulfur chemical potential, the magnitude is not determined. At fixed $\mu_{Ga},\mu_e$, $\partial\Delta G_f/\partial\mu_{Zn}=-1$.
+
+\textbf{(b)} At fixed Zn and electron chemical potentials, $\partial\Delta G_f/\partial\mu_{Ga}=+1$. Ga-poor conditions favour Zn substitution; Ga-rich conditions oppose it. The chemical potentials are constrained by GaAs stability, $\mu_{Ga}+\mu_{As}=g_{GaAs}$, and competing phases. 
+\begin{figure}[H]\centering\includegraphics[width=.67\linewidth]{figures/zn.pdf}\caption{Relative defect formation energy versus Zn chemical potential; slope $-1$ at fixed Ga and electron chemical potentials. No numerical ZnS chemical potential is inferred.}\end{figure}

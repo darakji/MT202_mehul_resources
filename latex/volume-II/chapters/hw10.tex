@@ -1,0 +1,34 @@
+\chapter{Homework 10: Solutions}
+\sources{MT202\_Homework10.pdf, p. 1. Volume I, Chapters 16--17 and 21.}
+\section{Q1. Generalized magnetic phase rule}
+With $C=3$ components, $P=3$ phases, and independent common $T,p,H'$, the number of intensive coordinates before equality constraints is $P(C-1)+3=9$. The equalities of all $C$ chemical potentials across phases give $C(P-1)=6$ constraints, leaving $F=C-P+3=3$. Fixed $T,p$ remove two, so $\boxed{F=1}$ (the field may be varied, with compositions adjusting). If an external field is also prescribed, $F=0$. The common field condition does not itself mean that its value cannot vary across different equilibrium states. Phase amounts are not included.
+\section{Q2. Interstitial site preference in BCC iron}
+Let $N$ be the number of Fe atoms; the site counts are $L_o=3N$, $L_t=6N$. If $n_o+n_t=n_C$, define $\theta_o=n_o/L_o$, $\theta_t=n_t/L_t$. Neglect cross interactions, assume the stated site enthalpies are independent of temperature and neglect differences in nonconfigurational entropy. The ideal-site free energy is
+\[G=\sum_{i=o,t}\{n_i h_i+ k_BT L_i[\theta_i\ln\theta_i+(1-\theta_i)\ln(1-\theta_i)]\}.\]
+Minimize at fixed $n_C$ by equating the insertion chemical potentials,
+\[h_o+k_BT\ln\frac{\theta_o}{1-\theta_o}=h_t+k_BT\ln\frac{\theta_t}{1-\theta_t}.\]
+Thus, for $\Delta h=h_t-h_o>0$,
+\[\frac{\theta_t/(1-\theta_t)}{\theta_o/(1-\theta_o)}=e^{-\Delta h/k_BT}.\]
+At 0.1\% C both populations are dilute, so $n_t/n_o\simeq 2e^{-\Delta h/k_BT}$. At $T\to0$ the octahedral sites dominate. A quantitative claim at 298 K requires $\Delta h$; it is not given. With increasing $T$ the tetrahedral fraction rises, approaching $2/3$ of all interstitials in the high-$T$ ideal dilute limit because there are twice as many tetrahedral sites. The individual octahedral site remains more likely to be occupied for every finite $T$ within this model. Equal total populations occur at $T=\Delta h/(k_B\ln2)$ if the host remains stable and dilute. No abrupt change of site type is implied.
+\section{Q3. Regular solution chemical potential and demixing}
+For $x=x_B$, $x_A=1-x$, $N=N_A+N_B$,
+\[G=N_Ag_A^*+N_Bg_B^*+RT(N_A\ln x_A+N_B\ln x_B)+\Omega\frac{N_AN_B}{N}.\]
+Differentiating at fixed $N_B,T,p$ gives the requested $\mu_A$ (and by symmetry $\mu_B$):
+\[\boxed{\mu_A=g_A^*+RT\ln x_A+\Omega x_B^2},\quad \mu_B=g_B^*+RT\ln x_B+\Omega x_A^2.\]
+\textbf{(a)} Distinct coexisting compositions $x_1<x_2$ require equality of both component chemical potentials. In particular, $\mu_A(x_2)-\mu_A(x_1)=0$ requires
+\[RT\ln[(1-x_1)/(1-x_2)]=\Omega(x_2^2-x_1^2).\]
+The left-hand side is positive for $T>0$, and the square bracket is positive, so $\Omega>0$ is necessary. It is not sufficient at arbitrary temperature: $g''=RT/[x(1-x)]-2\Omega$, and the first zero on cooling is at $x=1/2$, $T_c=\Omega/(2R)$. For constant positive $\Omega$ the symmetric model has a gap at $0<T<T_c$. The binodal requires the common tangent; $g''=0$ instead gives the spinodal. For $\Omega\le0$, $g''>0$ everywhere at positive $T$, ruling out coexistence of distinct compositions within the same solution structure.
+\section{Q4. Ternary lever rule}
+The missing phase compositions follow from $x_A+x_B+x_C=1$:
+\begin{center}\begin{tabular}{lccc}\toprule Phase & $x_A$ & $x_B$ & $x_C$\\\midrule $\alpha$&0.10&0.10&0.80\\$\beta$&0.50&0.25&0.25\\$\gamma$&0.90&0.05&0.05\\Overall&0.60&0.20&0.20\\\bottomrule\end{tabular}\end{center}
+For molar phase fractions,
+\[f_\alpha+f_\beta+f_\gamma=1,\quad .1 f_\alpha+.5 f_\beta+.9 f_\gamma=.6,\quad .1f_\alpha+.25 f_\beta+.05 f_\gamma=.2.\]
+Eliminating $f_\alpha$ yields $0.4f_\beta+0.8f_\gamma=0.5$, $0.15f_\beta-0.05f_\gamma=0.1$. Hence $\boxed{f_\alpha=0,\ f_\beta=0.75,\ f_\gamma=0.25}$. Check C: $.25(.75)+.05(.25)=.20$. The overall composition is on the $\beta$--$\gamma$ edge; the three phase compositions can coexist at the specified intensive variables, but a nonzero amount of all three is incompatible with this overall composition.
+\begin{figure}[H]\centering\includegraphics[width=.62\linewidth]{figures/ternary.pdf}\caption{Ternary triangle; the overall composition lies exactly one-quarter of the way from $\beta$ to $\gamma$.}\end{figure}
+\section{Q5. Ideal solid, insoluble liquid}
+Near pure A, the A-rich liquid is pure A, $x_B^L=0$, and the solid is ideal. At coexistence
+\[g_A^{L,*}=g_A^{s,*}+RT\ln(1-x_B^s),\quad \ln(1-x_B^s)=\frac{\Delta h_{f,A}}{R}(1/T-1/T_{m,A}).\]
+For $T=T_{m,A}+\Delta T$ and $x_B^s\ll1$, $\ln(1-x_B^s)\simeq-x_B^s$ and $1/T\simeq1/T_m-\Delta T/T_m^2$. Therefore
+\[\boxed{\Delta T\simeq\frac{RT_m^2}{\Delta h_{f,A}}x_B^s>0}.\]
+Solid mixing lowers its chemical potential; heating is needed to coexist with pure liquid A. The finite-composition boundary derived here is the \emph{solidus} (last liquid disappears on cooling); the A-rich liquid composition itself is pinned at zero, so its liquidus branch cannot extend smoothly across finite B under complete insolubility. At fixed overall $z_B>0$ near A and before a second liquid appears, heating starts melting on the solidus and enters $L_A+s$. In the inverse case (ideal liquid, insoluble solid), mixing stabilizes liquid and the finite-composition liquidus is depressed. The complete high-temperature diagram depends on the B-rich liquid competition and possible three-phase invariant.
+\begin{figure}[H]\centering\includegraphics[width=.68\linewidth]{figures/solidus.pdf}\caption{Local A-rich schematic for a solid solution and pure A liquid. The blue rising solid boundary is the solidus, not an extended liquidus.}\end{figure}

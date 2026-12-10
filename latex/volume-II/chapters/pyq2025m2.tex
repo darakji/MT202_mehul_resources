@@ -1,0 +1,38 @@
+\chapter{2025 Midterm 2}
+\sources{2025 thermo.pdf, pp. 5--7. Maximum 25 marks. Volume I, Chapters 7--13.}
+\section{Q1. Magnetic MOF for carbon dioxide capture (6 marks)}
+Use $N_c$ for adsorbed CO$_2$ molecules in moles, $N_h$ for fixed MOF host inventory, $M'$ total magnetic moment, $H'=\mu_0H$ the conjugate field. No chemical reaction is assumed. With hydrostatic volume change and aligned scalar magnetic response,
+\[\dd U=T\dd S-p\dd V+H'\dd M'+\mu_c\dd N_c+\mu_h\dd N_h,\]
+\[U=TS-pV+H'M'+\mu_cN_c+\mu_hN_h.\]
+All terms have units of energy; Euler follows from simultaneous scaling of the extensive coordinates. At fixed $T,p$, start with $G=U-TS+pV$. If CO$_2$ exchanges with a reservoir at fixed chemical potential, subtract $\mu_{c,res}N_c$; if external field is fixed, also subtract $H'M'$:
+\[\boxed{\Phi=U-TS+pV-H'M'-\mu_{c,res}N_c}.\]
+At equilibrium $\mu_c=\mu_{c,res}$ and $\dd\Phi=-S\dd T+V\dd p-M'\dd H'-N_c\dd\mu_{c,res}$ at fixed host. If field or moment is otherwise constrained, retain the corresponding coordinate instead. Constant flux is not in itself a fixed chemical potential or an equilibrium condition; this reservoir potential is for quasistatic equilibrium with the ambient CO$_2$.
+
+With four independent controls $(T,p,H',\mu_c)$, ten scalar coefficients are independent by the Hessian symmetry. The response matrix can be displayed without arbitrary prefactors:
+\[\begin{pmatrix}\dd S\\\dd V\\\dd M'\\\dd N_c\end{pmatrix}=
+\begin{pmatrix}S_T&-V_T&M'_T&(N_c)_T\\V_T&V_p&V_{H'}&V_{\mu_c}\\M'_T&-V_{H'}&M'_{H'}&M'_{\mu_c}\\(N_c)_T&-V_{\mu_c}&M'_{\mu_c}&(N_c)_{\mu_c}\end{pmatrix}
+\begin{pmatrix}\dd T\\\dd p\\\dd H'\\\dd\mu_c\end{pmatrix}.\]
+Each subscript fixes the other three controls and host inventory. The diagonal entries are thermal, mechanical, magnetic and uptake responses; six off-diagonal pairs describe cross responses. Actual symmetries or coupling constraints may reduce their number.
+\section{Q2. Stress and size effects in Ti--Mo (6 marks)}
+At constant $V,N$ and fixed composition let $X=V\epsilon$ be the generalized strain coordinate, $\sigma$ the applied scalar stress. From $\dd U=T\dd S+\sigma\dd X$, transform $\Psi=U-TS-\sigma X$ so $\dd\Psi=-S\dd T-X\dd\sigma$. Equal free energies of HCP and BCC at a reversible transition give
+\[\dd(\Psi_B-\Psi_H)=-\Delta S\dd T-\Delta X\dd\sigma=0,\qquad\boxed{\frac{\dd T_c}{\dd\sigma}=-\frac{\Delta X}{\Delta S}=-\frac{V\Delta\epsilon}{\Delta S}}.\]
+Differences are BCC minus HCP, total quantities on the same amount basis. The sign requires the actual transformation strain and entropy; applied tensile stress stabilizes the greater strain phase, so its free-energy curve shifts down. This follows the question's effective equilibrium treatment of martensite, not a kinetic prediction.
+
+For a small particle, include $G_j=N g_j^{bulk}+\Gamma_j A_j$ (neglect edges, coherency, surface stress corrections). In molar form $g_j^{eff}=g_j^{bulk}+\Gamma_j A_j/N$. With same geometry $A/V=3/r$ for a sphere and $V/N=v$, the difference is $\Delta g^{eff}=\Delta g^{bulk}+3\Delta(\Gamma v)/r$. Near $T_c^\infty$, $\Delta g^{bulk}\simeq-\Delta s(T-T_c^\infty)$, hence
+\[\boxed{T_c(r)-T_c^\infty\simeq\frac{3\Delta(\Gamma v)}{r\Delta s}}.\]
+The smaller the radius, the larger the relative surface contribution; phase with smaller surface cost is stabilized. Neither sign nor numerical shift follows without $\Gamma_j,v_j,\Delta s$. This is a fixed-particle-size comparison, not a Legendre transform that holds surface tension fixed.
+\section{Q3. Van der Waals Carnot cycle (7 marks)}
+For $N$ fixed, put $B=Nb$, $A_0=aN^2$; $p=NRT/(V-B)-A_0/V^2$. From $\dd F=-S\dd T-p\dd V$, $S_V=p_T$, so $U_V=TS_V-p=Tp_T-p=A_0/V^2$. Thus
+\[\dd U=C_V\dd T+A_0\dd V/V^2,\quad \delta W=-p\dd V,\quad\delta Q_{rev}=C_V\dd T+\frac{NRT}{V-B}\dd V.\]
+$C_V$ is independent of $V$ since $U_V$ is independent of $T$. Choose constant $C_V$ for explicit curves (the universal efficiency does not need this). On either isotherm $i\to j$,
+\begin{align*}
+\Delta U_{ij}&=A_0(1/V_i-1/V_j),\\
+W_{ij}&=-NRT\ln[(V_j-B)/(V_i-B)]+A_0(1/V_i-1/V_j),\\
+Q_{ij}&=NRT\ln[(V_j-B)/(V_i-B)].
+\end{align*}
+On either reversible adiabat $Q=0$, $W=\Delta U=C_V(T_j-T_i)+A_0(1/V_i-1/V_j)$. Since $0=C_V\dd T/T+NR\dd V/(V-B)$, $T(V-B)^{NR/C_V}$ is constant. Label A--B hot expansion, B--C adiabatic expansion, C--D cold compression, D--A adiabatic compression. Isentropes imply $r=(V_B-B)/(V_A-B)=(V_C-B)/(V_D-B)$. Hence
+\[Q_H=NRT_H\ln r,\quad Q_L=-NRT_L\ln r,\quad W_{cycle}=-NR(T_H-T_L)\ln r.\]
+The $A_0$ terms telescope to zero, as do the two thermal internal-energy changes. $W_{out}=-W_{cycle}$, so $\boxed{\eta=1-T_L/T_H}$. Adiabats are locally steeper than isotherms since $(\partial p/\partial V)_S=(\partial p/\partial V)_T-Tp_T^2/C_V$; use stable single-phase branches. The entropy gained on A--B equals that lost on C--D.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figures/vdw25.pdf}\caption{Consistent scaled van der Waals Carnot cycle ($NR=1,B=A_0=0.2,C_V=1.5,T_H=3,T_L=2$). Four identical state labels in the pressure and entropy plots.}\end{figure}
+\section{Q4. Spontaneity and reversibility (6 marks)}
+(a) Ideal-gas throttle: steady adiabatic no shaft work gives $h_2=h_1$, $T_2=T_1$; $\Delta s=-R\ln(p_2/p_1)>0$ for pressure drop. Spontaneous down pressure gradient, irreversible. (b) At constant $T$ alone a magnetic transition needs additional mechanical and field constraints; at fixed $T,p,H'$ compare $g_H=g-H'm'$. Para $\to$ ferro is spontaneous when $\Delta g_H<0$, reversible in the coexistence limit $\Delta g_H=0$ (latent heat exchanged at same temperature). (c) At fixed pressure alone use entropy/enthalpy balance with heat and magnetic constraints specified; no universal answer. At fixed $T$ and suitable field the same free-energy comparison applies. (d) Continuous transition has continuous first derivatives of appropriate free energy, but reversibility requires equilibrium quasistatic path and no dissipation, not merely continuity. A spontaneous finite departure from equilibrium generates entropy. (e) Isochoric adiabatic closed reacting system with no other work: $\Delta U=Q=W=0$; endothermic at a reference temperature can consume sensible internal energy and cool; it can be spontaneous if $\Delta S>0$. Actual $Q=0$, not positive as the prompt's shorthand suggests. At equilibrium affinity zero reversible limit. (f) Charging an ordinary galvanic secondary cell opposes its spontaneous discharge; at fixed $T,p$ reversible charge requires external electrical work $W_{on,el}=\Delta G$ for charging; practical overpotential and resistance give greater input and entropy production. At exactly matched emf, infinitesimal charging can be reversible; charging is not spontaneous without an energy source.

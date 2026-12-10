@@ -1,0 +1,124 @@
+\chapter{The Second Law and Irreversibility}\label{ch:06}
+\sources{Lectures 10--11 (1 and 3 September), corresponding transcripts; HW5 Q1, Q3--6. See also HW4 Q6 and the 2023 M2 Q1/Q3 question family.}
+\chapterintro{Energy conservation tells us how much energy is transferred. It does not tell us whether a proposed transfer is possible. The second law supplies the missing direction.}
+\section{Kelvin--Planck statement}\label{sec:6-1}\index{Kelvin--Planck statement}
+Consider an electric geyser. Electrical work supplied to a resistor is converted to internal energy and ultimately transferred as heat to water. No law of energy conservation would forbid the reverse conversion, but experience shows that a cyclic machine cannot extract heat from a single reservoir and convert it entirely to work. This asymmetry motivates the second law (L10, pp. 2--9).
+
+A thermal reservoir is idealized as a body whose temperature is unchanged by the finite heat transfer under consideration. A heat engine is a working substance undergoing a cycle. Let $Q_H>0$ and $Q_L>0$ denote the \emph{magnitudes} of heat absorbed from the hot reservoir and rejected to the cold reservoir, respectively. Define $W_{\rm out}>0$ as the useful work delivered. Our work-on-system sign convention then gives $W=-W_{\rm out}$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth, node distance=8mm]
+\node[draw=Accent,fill=Wash,minimum width=3.3cm,minimum height=.75cm] (h) {Hot reservoir $T_H$};
+\node[draw=Accent,rounded corners,minimum width=2.8cm,minimum height=.85cm,below=of h] (e) {Heat engine};
+\node[draw=Accent,fill=Wash,minimum width=3.3cm,minimum height=.75cm,below=of e] (l) {Cold reservoir $T_L$};
+\draw[->,thick] (h)--node[right]{$Q_H$}(e);\draw[->,thick] (e)--node[right]{$Q_L$}(l);\draw[->,thick] (e.east)--++(2.4,0) node[right]{$W_{\rm out}$};
+\end{tikzpicture}\caption{Energy transfers in a cyclic heat engine. Arrows indicate physical directions; labels denote positive magnitudes.}\end{figure}
+Since internal energy is a state function, $\Delta U_{\rm cycle}=0$. Consequently
+\begin{align}0&=Q_H-Q_L-W_{\rm out},\\ W_{\rm out}&=Q_H-Q_L,\qquad \eta=\frac{W_{\rm out}}{Q_H}=1-\frac{Q_L}{Q_H}.\end{align}
+The first law alone allows $Q_L=0$. The Kelvin--Planck statement excludes this possibility for a cyclic device whose sole effect is the extraction of heat from one reservoir and conversion of that heat into work.
+\begin{pitfall}{The word cyclic matters}
+An ideal gas undergoing a single reversible isothermal expansion can convert all absorbed heat to work ($\Delta U=0$). This does not violate Kelvin--Planck: the gas has changed volume and entropy. Restoring its initial state requires additional transfers.
+\end{pitfall}
+\section{Clausius statement}\label{sec:6-2}\index{Clausius statement}
+A refrigerator removes heat $Q_L$ from a cold reservoir, consumes work $W_{\rm in}$, and rejects $Q_H=Q_L+W_{\rm in}$ to a hot reservoir. The Clausius statement forbids a cyclic device whose sole effect is transferring heat from a colder to a hotter body. Such transfer is possible with an accompanying expenditure of work.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,node distance=8mm]
+\node[draw=Accent,fill=Wash,minimum width=3.3cm,minimum height=.75cm] (h) {Hot reservoir $T_H$};
+\node[draw=Accent,rounded corners,minimum width=2.8cm,minimum height=.85cm,below=of h] (e) {Refrigerator};
+\node[draw=Accent,fill=Wash,minimum width=3.3cm,minimum height=.75cm,below=of e] (l) {Cold reservoir $T_L$};
+\draw[->,thick] (e)--node[right]{$Q_H$}(h);\draw[->,thick] (l)--node[right]{$Q_L$}(e);\draw[<-,thick] (e.east)--++(2.4,0) node[right]{$W_{\rm in}$};
+\end{tikzpicture}\caption{Refrigeration cycle. The heat delivered at the hot side exceeds the heat removed at the cold side.}\end{figure}
+The lecture distinguishes the engine efficiency from refrigeration performance. For clarity, the usual coefficient of performance (supplementary terminology) is $\mathrm{COP}_R=Q_L/W_{\rm in}$; it can exceed unity because it measures heat transported, not the fraction of input energy converted to work.
+\section{Equivalence of second-law formulations}\label{sec:6-3}\index{Equivalence of second-law formulations}
+The statements are equivalent because a hypothetical violation of either would permit a violation of the other. The following coupled-machine argument makes the cancellation explicit.
+\Needspace{4\baselineskip}
+\begin{derivation}{Violation of Clausius implies violation of Kelvin--Planck}
+Suppose a work-free refrigerator transfers $Q_L$ from cold to hot. Run a conventional engine absorbing $Q_H$ and rejecting exactly $Q_L$. Its output is $Q_H-Q_L$. The cold reservoir has no net change; the hot reservoir loses $Q_H-Q_L$. The combined cyclic machine converts heat from a single reservoir entirely into work. Thus Kelvin--Planck is violated.
+\end{derivation}
+\Needspace{4\baselineskip}
+\begin{derivation}{Violation of Kelvin--Planck implies violation of Clausius}
+Suppose an engine extracts $W$ from the hot reservoir and converts it entirely into work. Use that work to run an ordinary refrigerator which absorbs $Q_L$ and rejects $Q_L+W$. Work cancels. The hot reservoir gains $(Q_L+W)-W=Q_L$; the cold reservoir loses $Q_L$. The sole net effect is heat transfer from cold to hot, violating Clausius.
+\end{derivation}
+These are logical proofs using hypothetical devices, not proposals for constructing them. The first law is obeyed in both thought experiments; the second law rules out the hypothetical component.
+\section{Reversible and irreversible processes}\label{sec:6-4}\index{Reversible and irreversible processes}
+A reversible process can be undone so that \emph{both the system and all surroundings} return to their original states, with no other net effect. A quasistatic process proceeds through states arbitrarily close to equilibrium; this is necessary in the ordinary reversible thermodynamic idealization, but slow motion alone cannot remove friction or electrical resistance.
+
+The lecture groups sources of irreversibility into mechanical, thermal and chemical categories. Mechanical examples include friction, viscous flow, throttling, free expansion, plastic deformation and the conversion of work into heat. Thermal irreversibility arises from heat transfer across a finite temperature difference; chemical irreversibility from reaction or diffusion driven by a finite chemical-potential imbalance.
+\begin{intuition}{Why equilibrium matters}
+An infinitesimal imbalance can drive a process in either direction when its sign is reversed. A finite imbalance, by contrast, produces entropy. A piston moving slowly with dry friction is not reversible merely because its speed is small.
+\end{intuition}
+For an isolated system the entropy postulate yields $\Delta S\geq0$ after removing an internal constraint. A reversible isolated process has $\Delta S=0$. Treat the system and its surroundings together as an isolated universe:
+\begin{keyresult}{Second-law test}
+\[\Delta S_{\rm univ}=\Delta S_{\rm sys}+\Delta S_{\rm surr}\begin{cases}=0&\text{reversible idealization},\\>0&\text{irreversible allowed process},\\<0&\text{impossible as specified}.\end{cases}\]
+A nonnegative total is necessary for feasibility, not a guarantee of a particular rate or mechanism.\end{keyresult}
+At fixed endpoints and a single bath temperature $T_0$, the reversible path yields the greatest work output if all other environmental exchanges are treated consistently. Indeed, for a closed system exchanging heat with that bath, $\Delta S_{\rm univ}=\Delta S-Q/T_0$ and $W_{\rm out}=Q-\Delta U$. Thus $W_{\rm out}=T_0\Delta S-\Delta U-T_0\Delta S_{\rm univ}$. This identity explains why irreversibility costs useful work under these constraints.
+\section{Entropy changes of system and reservoirs}\label{sec:6-5}\index{Entropy changes of system and reservoirs}
+Entropy is a property of equilibrium states. A reservoir at fixed $T_r$ receiving heat $Q_r$ changes entropy by $Q_r/T_r$. If $Q$ denotes heat into the system, the corresponding reservoir change is $-Q/T_r$.
+\Needspace{4\baselineskip}
+\begin{derivation}{Heat transfer across a finite temperature difference}
+Transfer an amount $q>0$ from a hot reservoir $T_H$ to a cold reservoir $T_L<T_H$, with no other effects. Then
+\[\Delta S_H=-\frac{q}{T_H},\quad \Delta S_L=\frac{q}{T_L},\quad \Delta S_{\rm univ}=q\left(\frac1{T_L}-\frac1{T_H}\right)>0.\]
+The reverse transfer without compensating effects would give a negative total. In the reversible limit the temperature difference tends to zero.\end{derivation}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Water heated by one reservoir (HW5 Q6)}
+One kilogram of water warms from $273$ to $373\,\mathrm K$ in contact with a bath at $373\,\mathrm K$. Use the supplied constant specific heat $c_p=4182\,\mathrm{J\,kg^{-1}K^{-1}}$ and neglect phase changes (the problem treats the water as remaining liquid).
+\begin{align*}C_p&=mc_p=4182\,\mathrm{J/K},\\ Q&=C_p(T_f-T_i)=418200\,\mathrm J,\\ \Delta S_{\rm water}&=\int_{273}^{373}\frac{C_p}{T}\dd T=4182\ln\frac{373}{273}=1305.23\,\mathrm{J/K},\\ \Delta S_{\rm bath}&=-\frac{418200}{373}=-1121.18\,\mathrm{J/K},\\ \Delta S_{\rm univ}&=184.05\,\mathrm{J/K}>0.\end{align*}
+To heat reversibly, use a sequence of reservoirs at temperatures infinitesimally above the water temperature. Their combined entropy change tends to $-\int C_p\dd T/T$, exactly cancelling the water's change. The water's entropy change is the same for the two paths; the surroundings' changes differ.
+\end{workedexample}
+\section{Equivalent reversible paths}\label{sec:6-6}\index{Equivalent reversible paths}
+For endpoints $I$ and $F$ of an irreversible process,
+\[\Delta S_{\rm sys}=S_F-S_I=\int_{I}^{F}\frac{\Qrev}{T}.\]
+The integral is over a chosen reversible path, not the actual irreversible path. Heat and work on the invented path need not equal those on the actual path. In an ideal gas with fixed $N$ and constant heat capacities, combine a reversible isochoric heating leg and a reversible isothermal volume change:
+\begin{align}\Delta S&=C_V\ln(T_f/T_i)+NR\ln(V_f/V_i)\\&=C_p\ln(T_f/T_i)-NR\ln(p_f/p_i).\end{align}
+The second form uses $pV=NRT$ and $C_p-C_V=NR$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[mtaxis] (0,0)--(6,0) node[right]{$V$};\draw[mtaxis] (0,0)--(0,3.2) node[above]{$T$};
+\coordinate (i) at (1,1);\coordinate (a) at (1,2.5);\coordinate (f) at (5,2.5);
+\draw[mtcurve,->] (i)--(a);\draw[mtcurve,->] (a)--(f);\draw[mtaux,->] (i) to[out=10,in=220] (f);
+\node[mtpoint,label=left:$I$] at (i) {};\node[mtpoint,label=left:$A$] at (a) {};\node[mtpoint,label=right:$F$] at (f) {};
+\node[above] at (3,2.5) {Reversible isotherm};\node[rotate=90,above] at (.7,1.8) {Isochore};\node[below right,text=Muted] at (2.6,1.45) {Actual path (schematic)};
+\end{tikzpicture}\caption{Two reversible legs connecting the same equilibrium endpoints. A dashed path is only schematic: intermediate irreversible states may not have a uniform temperature.}\end{figure}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Adiabatic expansion against fixed external pressure}
+A monatomic ideal gas ($N=1\,\mathrm{mol}$) starts at $300\,\mathrm K$ and expands against $p_{\rm ext}=p_i/2$ until mechanical equilibrium. Assume no other work or heat. Use $C_V=3R/2$ and $p_f=p_{\rm ext}$. The first law gives
+\begin{align*}C_V(T_f-T_i)&=-p_f(V_f-V_i)=-RT_f+\tfrac12RT_i,\\ (C_V+R)T_f&=(C_V+R/2)T_i,\\ T_f&=\tfrac{2}{2.5}(300)=240\,\mathrm K,\\ V_f/V_i&=(T_f/T_i)(p_i/p_f)=1.6.
+\end{align*}
+Thus $\Delta S=(3R/2)\ln(0.8)+R\ln(1.6)\simeq1.12\,\mathrm{J/K}>0$. There is no heat exchange, so the ideal mechanical work receiver has no entropy change. Cooling is compatible with increasing entropy: volume expansion contributes positively.
+\end{workedexample}
+\section{Free expansion and dissipative heating}\label{sec:6-7}\index{Free expansion and dissipative heating}
+In free expansion, a gas initially occupies part of an insulated rigid enclosure; removing a partition lets it fill the vacuum. Taking the gas as the system, $Q=0$ and $W=0$ (no boundary resistance). Hence $\Delta U=0$. For an ideal gas $U=U(T,N)$, so $T_f=T_i$. For a real gas that conclusion need not hold (Chapter 9).
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[thick] (0,0) rectangle (4,1.6);\fill[Wash] (.05,.05) rectangle (1.95,1.55);\draw[thick] (2,0)--(2,1.6);\node at (1,.8) {Gas};\node at (3,.8) {Vacuum};\draw[->,thick] (4.2,.8)--(5.2,.8);\draw[thick] (5.4,0) rectangle (9.4,1.6);\fill[Wash] (5.45,.05) rectangle (9.35,1.55);\node at (7.4,.8) {Gas};\node[below] at (2,0) {$V_i$ occupied};\node[below] at (7.4,0) {$V_f$ occupied};
+\end{tikzpicture}\caption{Joule free expansion into vacuum in an insulated enclosure.}\end{figure}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Ideal-gas free expansion}
+For $N=1$ mol and $V_f=2V_i$, a reversible isothermal path gives
+\[\Delta S_{\rm gas}=\int_{V_i}^{2V_i}\frac{p\dd V}{T}=R\ln2=5.76\,\mathrm{J/K}.\]
+The actual heat transfer is zero, not $TR\ln2$. The surroundings' entropy change is zero, so the entropy generated is $R\ln2$. The expansion is irreversible even though both $U$ and $T$ are unchanged.\end{workedexample}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Electrical resistor (HW5 Q4)}
+A $10\,\mathrm g$ resistor of resistance $25\,\Omega$ carries $10\,\mathrm A$ for $1\,\mathrm s$. The electrical energy supplied is $W_{\rm elec}=I^2Rt=2500\,\mathrm J$. Its supplied specific heat is $836\,\mathrm{J\,kg^{-1}K^{-1}}$, giving $C=8.36\,\mathrm{J/K}$.
+
+\textbf{Isothermal at 300 K:} the resistor remains in the same thermodynamic state, hence $\Delta U=\Delta S_{\rm resistor}=0$. It rejects $2500\,\mathrm J$ to the bath, which gains $2500/300=8.33\,\mathrm{J/K}$. Ideal work supply transfers no entropy. Thus $\Delta S_{\rm univ}=8.33\,\mathrm{J/K}$.
+
+\textbf{Adiabatic:} $Q=0$ and $C(T_f-300)=2500$, neglecting other work and taking $C$ constant. Hence $T_f=599.04\,\mathrm K$. A hypothetical reversible heating path gives $\Delta S_{\rm resistor}=8.36\ln(599.04/300)=5.78\,\mathrm{J/K}$. With no heat exchange, this is also the universe change. The numerical temperature assumes no change of properties or phase.\end{workedexample}
+The electrical work is not itself heat at the system boundary. Dissipation increases entropy internally. The lecture's dissipative-heat language can be understood as an accounting of degraded work; it must not be added again to the actual boundary heat in the first law.
+\section{Feasibility checklist}\label{sec:6-8}\index{Feasibility checklist}
+\begin{recipe}{Assessing a proposed process}
+\begin{enumerate}
+\item Identify system, actual reservoirs, constraints, and whether the device returns to its initial state.
+\item Write the first-law energy balance with signed heat and work. For a cycle set $\Delta U=0$.
+\item Compute the system's entropy change from endpoints; for a cycle it is zero. Compute each reservoir change from its actual heat exchange.
+\item Add all entropy changes. A negative total rules out the proposal; zero describes the reversible limit if the specified process is otherwise admissible.
+\end{enumerate}\end{recipe}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Claimed heat engine (HW5 Q1)}
+The claimed inputs are $100000\,\mathrm{Btu}$ at $400\,\mathrm K$, $40000\,\mathrm{Btu}$ rejected at $200\,\mathrm K$, and $16\,\mathrm{kWh}$ output. The supplied conversion is $1\,\mathrm{kWh}=3412.14\,\mathrm{Btu}$. The reported work equals $54594.24\,\mathrm{Btu}$, but the energy balance requires $60000\,\mathrm{Btu}$. Moreover the reservoir entropy change is $-100000/400+40000/200=-50\,\mathrm{Btu/K}$. The proposal fails both laws as a two-reservoir cyclic engine, independently of the numerical work discrepancy.\end{workedexample}
+A discharging battery powering a motor (HW5 Q3) is not a cyclic heat engine simply because its temperature stays constant: its chemical state changes. Likewise the regeneration of fossil-fuel precursors from carbon dioxide (HW5 Q5) is not the exact reverse of combustion in the thermodynamic sense; photosynthesis uses energy from the environment, and restoring chemical species alone does not restore the universe.
+\Needspace{4\baselineskip}
+\begin{checkpoint}{Chapter 6}
+\begin{enumerate}\item Can $\Delta S_{\rm sys}=0$ occur during an irreversible process? Give an example.\item In adiabatic free expansion of an ideal gas, why is $\Delta S>0$ although $Q=0$?\item A cyclic engine satisfies the first law but makes $\Delta S_{\rm univ}<0$. Is it feasible?\end{enumerate}\end{checkpoint}
+\Needspace{4\baselineskip}
+\begin{recap}{What to retain}
+The first law determines energy accounting; the second law restricts direction. For entropy, compute the system change on any reversible path and the surroundings change using actual transfers. Adiabatic is not synonymous with isentropic.\end{recap}

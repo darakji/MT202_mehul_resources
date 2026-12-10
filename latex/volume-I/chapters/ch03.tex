@@ -1,0 +1,144 @@
+\chapter{Extensivity, Euler and Gibbs--Duhem Relations}\label{ch:03}
+\chapterintro{Extensivity links thermodynamic quantities that appear independent. Chemical reactions reveal how the same variational framework applies when amounts change together.}
+\sources{Lecture 6, pp. 2--17; L6 transcript. HW1 Q2, Q10; 2021 M1 Q1. The mixed-derivative argument on L6 pp. 11--12 is introduced here and generalized in Chapter 9.}
+\section{Chemical reaction extent}\label{sec:3-1}\index{Chemical reaction extent}
+In the preceding chapter, matter could move across a wall without changing its identity. Chemical reactions are different: amounts of individual species change but the changes are tied together by stoichiometry. Consider water formation as in Lecture 6,
+\[2\mathrm{H_2}+\mathrm{O_2}\rightleftharpoons 2\mathrm{H_2O}.\]
+For one mole of reaction progress, two moles of hydrogen and one mole of oxygen are consumed, and two moles of water are produced. Define the reaction extent $\xi$ (in moles) and signed stoichiometric coefficients $\nu_i$ (negative for reactants, positive for products). Then
+\begin{equation}\label{eq:extent}
+N_i=N_{i,0}+\nu_i\xi,\qquad \dd N_i=\nu_i\dd\xi.
+\end{equation}
+For water formation, $\nu_{\mathrm{H_2}}=-2$, $\nu_{\mathrm{O_2}}=-1$ and $\nu_{\mathrm{H_2O}}=2$. A single extent suffices for one independent reaction; more independent reactions require more extents. These are internal coordinates constrained by material conservation. Each $N_i$ must remain nonnegative, so the initial amounts determine the allowed interval of $\xi$.
+\begin{workedexample}{Stoichiometry and composition (HW1 Q2)}
+Mix 100 g aqueous HCl with initial HCl mole fraction 0.1 and 200 g aqueous NaOH with initial NaOH mole fraction 0.25. Using $M_{\rm HCl}=36.46$, $M_{\rm NaOH}=40.00$ and $M_{\rm H_2O}=18.015$ g/mol, the total formal mole numbers of the solutions are
+\begin{align*}
+N_1&=\frac{100}{0.1(36.46)+0.9(18.015)}=5.0354\,\mathrm{mol},\\
+N_2&=\frac{200}{0.25(40)+0.75(18.015)}=8.5066\,\mathrm{mol}.
+\end{align*}
+Hence $N_{\rm HCl,0}=0.5035$, $N_{\rm NaOH,0}=2.1266$ and $N_{\rm H_2O,0}=0.9N_1+0.75N_2=10.9118\,\mathrm{mol}$.
+
+The reaction is $\mathrm{HCl+NaOH\to NaCl+H_2O}$. HCl limits the extent: $\xi_f=0.5035\,\mathrm{mol}$. Final amounts are
+\[N_{\rm HCl}=0,\quad N_{\rm NaOH}=1.6231,\quad N_{\rm NaCl}=0.5035,\quad N_{\rm H_2O}=11.4153\quad\mathrm{mol}.\]
+The total remains $N_1+N_2\simeq 13.5419\,\mathrm{mol}$ since $\sum_i\nu_i=0$. Thus the mole fractions of NaOH, NaCl and water are approximately $0.1199$, $0.0372$ and $0.8430$, respectively. These are formal component fractions, consistent with the problem; an ionic-species calculation would use a different basis.
+\end{workedexample}
+\section{Reaction equilibrium}\label{sec:3-2}\index{Reaction equilibrium}
+For a rigid isolated reacting system, fixed $U,V$ implies, by the entropy representation,
+\begin{align}
+\dd S&=-\frac1T\sum_i\mu_i\dd N_i\\
+&=-\frac1T\left(\sum_i\nu_i\mu_i\right)\dd\xi.
+\end{align}
+At an interior maximum of entropy, $\dd S=0$ for arbitrary infinitesimal $\dd\xi$. With finite positive $T$,
+\begin{equation}\label{eq:chemreaction}
+\boxed{\sum_i\nu_i\mu_i=0.}
+\end{equation}
+For the water reaction this becomes $2\mu_{\mathrm{H_2O}}=2\mu_{\mathrm{H_2}}+\mu_{\mathrm{O_2}}$. In general, the weighted sum of chemical potentials of the reactants equals that of the products. It is not necessary for every individual species to have the same chemical potential. At fixed $T,p$, the same reaction condition is obtained from Gibbs-energy minimization (Chapter 8). The reaction Gibbs energy is $\Delta_rG=\sum_i\nu_i\mu_i$, in joules per mole of reaction. A negative value favours forward progress, and a positive value favours reverse progress, if those changes are admissible.
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1.1cm,y=.95cm]
+\draw[mtaxis] (0,0)--(8.2,0) node[right] {$\xi$};\draw[mtaxis] (0,0)--(0,3.6) node[above] {$S$};
+\draw[mtcurve,domain=.8:7.7,samples=80] plot (\x,{3.25-.18*(\x-4.1)^2});
+\node[mtpoint] at (4.1,3.25){};\draw[mtaux] (4.1,0) node[below] {$\xi_{\rm eq}$}--(4.1,3.25);
+\draw[Ink,thick,->] (1.15,1.2)--(2.6,2.5);\draw[Ink,thick,->] (7.25,1.3)--(5.65,2.5);
+\node[align=center] at (2.0,3.25) {$\Delta_rG<0$};\node[align=center] at (6.2,3.25) {$\Delta_rG>0$};
+\end{tikzpicture}\caption{Schematic reaction entropy at fixed total energy and volume. At positive temperature, the sign of $\sum_i\nu_i\mu_i$ determines the sign of the entropy slope, so allowed motion is toward the maximum.}\label{fig:reactionentropy}
+\end{figure}
+\begin{pitfall}{A completed reaction is not always an interior equilibrium}
+A stoichiometric exercise may prescribe complete conversion of the limiting reactant. That means the extent reaches a boundary of its allowed interval. The interior stationarity condition $\Delta_rG=0$ is not automatically required at that boundary. A true equilibrium calculation needs chemical potentials as functions of composition and the allowed direction of variation.
+\end{pitfall}
+\section{First-order homogeneity and Euler theorem}\label{sec:3-3}\index{First-order homogeneity and Euler theorem}
+Internal energy is extensive for an ordinary macroscopic additive system. Consider a single component with $U=U(S,V,N)$. If we duplicate the system without changing its intensive state, each argument and $U$ increase by the same factor $\lambda$:
+\begin{equation}\label{eq:homogU}
+U(\lambda S,\lambda V,\lambda N)=\lambda U(S,V,N),\qquad \lambda>0.
+\end{equation}
+Differentiate both sides with respect to $\lambda$, holding the unscaled $S,V,N$ constant. The chain rule gives
+\begin{align*}
+\left.\frac{\partial U}{\partial(\lambda S)}\right|_{\lambda V,\lambda N} S
++\left.\frac{\partial U}{\partial(\lambda V)}\right|_{\lambda S,\lambda N} V
++\left.\frac{\partial U}{\partial(\lambda N)}\right|_{\lambda S,\lambda V} N&=U(S,V,N).
+\end{align*}
+Set $\lambda=1$. Since the derivative coefficients are the conjugate variables, the result follows immediately. This is Euler's theorem for homogeneous functions of degree one, not a new independent postulate.
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[Accent,thick,fill=Wash] (0,0) rectangle (3.2,2.1);\node[align=center] at (1.6,1.1){$U,S,V,N$\\$T,p,\mu$};
+\draw[Ink,->,thick] (3.45,1.05)--(5.15,1.05) node[midway,above]{duplicate};
+\draw[Accent,thick,fill=Wash] (5.4,0) rectangle (11.8,2.1);\draw[Muted,dashed] (8.6,0)--(8.6,2.1);
+\node[align=center] at (8.6,1.1){$2U,2S,2V,2N$\\$T,p,\mu$};
+\end{tikzpicture}\caption{Scaling the extensive coordinates while keeping the intensive state unchanged. Surface interactions between the copies are neglected.}\end{figure}
+\section{Euler relation}\label{sec:3-4}\index{Euler relation}
+\begin{keyresult}{Euler equation}
+For a single-component simple compressible system, and its multicomponent generalization,
+\begin{align}\label{eq:euler1}
+U&=TS-pV+\mu N,\\
+U&=TS-pV+\sum_i\mu_iN_i.\label{eq:euler2}
+\end{align}
+Rearranging gives the entropy representation $S=U/T+pV/T-\sum_i(\mu_i/T)N_i$.
+\end{keyresult}
+An Euler equation is a statement about the value of a homogeneous state function; a fundamental differential is a statement about its infinitesimal variation. Do not confuse $U=TS-pV+\mu N$ with $\dd U=T\dd S-p\dd V+\mu\dd N$. Differentiating the Euler equation produces additional terms involving changes of the intensive quantities. Their sum must vanish, as we will see below.
+
+For additional independent extensive work coordinates $X_j$ with conjugate intensive forces $Y_j$,
+\[\dd U=T\dd S-p\dd V+\sum_i\mu_i\dd N_i+\sum_jY_j\dd X_j.\]
+If $U$ is degree-one homogeneous in all of these extensive coordinates jointly, then
+\begin{equation}
+U=TS-pV+\sum_i\mu_iN_i+\sum_jY_jX_j.
+\end{equation}
+This generalization requires actual extensivity. The area of a geometrically scaled single particle, for example, scales as volume to the power $2/3$, not linearly. A stirrer's total angle is ordinarily a path coordinate, not a stored equilibrium state variable. Do not apply Euler's theorem to arbitrary work coordinates without specifying the scaling model. In course idealizations, independent extensive surface or generalized displacement coordinates are often assumed.
+\begin{workedexample}{Li--air battery (2021 Midterm 1 Q1, course idealization)}
+The exam describes a cell that exchanges oxygen with its surroundings and electrons with an external circuit. Treat it as a macroscopic equilibrium model with independently variable $S,V,N_{\mathrm{O_2}},Z$ and a fixed background composition. The conjugate pairs are $(T,S),(-p,V),(\mu_{\mathrm{O_2}},N_{\mathrm{O_2}}),(\phi,Z)$, so there are eight listed pair coordinates and at most four independent variables before further constraints.
+\[\dd U=T\dd S-p\dd V+\mu_{\mathrm{O_2}}\dd N_{\mathrm{O_2}}+\phi\dd Z.\]
+If the model is extensive in the variables shown (and no other nonzero extensive amounts contribute to the energy), its Euler form is
+\[U=TS-pV+\mu_{\mathrm{O_2}}N_{\mathrm{O_2}}+\phi Z.\]
+More generally, fixed constituent amounts still contribute terms $\sum_j\mu_jN_j$ to the full Euler relation even when $\dd N_j=0$. A real operating cell can also link $Z$ and oxygen consumption by reaction stoichiometry. The exam does not specify those constraints, so the four-variable count is the upper bound in the simplified model, not a universal battery-state dimension. If volume changes are neglected, drop the independent volume pair from the reduced differential and count accordingly.
+\end{workedexample}
+\section{Gibbs--Duhem relation}\label{sec:3-5}\index{Gibbs--Duhem relation}
+Differentiate the Euler equation for the simple single-component system:
+\begin{align*}
+\dd U&=T\dd S+S\dd T-p\dd V-V\dd p+\mu\dd N+N\dd\mu.
+\end{align*}
+Subtract the fundamental differential $\dd U=T\dd S-p\dd V+\mu\dd N$. The common terms cancel, leaving
+\begin{equation}\label{eq:GD}
+\boxed{S\dd T-V\dd p+N\dd\mu=0.}
+\end{equation}
+Divide by $N$ to get
+\begin{equation}\label{eq:mudiff}
+\dd\mu=-s\dd T+v\dd p.
+\end{equation}
+For multicomponent systems,
+\begin{equation}\label{eq:GDmulti}
+S\dd T-V\dd p+\sum_iN_i\dd\mu_i=0.
+\end{equation}
+If independent extensive generalized work coordinates are present, the corresponding terms $\sum_j X_j\dd Y_j$ appear. This relation links variations in the intensive coordinates; it does not say that $S$ or $V$ must vanish when $T,p$ are fixed. At fixed temperature and pressure a binary solution obeys
+\[x_A\dd\mu_A+x_B\dd\mu_B=0.\]
+Thus if one chemical potential changes with composition, the other must change in a related way. This becomes central to solution thermodynamics.
+\begin{workedexample}{Chemical potential change at constant temperature}
+For a pure ideal gas with molar volume $v=RT/p$, the Gibbs--Duhem equation at constant $T$ becomes $\dd\mu=(RT/p)\dd p$. Integrating from $p_0$ to $p$ at the same temperature,
+\[\mu(T,p)-\mu(T,p_0)=RT\ln(p/p_0).\]
+This result requires the ideal-gas EOS and isothermal path. The ratio in the logarithm is dimensionless. The integration constant $\mu(T,p_0)$ is not determined by the thermal EOS alone.
+\end{workedexample}
+\section{Independence of intensive variables}\label{sec:3-6}\index{Independence of intensive variables}
+For a pure simple system, $T,p,\mu$ are related by Eq.~\eqref{eq:GD}; only two independent intensive variables are needed in a single-phase region. The amount $N$ supplies the independent overall scale. This reconciles the three independent state coordinates in Chapter 2 with the two independent intensive variables here. In terms of molar coordinates, $U=N u(s,v)$; differentiating explicitly shows $T=u_s$ and $p=-u_v$, both functions of molar quantities only. Therefore
+\[T(\lambda S,\lambda V,\lambda N)=T(S,V,N),\]
+and similarly for $p$ and $\mu$. The conjugate intensive quantities are degree-zero homogeneous.
+
+Two consistent equations of state together with appropriate reference constants can recover the thermodynamics of a simple pure system. The Gibbs--Duhem relation constrains the third intensive variable; it does not make every arbitrary combination of two EOS thermodynamically consistent. Mixed derivatives must also agree.
+\begin{derivation}{First Maxwell relation (L6 pp. 11--12)}
+At fixed composition and amount, $\dd U=T\dd S-p\dd V$. Because $U$ is an exact differential in $S,V$,
+\[\frac{\partial^2U}{\partial V\partial S}=\frac{\partial^2U}{\partial S\partial V}\quad\Longrightarrow\quad
+\boxed{\pd{T}{V}{S,N}=-\pd{p}{S}{V,N}.}\]
+At fixed $V$, $\dd S=\delta Q_{\rm rev}/T$. Thus the pressure response to an entropy change is related to the temperature response under an isentropic volume change. The equality connects derivatives that may be very different in experimental accessibility. Chapter 9 develops the analogous identities for other potentials.
+\end{derivation}
+\section{Introductory ideal and real equations of state}\label{sec:3-7}\index{Introductory ideal and real equations of state}
+The ideal-gas thermal EOS is
+\[pV=NRT,\qquad pv=RT,\qquad R=8.314\,\mathrm{J\,mol^{-1}K^{-1}}.\]
+At low density and sufficiently high temperature many gases approach this model. The van der Waals EOS is
+\[p=\frac{RT}{v-b}-\frac{a}{v^2},\]
+Here $b$ represents excluded volume and $a>0$ represents attraction. At large $v$ both corrections become small and ideal behaviour is recovered. An empirical virial expansion in pressure is
+\[pv=RT[1+B(T)p+C(T)p^2+\cdots],\]
+The coefficients carry the requisite inverse pressure units; density-based expansions have different coefficients.
+
+A hydrostatic system exerts isotropic pressure without relevant shear, electric, magnetic or surface-work coordinates. The next chapter develops measurable derivatives of its EOS.
+\begin{recap}{Chapter 3}
+Stoichiometry makes all species variations depend on the reaction extent. Equilibrium requires $\sum_i\nu_i\mu_i=0$ for an interior unconstrained reaction. Extensivity yields $U=TS-pV+\sum_i\mu_iN_i$; differentiation and subtraction give Gibbs--Duhem. Intensive coordinates are constrained even when system size remains free.
+\end{recap}
+\begin{checkpoint}{Test your understanding}
+\begin{enumerate}\item Why do the intensive coordinates remain unchanged when identical bulk systems are combined?\item How many independent intensive coordinates does a pure homogeneous simple compressible system have?\item For $A+2B\rightleftharpoons C$, write the allowed amount changes and interior equilibrium condition.\end{enumerate}
+\end{checkpoint}
+\sources{Further practice: HW1 Q10; HW3 Q1; 2022 M1 Q3; 2024 M1 Q5 (generalized work and Euler forms).}

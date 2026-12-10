@@ -1,0 +1,23 @@
+\chapter{2023 Midterm 3}
+\sources{2023.pdf, pp. 6--7. Maximum 20 marks. Volume I, Chapters 14--17.}
+\section{Q1. Impurity shift of polymorphic pressure (6 marks)}
+Interpret the corrected text as B insoluble in BCC. At 500 K, $p_0=10$ atm, $\mu_A^{0,F}=\mu_A^{0,B}$. At new pressure $p$, ideal FCC gives
+\[\mu_A^{F}=\mu_A^{0,F}(p_0)+v_F(p-p_0)+RT\ln(1-x_B),\quad \mu_A^B=\mu_A^{0,B}(p_0)+v_B(p-p_0).\]
+Equating gives $(v_F-v_B)(p-p_0)=-RT\ln(1-x_B)$. If $M$ is the molar mass in g/mol, $v_F=M/5$ and $v_B=M/10$ in cm$^3$/mol; $\Delta v=M\times10^{-7}$ m$^3$/mol. Thus
+\[\boxed{p=p_0+\frac{8.314(500)(-\ln0.9)}{M\,10^{-7}}=p_0+\frac{4.380\times10^9}{M}\ \mathrm{Pa}}.\]
+Pressure rises because the added solute stabilizes lower-density FCC. The molar mass is absent, so a numerical pressure in Pa cannot be uniquely found. At fixed $p>p_0$ BCC (pure A) and FCC solution coexist from $x_B=0$ to the solubility boundary; further B favors FCC. Pure BCC lies on the $x=0$ line; the B-rich end is not specified.
+\begin{figure}[H]\centering\includegraphics[width=.75\linewidth]{figures/pressure23.pdf}\caption{Calculated A-rich pressure--composition boundary with normalized pressure increment. At $x_B=0.1$, ordinate $-\ln0.9=0.10536$.}\end{figure}
+\section{Q2. Ideal liquid--solid coexistence (5 marks)}
+At constant $T,p$, $\mu_i^s=\mu_i^L$. With $\Delta g_{m,i}=\Delta h_{m,i}(1-T/T_{m,i})$ and ideal solutions,
+\[\ln(x_i^s/x_i^L)=\frac{\Delta h_{m,i}}{R}(1/T-1/T_{m,i}).\]
+At $700$ K the factors $r_A=e^{-1}=0.367879$, $r_B=e^1=2.718282$ follow from the supplied data: enthalpies $34918.8$ and $46558.4$ J/mol, and melting temperatures 600 and 800 K. Then $x_A^s=r_A x_A^L$ and $1-x_A^s=r_B(1-x_A^L)$. Subtract to find
+\[\boxed{x_A^L=(1-r_B)/(r_A-r_B)=0.731059,\quad x_A^s=0.268941}.\]
+A (lower melting component) partitions into the liquid.
+\section{Q3. Adiabatic, isobaric mixing (4 marks)}
+With no non-pressure work, the isolated-thermal composite at fixed pressure conserves enthalpy, not temperature. The criterion is $\Delta S(H,p,N)>0$ between actual endpoints. The printed (a,b) use $\Delta g^{mix}$, with a handwritten correction suggesting $\Delta h^{mix}$: at fixed $T,p$, negative $\Delta g^{mix}$ favors mixing compared with pure separated endpoints, positive disfavors; neither alone at a common reference $T$ decides a process with changing $T$. If the intended signs are enthalpy, positive mixing enthalpy causes cooling and negative causes heating for positive $C_p$. A concrete constant-$C_p$ test: $T_f=T_i-\Delta H_{mix}(T_i)/C_p$, $\Delta S=\Delta S_{mix}(T_i)+C_p\ln(T_f/T_i)$ (assuming same $C_p$ for the mixed phase). Exothermic mixing favors entropy gain if the mixing entropy is nonnegative; endothermic mixing can be spontaneous only if mixing entropy exceeds the thermal entropy loss. For (c,d) negative or positive $\Delta v^{mix}$ alone is not a criterion at constant pressure: $p\Delta V$ is already included in $\Delta H$ and does not determine $\Delta S$. Finally a homogeneous phase must also lie on the lower convex envelope against competing mixtures.
+\section{Q4. Magnetic analogue of Nernst equation (5 marks)}
+Let $x$ be filled fraction of Li sites. At fixed $T,p,H'$, the transformed molar free energy of one Fe site (per mole of sites) is
+\[g_H(x)=g_0+(g_1-g_0)x+RT[x\ln x+(1-x)\ln(1-x)]-H'm(x),\quad m(x)=N_A\mu_B(5-x).\]
+The Li insertion chemical potential (derivative at fixed host) is $\mu_{ins}=g_1-g_0+RT\ln[x/(1-x)]+H'N_A\mu_B$. At equilibrium with pure nonmagnetic Li reference, $\mu_{ins}=\mu_{Li}^{ref}$ (or electrochemical equality with voltage term if charges are separately transferred). Hence
+\[\boxed{H'=\frac{\mu_{Li}^{ref}-(g_1-g_0)-RT\ln[x/(1-x)]}{N_A\mu_B}}.\]
+A unique correspondence exists for $0<x<1$ in the assumed aligned constant-moment ideal model. Differences relative to a reference composition cancel the standard insertion energy. $N_A\mu_B\simeq5.585$ J/(mol T), much smaller than $RT$ at room temperature; fields of hundreds of tesla would be needed for order-one log-activity changes, and exact $x=1$ yields a divergent ideal chemical potential. This toy equilibrium does not prove a practical battery: magnetic moment is field-dependent, and Li transfer needs a charge-balanced electronic path or neutral-atom transport.

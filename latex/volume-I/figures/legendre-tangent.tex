@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1.1cm,y=.85cm]
+\draw[mtaxis] (-.1,0)--(6.9,0) node[right] {$x$};
+\draw[mtaxis] (0,-.15)--(0,5.1) node[above] {$y$};
+% y=0.20(x-1)^2+1.6; at x=4, y=3.4, m=1.2, intercept=-1.4.
+% Choose y=0.13(x-1)^2+2.2 instead: at x=4, y=3.37, m=.78, intercept=.25.
+\draw[mtcurve,domain=0:5.5,samples=80] plot (\x,{.13*(\x-1)^2+2.2}) node[above right=1pt] {$y(x)$};
+\draw[Ink,line width=.9pt,domain=0:5.6] plot (\x,{.25+.78*\x}) node[below right=1pt] {$mx+\psi$};
+\draw[mtaux] (4,0) node[below] {$x_0$} -- (4,3.37);
+\node[mtpoint,label=above left:{$(x_0,y_0)$}] at (4,3.37) {};
+\node[mtpoint,label=left:{$\psi$}] at (0,.25) {};
+\draw[Muted] (4.45,3.721)--(5.15,3.721)--(5.15,4.267);
+\node[font=\footnotesize,anchor=west] at (5.2,3.9) {$m$};
+\end{tikzpicture}

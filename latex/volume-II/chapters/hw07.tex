@@ -1,0 +1,131 @@
+\chapter{Homework 7: Reactions and transitions}
+\sources{MT202\_Homework7.pdf, pp. 1--3. Volume I, Chapters 8--13. The second part of the original sheet is titled ``Clapeyron and Clausius 1.0''.}
+\section{Q1. Quenching iron in an ice--water bath}
+The sample contains $N=100/56=1.785714\,\mathrm{mol}$. The transformation enthalpy given is for $\alpha\to\gamma$, so the reverse transformation releases $900\,\mathrm{J/mol}$. At constant atmospheric pressure, enthalpy is a state function. Use the following equilibrium reference path even though the actual quench is irreversible:
+\begin{align*}
+\Delta h_1&=34(1185-1373)=-6392\,\mathrm{J/mol},\\
+\Delta h_2&=-900\,\mathrm{J/mol},\\
+\Delta h_3&=38(273-1185)=-34656\,\mathrm{J/mol}.
+\end{align*}
+Therefore
+\[\Delta H=\frac{100}{56}(-6392-900-34656)=\boxed{-74.91\,\mathrm{kJ}}.\]
+The solid releases heat to the bath; assuming only hydrostatic work, $Q_{\rm Fe}=\Delta H$.
+
+\textbf{(a) Minimum ice mass.} The bucket starts at the ice--water coexistence temperature, so there is no sensible heating of the water or ice if the final temperature is also 273 K. The released heat is absorbed as latent heat of melting:
+\begin{align*}
+Q_{\rm bath}&=-\Delta H_{\rm Fe}=74907.14\,\mathrm J,\\
+N_{\rm ice,melt}&=\frac{74907.14}{6048}=12.3854\,\mathrm{mol},\\
+m_{\rm ice,min}&=18(12.3854)=\boxed{222.94\,\mathrm g}.
+\end{align*}
+At the limiting mass, all the ice has just melted. To retain ice in equilibrium with water, use slightly more than this amount. The heat capacities of ice and water supplied in the question are unnecessary under these conditions.
+\section{Q2. Isothermal compression of an ideal gas}
+Given $N=1\,\mathrm{mol}$, $T=300\,\mathrm K$, $p_i=1\,\mathrm{atm}$ and $p_f=15\,\mathrm{atm}$. Assume mechanically reversible compression for the work calculation; the question does not explicitly specify the mechanical path.
+
+\textbf{(a) Work on the gas.} From $pV=NRT$,
+\begin{align*}
+W&=-\int_{V_i}^{V_f}\frac{NRT}{V}\dd V=-NRT\ln\frac{V_f}{V_i}\\
+&=NRT\ln\frac{p_f}{p_i}=8.314(300)\ln15=\boxed{+6.754\,\mathrm{kJ}}.
+\end{align*}
+\textbf{(b) Heat.} For an ideal gas, $U=U(T,N)$, so $\Delta U=0$. The first law gives $Q=-W=\boxed{-6.754\,\mathrm{kJ}}$: heat is removed.
+
+\textbf{(c) Enthalpy.} Since $H=U+NRT$ at fixed amount, $\boxed{\Delta H=0}$.
+
+\textbf{(d) Entropy.} Use the reversible isothermal reference path:
+\[\Delta S=N R\ln\frac{V_f}{V_i}=-8.314\ln15=\boxed{-22.51\,\mathrm{J/K}}.\]
+For irreversible compression, $W$ and $Q$ generally differ from (a) and (b), but $\Delta H,\Delta U,\Delta S$ have the same values for these endpoints. The gas being diatomic does not affect these isothermal results.
+\section{Q3. Work and internal energy of vaporization}
+Normalize to one kilogram. At 373 K and 1 atm, neglect the initial liquid volume as directed. The final specific volume is $v_g=1/0.597=1.67504\,\mathrm{m^3/kg}$. At constant pressure,
+\begin{align*}
+w_{\rm on}&=-p(v_g-v_l)\simeq-101325(1.67504)\\
+&=\boxed{-169.72\,\mathrm{kJ/kg}}.
+\end{align*}
+The work delivered to the surroundings is $169.72\,\mathrm{kJ/kg}$. The fraction of latent heat consumed by expansion work is
+\[\frac{169.72}{2261}\times100=\boxed{7.51\%}.\]
+\textbf{(a) Internal energy.} At constant pressure $\Delta h=\Delta u+p\Delta v$, and hence
+\[\Delta u=2261-169.72=\boxed{2091.28\,\mathrm{kJ/kg}}.\]
+Thus $\Delta u/\Delta h=0.9249$; most of the latent heat changes the internal energy, while the remainder supplies expansion work.
+\section{Q4. Ammonia decomposition at fixed volume}
+Use the reaction basis $2\,\mathrm{mol}$ NH$_3\to1\,\mathrm{mol}$ N$_2+3\,\mathrm{mol}$ H$_2$, or one mole of reaction extent $\xi$. The number of gas moles doubles from 2 to 4 per mole of reaction. The initial state is 1200 K and 10 atm; the first two parts assume a 1200 K reservoir maintains the temperature through the diathermal wall.
+\[p_f=p_i\frac{N_fT_f}{N_iT_i}=10\frac{4(1200)}{2(1200)}=\boxed{20\,\mathrm{atm}}.\]
+\textbf{(a) Heat at 1200 K.} The rigid vessel performs no $p\dd V$ work. Use the ideal-gas identity $H=U+NRT$ for both states. On the reaction basis,
+\begin{align*}
+\Delta_r U(1200)&=\Delta_r H(1200)-\Delta_r N RT\\
+&=87000-(4-2)(8.314)(1200)\\
+&=67046.4\,\mathrm{J/mol_{reaction}}.
+\end{align*}
+Thus $\boxed{Q=+67.0464\,\xi\,\mathrm{kJ}}$ when $\xi$ is expressed in moles. Equivalently, $33.5232\,\mathrm{kJ}$ must be supplied per mole of initial NH$_3$. Without an initial amount, a total heat in joules cannot be specified. The reaction enthalpy is taken to apply at 1200 K as implied by the question.
+
+\textbf{(b) Adiabatic rigid vessel.} $Q=W=0$, so $U_f=U_i$. Choose a reference path: fully decompose at 1200 K and then cool the products to $T_f$. The two product species have the same $c_p=33\,\mathrm{J/(mol\,K)}$, so
+\begin{align*}
+c_v^{\mathrm{N_2}}=c_v^{\mathrm{H_2}}&=33-8.314=24.686\,\mathrm{J/(mol\,K)},\\
+0&=67046.4+(1+3)(24.686)(T_f-1200),\\
+T_f&=1200-\frac{67046.4}{98.744}=\boxed{521.0\,\mathrm K}.
+\end{align*}
+For completeness, $p_f=10(4/2)(521.0/1200)=8.68\,\mathrm{atm}$. The NH$_3$ heat capacity is not needed for the chosen reference path; using another path requires the corresponding temperature correction to $\Delta_r U$. Complete decomposition is imposed by the problem; actual chemical equilibrium at the lower temperature is not established by this energy balance alone.
+\section{Q5. Irreversibility of ideal-gas throttling}
+For a steady adiabatic throttle without shaft work and with negligible changes in bulk kinetic and potential energy, the inlet and outlet molar enthalpies are equal. For an ideal gas, $h=h(T)$, so $T_f=T_i=T_0$.
+
+Use $\dd g=-s\dd T+v\dd p$ and its Maxwell relation $\pd sp T=-\pd vT p=-R/p$. At equal temperature, for $N$ moles passing through the throttle,
+\[\Delta S_{\rm gas}=-NR\int_{p_i}^{p_f}\frac{\dd p}{p}=NR\ln\frac{p_i}{p_f}.\]
+There is no heat transfer across the insulated boundary, so the steady-flow entropy generation per $N$ moles equals their entropy increase. Thus
+\[\boxed{\Delta S_{\rm universe}=NR\ln(p_i/p_f)>0\quad(p_f<p_i).}\]
+The throttle is irreversible despite the absence of a temperature change. Do not use $Q/T_0$ for the entropy change along the actual irreversible flow.
+\section{Q6. Reversible adiabatic magnetization}
+The original Curie law is $M'=C_c H/T$, with $C_c>0$. Let $H'=\mu_0H$ and $K=C_c/\mu_0$, so $M'=KH'/T$; this absorbs the field-unit conversion into the Curie constant. At fixed hydrostatic pressure (or at fixed other work coordinates, using the corresponding potential), the magnetic Gibbs differential is
+\[\dd G_m=-S\dd T+V\dd p-M'\dd H'.\]
+Equality of mixed partials at fixed $p$ gives
+\[\pd{S}{H'}{T,p}=\pd{M'}{T}{p,H'}=-\frac{KH'}{T^2}.\]
+Define $C_{p,H'}=T\pd ST{p,H'}$. Reversible adiabatic conditions imply $\dd S=0$, hence
+\begin{align*}
+0&=\frac{C_{p,H'}}T\dd T-\frac{KH'}{T^2}\dd H',\\
+\boxed{\pd T{H'}{S,p}=\frac{KH'}{T C_{p,H'}}}.
+\end{align*}
+For positive heat capacity, increasing the magnitude of an initially positive field increases $T$; reversible adiabatic demagnetization cools the sample. At zero field the initial derivative vanishes in this model. No constant-heat-capacity assumption is necessary for this local conclusion.
+\section{Q7. Pressure required to prevent lead melting}
+At coexistence, $\dd p/\dd T=\Delta h/(T\Delta v)$. Given $T_1=600\,\mathrm K$, $p_1=1\,\mathrm{atm}$, $T_2=620\,\mathrm K$, $\Delta h=4810\,\mathrm{J/mol}$ and $\Delta v=0.55\times10^{-6}\,\mathrm{m^3/mol}>0$.
+
+Assume $\Delta h,\Delta v$ are constant over the pressure and temperature interval. Integrate:
+\begin{align*}
+p_2-p_1&=\frac{\Delta h}{\Delta v}\ln\frac{T_2}{T_1}\\
+&=\frac{4810}{0.55\times10^{-6}}\ln\frac{620}{600}\\
+&=2.86762\times10^8\,\mathrm{Pa}.
+\end{align*}
+The absolute coexistence threshold is $\boxed{p_2=286.86\,\mathrm{MPa}}$ (286.76 MPa above atmosphere). To favor solid strictly at 620 K, apply pressure greater than this threshold. At equality, solid and liquid can coexist.
+
+If instead the slope is linearized at 600 K, $\Delta p\simeq[4810/(600\times0.55\times10^{-6})](20)=291.52\,\mathrm{MPa}$. The two estimates differ because the latter also holds $1/T$ constant. Both neglect pressure dependence of the supplied properties.
+\section{Q8. Can a skater melt ice through pressure alone?}
+Use the given mass-specific latent heat and volume difference, with the sign appropriate to melting: $\Delta h=3.34\times10^5\,\mathrm{J/kg}$, $\Delta v=-9.05\times10^{-5}\,\mathrm{m^3/kg}$. At atmospheric pressure use $T_m=273.15\,\mathrm K$ and the rink temperature $T_r=266.15\,\mathrm K$.
+\begin{align*}
+\Delta p_{\rm req}&=\frac{\Delta h}{\Delta v}\ln\frac{T_r}{T_m}\\
+&=\frac{3.34\times10^5}{-9.05\times10^{-5}}\ln\frac{266.15}{273.15}\\
+&=\boxed{95.81\,\mathrm{MPa}}.
+\end{align*}
+A 100 kg skater standing on $A=10^{-3}\,\mathrm{m^2}$ supplies an estimated additional pressure
+\[\Delta p_{\rm skater}=\frac{mg}{A}=\frac{100(9.81)}{10^{-3}}=0.981\,\mathrm{MPa}.\]
+The required pressure is approximately $95.81/0.981=97.7$ times larger. The corresponding melting-point depression for the skater is only
+\[\Delta T\simeq\frac{T_m\Delta v}{\Delta h}\Delta p_{\rm skater}=-0.0726\,\mathrm K.\]
+Therefore pressure alone is insufficient to melt ice at $-7^\circ\mathrm C$ under the assumptions of this estimate. The estimate treats the applied load as an effective hydrostatic pressure and does not quantify frictional heating or interfacial premelting.
+\section{Q9. Melting under fixed pressure versus fixed volume}
+The solid has $v_s<v_l$. For ordinary melting with positive latent heat, the Clapeyron slope $\Delta h/(T\Delta v)$ is positive. Sample A, held at the initial pressure $p_0$, reaches the melting boundary at $T_m(p_0)$.
+
+For sample B, the single-phase solid equation gives
+\[\dd V=V\alpha_V\dd T-V\kappa_T\dd p=0\quad\Rightarrow\quad\boxed{\pd pT V=\alpha_V/\kappa_T}.\]
+If $\alpha_V>0$ and $\kappa_T>0$, heating at fixed volume raises pressure and thus raises the local melting temperature. At the temperature where A starts melting, B is on the solid side of the boundary. Hence \textbf{A starts melting first} under the usual positive-expansion assumption. B may reach the melting boundary later, or not reach it in the considered range. The volume constraint can also restrict the amount melted.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.22cm,y=1cm]
+\draw[mtaxis](0,0)--(7.3,0)node[right]{$T$};\draw[mtaxis](0,0)--(0,3.9)node[above]{$p$};
+\draw[mtcurve](3,.4)--(6.5,3.55)node[above left]{Melting boundary};
+\draw[Muted,dashed](.5,.85)--(6.8,.85);\node[below]at(1,.85){$p_0$};
+\draw[Accent,very thick,-{Stealth}](1.1,.85)--(3.5,.85);\draw[Accent,very thick,-{Stealth}](1.1,.85)--(5.08,2.272);
+\node[mtpoint]at(3.5,.85){};\node[mtpoint]at(5.08,2.272){};\node[below right]at(3.5,.85){A onset};\node[right,xshift=4pt,yshift=-4pt]at(5.08,2.272){B onset};
+\node at(2.3,2.6){Solid};\node at(6.1,1.15){Liquid};\node[above]at(3.1,1.77){B: $V$ fixed};\node[below]at(2.35,.85){A: $p$ fixed};
+\end{tikzpicture}
+\caption{Illustrative positive-expansion case. The fixed-volume solid path rises with temperature and reaches the positively sloped melting boundary later if it intersects. Paths terminate at onset; they are not post-melting trajectories.}
+\end{figure}
+\textit{Qualification:} The question gives $\Delta v>0$ but not the sign of $\alpha_V$. With negative expansion B could instead reach melting sooner; with zero expansion the paths may coincide. The information given alone does not guarantee a universal ordering.
+\section{Q10. When can a coexistence slope vanish?}
+For a regular point on a pure-substance coexistence line,
+\[\frac{\dd p}{\dd T}=\frac{\Delta s}{\Delta v}=\frac{\Delta h}{T\Delta v}.\]
+At finite nonzero $T$ with finite $\Delta v\ne0$, the slope is zero precisely when $\Delta s=0$, equivalently $\Delta h=0$. A first-order transition can still have a volume discontinuity even when the latent heat vanishes. Ordinary melting/freezing and sublimation with nonzero latent heats and finite volume differences do not have zero slope. Freezing and melting share the same coexistence curve: reversing both differences does not change their ratio.
+
+In a zero-temperature limit, two perfect condensed phases satisfying the third law have $\Delta s\to0$; if $\Delta v$ stays finite and nonzero, the slope tends to zero. For sublimation approaching vacuum, $\Delta v$ can diverge: the ideal-vapour result $\dd p/\dd T\simeq p\Delta h/(RT^2)$ tends to zero as $p\sim e^{-\Delta h/(RT)}$ for constant positive $\Delta h$. This is a limiting argument, not a finite-temperature zero of the slope. If both $\Delta s$ and $\Delta v$ vanish, the Clapeyron quotient alone is indeterminate.

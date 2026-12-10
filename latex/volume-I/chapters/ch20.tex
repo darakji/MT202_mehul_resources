@@ -1,0 +1,83 @@
+\chapter{Physical Origins of Mixing and Solubility}
+\label{ch:20}
+\sources{Lecture 32, pp. 2--15, and transcript; connections to regular solutions in Lecture 28 and HW9 Q6, HW10 Q3. Numerical illustrations below are editorial examples.}
+\chapterintro{Why do some pairs of elements form extensive solid solutions, others form compounds, and others barely mix? Gibbs energy supplies the equilibrium criterion, while atomic-scale physics explains the competing contributions.}
+\section{Hume--Rothery factors}\label{sec:20-1}\index{Hume--Rothery factors}
+The previous chapters took an interaction parameter or a Gibbs-energy curve as input. Lecture 32 asks what determines that curve in a real material. The enthalpy of mixing (per mole of atoms) is
+\begin{equation}
+ \Delta h_{\rm mix}=h_{\rm sol}(x)-(1-x)h_A-xh_B,
+\end{equation}
+with reference phases and conditions specified. In principle it can be calculated from an atomistic model or determined by calorimetry. Heat capacities also determine its temperature dependence within a fixed set of phases:
+\begin{equation}
+ \Delta h_{\rm mix}(T)=\Delta h_{\rm mix}(T_0)+\int_{T_0}^T\Delta c_{p,\rm mix}(T')\dd T'.
+\end{equation}
+If a phase transition is crossed, include its enthalpy change. Qualitative rules can predict the tendency to mix without calculating all energies. The course focuses on atomic size, crystal structure and electronic properties (including valence and electronegativity). These are Hume--Rothery-type considerations, not a replacement for minimizing Gibbs energy.
+\begin{center}\begin{tabularx}{\linewidth}{l X}\toprule Factor & Physical reason\\\midrule Size similarity & Substitution can occur with less lattice distortion.\\ Structure similarity & A shared lattice can accommodate both atoms more easily.\\ Electronic similarity & Comparable bonding environments can favor a disordered solution; strong unlike-atom bonds can instead favor ordered compounds.\\\bottomrule\end{tabularx}\end{center}
+\section{Size and structural mismatch}\label{sec:20-2}\index{Size and structural mismatch}
+Define a relative size mismatch using A as solvent, $\delta_r=|r_B-r_A|/r_A$. The lecture uses a rough 15\% guideline: small size mismatch favors substitutional solubility, while large mismatch can cause positive mixing enthalpy and phase separation. The numerical threshold is empirical, and its usefulness depends on the chosen atomic or ionic radii and the type of material.
+\begin{figure}[H]\centering\includegraphics[width=.9\linewidth]{figures/size-mismatch.pdf}\caption{Schematic substitution in a host lattice: a larger solute can distort the surrounding bonds. The actual displacement field and energy require an elastic or atomistic model.}\end{figure}
+Even for comparable radii, different preferred crystal structures may hinder mixing. For example, Ni and Cu both have FCC structures and comparable sizes, which is consistent with their extensive solid solubility. Compare this with an A-rich FCC branch and a B-rich BCC branch: forcing either pure component into the wrong lattice costs energy. This is the reference offset discussed in Chapter 18. Structural compatibility is especially important in compounds with prescribed coordination environments.
+
+Lecture 32 also compares isovalent compounds: MgO and CaO have the same nominal cation valence but different ionic sizes, which can favor a miscibility gap. The same reasoning can be applied to III--V semiconductor alloys; the lecture contrasts cation substitution in InP--GaP with anion substitution in InAs--InP. The trend depends on the actual structure, strain and interactions; size alone cannot establish whether two compounds are miscible at a particular temperature.
+\begin{workedexample}{Illustrative size comparison}
+For host radius 125 pm, a solute of radius 135 pm gives $\delta_r=10/125=8\%$, whereas one of radius 150 pm gives $20\%$. The first satisfies the rough size criterion and the second does not. This does not determine their phase diagrams: one still needs the structure and chemical interaction energies and the temperature.\end{workedexample}
+\section{Chemical interactions and electronegativity}\label{sec:20-3}\index{Chemical interactions and electronegativity}
+In the bond-counting picture, an interaction parameter is proportional to the difference between an A--B bond energy and the average of A--A and B--B bond energies. With bond energies defined as signed energies, strong favorable unlike bonds correspond to a negative difference. Large electronegativity differences often favor charge transfer and strong unlike-atom interactions, which can stabilize an ordered compound. Small differences may favor metallic or covalent mixing, depending on band filling and orbital hybridization. Similar electronegativities do not guarantee zero mixing enthalpy.
+
+The lecture illustrates these ideas using electronic density of states (DOS): $D(E)\dd E$ counts states in an energy interval. At low temperature the Fermi level separates predominantly occupied and unoccupied states. A large difference in the characteristic electronic energies of the constituent species can favor redistribution of charge upon bonding. Nearby transition metals often have similar electronic structures; combinations of early and late transition metals can favor ordered compounds. These are qualitative trends, not quantitative DOS-based predictions.
+\begin{figure}[H]\centering\includegraphics[width=.94\linewidth]{figures/dos-qualitative.pdf}\caption{Qualitative DOS sketches: similar characteristic electronic energies (left) and dissimilar energies (right). A common energy reference is assumed. Bonding and charge transfer require a self-consistent electronic calculation; the schematic does not predict a band gap or a specific charge.}\end{figure}
+\section{Epitaxial constraints}\label{sec:20-4}\index{Epitaxial constraints}
+A coherent thin film grown on a substrate can be forced to match its in-plane lattice spacing. The film may relax out of plane; if it becomes incoherent, defects such as misfit dislocations can relieve strain. Here consider the lecture's coherent constraint at imposed in-plane spacing $a'$. The relevant constrained energies must include elastic distortion of both the solution and its reference phases. At constant prescribed strain (and appropriate external stresses for the remaining directions), use the free energy for those mechanical constraints, rather than automatically minimizing an unconstrained hydrostatic Gibbs energy.
+\begin{figure}[H]\centering\includegraphics[width=.87\linewidth]{figures/epitaxy.pdf}\caption{A coherent film on a substrate with prescribed in-plane lattice spacing. The bulk lattice spacing of the film need not equal the constrained spacing.}\end{figure}
+Writing $h^c(x)=h^{\rm bulk}(x)+u_{\rm strain}(x)$ as a simple illustrative enthalpy model, and comparing pure strained phases at the same imposed spacing,
+\begin{align}
+ \Delta h_{\rm mix}^c &= h^c(x)-(1-x)h_A^c-xh_B^c,\\
+ &=\Delta h_{\rm mix}^{\rm bulk}+u_{\rm strain}(x)\nonumber\\
+ &\quad-(1-x)u_{\rm strain,A}-xu_{\rm strain,B}.
+\end{align}
+Even if all strain energies are positive, their contribution to the mixing enthalpy can have either sign. A solution whose relaxed lattice spacing is close to that of the substrate may have a smaller strain energy than the separated pure phases. Alternatively the constraint may penalize the solution more strongly. Thus epitaxy can stabilize mixing or phase separation relative to the bulk. For a fully coherent multiphase film, elastic compatibility and nonlocal strain may also invalidate a naive unconstrained tie-line construction; the simplified comparison assumes additive energies for the candidate states.
+\begin{workedexample}{Constrained versus bulk mixing}
+At $x=0.5$, let $\Delta h_{\rm mix}^{\rm bulk}=+4$ kJ/mol of atoms, and let the strain energies of A, B and the mixed phase be $8$, $6$ and $1$ kJ/mol respectively. Then $\Delta h_{\rm mix}^c=4+1-4-3=-2$ kJ/mol. The imposed strain has made mixing enthalpically favorable relative to the strained pure components. If the mixed strain energy were instead $10$ kJ/mol, the result would be $+7$ kJ/mol. Neither sign alone proves global stability at finite $T$.\end{workedexample}
+\section{Configurational entropy}\label{sec:20-5}\index{Configurational entropy}
+For random occupation of equivalent sites, the ideal configurational entropy per mole of sites (one atom per site) is
+\begin{equation}
+ s_{\rm conf}=-R\sum_i x_i\ln x_i.
+\end{equation}
+It is nonnegative, vanishes for a pure component and for a binary system has a maximum $R\ln2$ at equiatomic composition. At fixed composition a perfectly ordered compound has very few occupational configurations relative to a disordered solution. Therefore $-T\Delta s_{\rm conf}$ often favors disorder as temperature increases. Partial ordering and short-range correlations reduce the entropy below the ideal random value. The ideal expression is not generally the full entropy of mixing: different sublattices, defects and other degrees of freedom require their own contributions.
+\section{Vibrational, electronic and magnetic contributions}\label{sec:20-6}\index{Vibrational, electronic and magnetic contributions}
+\subsection{Vibrational entropy}
+The lecture motivates vibrational entropy using a harmonic oscillator with levels $E_n=\hbar\omega(n+1/2)$ and $\omega=\sqrt{k/m}$ in a simple spring model. Smaller force constants or larger effective masses tend to reduce characteristic frequencies. At fixed temperature, a smaller energy spacing allows more levels to be populated. As a quantitative supplement, the harmonic oscillator partition function gives (write $u=\hbar\omega/(\kb T)$)
+\begin{align}
+ Z&=\frac{e^{-u/2}}{1-e^{-u}},\\
+ s_{\rm vib}^{\rm mode}&=\kb\left[\frac{u}{e^u-1}-\ln(1-e^{-u})\right].
+\end{align}
+The second line follows from $s=\kb(\ln Z+U/(\kb T))$ and $U=\hbar\omega[1/2+1/(e^u-1)]$. Summing over all vibrational modes gives the vibrational entropy. This supplements the lecture's qualitative stiffness argument; it assumes independent harmonic modes.
+\begin{figure}[H]\centering\includegraphics[width=.79\linewidth]{figures/vib-entropy.pdf}\caption{Harmonic entropy per mode at fixed temperature decreases with frequency. This does not imply that every ordered solid has lower vibrational entropy than its disordered counterpart.}\end{figure}
+Softer materials often have larger vibrational entropy, but the comparison between ordered and disordered phases depends on their spectra. Thus $s_{\rm vib}^{\rm dis}-s_{\rm vib}^{\rm ord}$ can be positive or negative. In polymer mixtures the number of independent chains and their internal modes matter; counting each monomer as an independently mixing species generally overestimates the configurational entropy. Changes in chain length or flexibility can change the balance.
+\subsection{Electronic entropy}
+Electronic thermal excitations occur near the Fermi energy in metals. For an independent-electron metal with a smooth total DOS $D(E)$ including both spin channels, the low-temperature Sommerfeld result is
+\begin{equation}
+ S_{\rm el}\simeq\frac{\pi^2}{3}\kb^2 T D(E_F).
+\end{equation}
+Here $D$ is in states per unit energy for the entire system; a molar DOS gives molar entropy. This expression is a clarification of the lecture's qualitative linear-in-$T$ result; the handwritten prefactor differs, and the expression above uses the stated DOS convention. The approximation requires $\kb T$ small on the energy scale over which the DOS varies. In a semiconductor or insulator with a gap large compared with $\kb T$, electronic excitations are suppressed, not exactly zero at all temperatures. A metallic phase can therefore gain electronic entropy relative to an insulating phase and become more favorable at elevated temperature, as discussed for metal--insulator transitions in Lecture 32.
+\subsection{Magnetic entropy}
+The magnetic discussion of Chapter 13 gives a simple two-orientation model. Independent moments with two equally accessible states contribute $\kb\ln2$ per moment. A magnetically ordered phase can have fewer accessible configurations than a paramagnet, but real magnetic entropy depends on interactions, field and temperature. A change in magnetic order can affect the free energy of mixing and the solubility. Do not add entropy terms twice if an effective model already includes them.
+\section{Competing thermodynamic effects}\label{sec:20-7}\index{Competing thermodynamic effects}
+The lecture's four entropy categories provide the organizing relation
+\begin{equation}
+\Delta g_{\rm mix}=\Delta h_{\rm mix}-T(\Delta s_{\rm conf}+\Delta s_{\rm vib}+\Delta s_{\rm el}+\Delta s_{\rm mag}),
+\end{equation}
+where the decomposition is approximate if the degrees of freedom are coupled. All quantities must use the same normalization and references. To compare ordered and disordered structures at a given composition, define $\Delta g=g_{\rm dis}-g_{\rm ord}=\Delta h-T\Delta s$. If $\Delta h>0$ and $\Delta s>0$ and both are approximately constant, disorder becomes favorable above $T=\Delta h/\Delta s$ in this two-state comparison. If $\Delta s<0$, increasing temperature can instead favor order. This illustrates why the configurational contribution alone does not determine the temperature evolution. Global stability still requires comparison with the hull of all other states.
+\begin{workedexample}{Entropy compensation}
+Suppose the disordered state has $\Delta h=4$ kJ/mol relative to the ordered state, $\Delta s_{\rm conf}=R\ln2=5.76$ J/(mol K) and $\Delta s_{\rm vib}=-3.00$ J/(mol K). Neglect the other differences. Then $\Delta s=2.76$ J/(mol K) and the two-state crossing temperature is $4000/2.76\simeq1450$ K, versus $694$ K if vibrational entropy were neglected. These illustrative values are not fitted to a real material; a competing phase or melting could pre-empt the crossing.\end{workedexample}
+\section{Empirical rules versus actual equilibrium}\label{sec:20-8}\index{Empirical rules versus actual equilibrium}
+Use Hume--Rothery factors to propose plausible solution phases and compounds. Use experimental or computational energetics to estimate the enthalpy, add the relevant entropy contributions, and choose the potential appropriate to external constraints. Finally compare all phases on a common reference basis and construct the lower envelope. A heuristic is useful for identifying which candidate phases to consider; it is not proof of a phase's stability. Neither negative mixing enthalpy nor large mixing entropy alone establishes global equilibrium. The same reasoning applies to defect populations and materials design in the final part of this companion.
+\begin{checkpoint}{Chapter 20}
+\begin{enumerate}
+\item Why is the 15\% radius guideline not sufficient to predict complete solid solubility?
+\item How can positive strain energies of all candidate phases nonetheless favor mixing under epitaxy?
+\item Can the total entropy of an ordered state exceed that of a disordered state? Explain.
+\end{enumerate}
+\end{checkpoint}
+\begin{recap}{Core ideas}Size, structure and electronic bonding affect enthalpy. Constraints can change relative energies. Configurational, vibrational, electronic and magnetic entropy may compete; equilibrium follows from the global minimum of the appropriate free energy.\end{recap}
+\index{Hume--Rothery rules}\index{epitaxy}\index{vibrational entropy}\index{electronic entropy}

@@ -1,0 +1,29 @@
+\chapter{2023 Midterm 1}
+\sources{2023.pdf, pp. 1--3. Maximum 30 marks. Volume I, Chapters 1--6.}
+\section{Q1. Entropy postulates (6 marks)}
+Test homogeneity of degree one, monotonicity of entropy with $U$ ($S_U=1/T>0$), and the zero-temperature condition. Also check concavity for stable equilibrium. The logarithmic and trigonometric arguments are understood to be made dimensionless by reference scales.
+\begin{enumerate}[label=(\alph*)]
+\item $U=(NVS)^{1/3}$ scales as $\lambda U$. But $T=(NV)^{1/3}S^{-2/3}/3$ is positive and diverges as $S\to0$; $T\to0$ occurs as $S\to\infty$. Furthermore $U_{SS}<0$, or $S=U^3/(NV)$ has $S_{UU}>0$. Not admissible.
+\item $S=A\tan^2 z$, $A=(N^2V^2U)^{1/5}$, $z=U/V$. $A$ is homogeneous of degree one, $z$ is invariant. However $S_U=A[\tan^2z/(5U)+2\tan z\sec^2 z/V]$. This is negative, for example, at $z=3\pi/4$; the function has poles. Not a globally valid entropy.
+\item $S=(N/V)^3U\ln(U/N)$ is extensive. $S_U=(N/V)^3[1+\ln(U/N)]<0$ when $U/N<e^{-1}$ (in reference units). It has positive $S_{UU}=(N/V)^3/U$; fails stability. Also $S=0$ at $U/N=1$ where $T=(V/N)^3\ne0$. None satisfies all conditions.
+\end{enumerate}
+\section{Q2. Thermal control of a constrained magnetic rod (4 marks)}
+For a thin wire at fixed length $l$, $\dd l/l=\alpha_L\dd T+\dd f/(YA)$ (scalar elastic approximation), so
+\[\pd{f}{T}{l,H'}=-YA\alpha_L.\]
+For ordinary positive expansion, cooling increases the tensile force at fixed length; heating decreases it. Thus the intended qualitative choice is cooling, provided the rod's ends are constrained and the cooling remains within elastic operation. At fixed force the wire instead changes length. The magnetic response alone ($\partial f/\partial H'>0$) does not fix the sign of $\alpha_L$; the positive coefficient must be assumed. The hypothetical example is a thermodynamic illustration, not an engineering braking procedure.
+\section{Q3. Piezoelectric solid (8 marks)}
+At constant volume use $X=V\epsilon$ and $\rho=VP$ as extensive scalar strain and polarization coordinates. $\sigma$ is stress, $E$ electric field. With fixed amount,
+\[\boxed{\dd U=T\dd S+\sigma\dd X+E\dd\rho=T\dd S+V\sigma\dd\epsilon+VE\dd P}.\]
+$V\sigma\dd\epsilon$ and $VE\dd P$ both have units J. For a homogeneous bulk system before fixing $V,N$, Euler gives $U=TS-pV+\sigma X+E\rho+\mu N$ with $p$ defined at fixed $X,\rho$; at fixed $V,N$ the $-pV+\mu N$ term cannot in general be dropped from the absolute Euler relation. In a reduced description scaling a fixed-density reference specimen, the corresponding fixed-background contribution is included in the reference chemical potential. Strain and polarization density themselves are intensive.
+
+(b) Four heat capacities $C_{X,\rho},C_{\sigma,\rho},C_{X,E},C_{\sigma,E}$, defined as $T(\partial S/\partial T)$ at the indicated fixed coordinates ($V,N$ implicit). (c) With independent $T,\sigma,E$, define $\mathcal F=U-TS-\sigma X-E\rho$; $\dd\mathcal F=-S\dd T-X\dd\sigma-\rho\dd E$. The symmetric Hessian gives six independent coefficients: $S_T,X_\sigma,\rho_E,S_\sigma=X_T,S_E=\rho_T,X_E=\rho_\sigma$. If a constitutive constraint ties $X$ and $\rho$, the independent count is reduced.
+\section{Q4. Constrained piston (8 marks)}
+Same diatomic gas; $N=5$, $U_i=(5R/2)(3\cdot400+2\cdot300)$; $V/R_a=3\cdot400/3+2\cdot300/1=1000$, $R_a=R/101325$. For unrestricted exchange in the isolated composite,
+\[\dd S_{tot}=(1/T_A-1/T_B)\dd U_A+(p_A/T_A-p_B/T_B)\dd V_A-(\mu_A/T_A-\mu_B/T_B)\dd N_A.\]
+Each coefficient vanishes, so $T_A=T_B$, $p_A=p_B$, $\mu_A=\mu_B$. Energy and EOS give $T_f=1800/5=360$ K and $p_f=1800/1000=1.8$ atm. Final split of $N,V$ is not determined without a fixed piston position.
+
+(a) If the piston is adiabatic but permeable and movable, the usual constrained idealization minimizes $U_{tot}$ at fixed individual $S_A,S_B$, fixed total $V,N$: $\dd U_{tot}=(p_B-p_A)\dd V_A+(\mu_A-\mu_B)\dd N_A$. Hence $p_A=p_B,\mu_A=\mu_B$ in that idealized entropy-constrained exchange. Real gas transport carries entropy/energy even through an adiabatic membrane; unrestricted permeation can equilibrate temperature as well. The constraint must be stated, not inferred from the word adiabatic alone.
+
+(b) Impermeable, adiabatic, movable: fix individual $N,S$ for reversible mechanical variation, obtaining $p_A=p_B$. Energy conservation still gives $3T_A+2T_B=1800$ and $p_f=1.8$ atm. Individual reversible adiabats would give $T_A=400(1.8/3)^{2/7}$ and $T_B=300(1.8/1)^{2/7}$, approximately $345.7,354.9$ K. Their weighted sum is about $1747$ K, not 1800 K. Thus no strictly reversible isolated relaxation with these endpoints exists. With dissipative relaxation and no heat transfer, each $\Delta S_j\ge0$ gives $T_A\ge400(0.6)^{2/7}$, $T_B\ge300(1.8)^{2/7}$ together with the energy balance. The final temperature pair is not unique. (c) Removing constraints enlarges the accessible state set; unrestricted equilibrium has the greatest total entropy (or equal if constraints are inactive). Fixing the individual entropies cannot produce a greater maximum.
+\section{Q5. Closed carbon cycle (4 marks)}
+Returning the carbon inventory to its initial state does not return the Sun, environment, chemical-energy reservoirs and work sinks to theirs. Over a true working-substance cycle $\Delta U=\Delta S=0$, but $\Delta S_{univ}=-\sum Q_i/T_i\ge0$. Photochemical conversion and combustion normally involve finite affinities and temperature differences. Even if every step is slow and mechanically nondissipative, chemical and radiative irreversibilities can remain. If ``quasi-static non-dissipative'' is intended to mean zero entropy production for every step including reservoir exchanges, then the idealized cycle is reversible by definition; strictly spontaneous finite-affinity processes cannot meet that assumption. Carbon conservation alone establishes neither reversibility nor efficiency.

@@ -1,0 +1,124 @@
+\chapter{Compound Stability and Convex Hulls}
+\label{ch:18}
+\sources{Lecture 29, pp. 2--13 and transcript (especially the compound and hull discussion); Lecture 31, pp. 7--8; HW11 Q1, Q5; 2021 Final Q5.}
+\chapterintro{A system need not remain homogeneous at its overall composition. The stable state is selected by comparing all possible phases and mixtures of phases on the same Gibbs-energy basis.}
+\section{Distinct structures versus demixing}\label{sec:18-1}\index{Distinct structures versus demixing}
+The regular-solution model of Chapter 17 assigns a single Gibbs-energy function to a disordered solution of A and B on one underlying lattice. A positive interaction parameter can produce a miscibility gap: one solution separates into an A-rich and a B-rich solution, with the same crystal structure but different compositions. Above its critical temperature the two branches become indistinguishable. The notation $\alpha,\beta$ does not by itself tell us whether two phases have the same structure.
+
+A second possibility is that A prefers one structure (say FCC) and B another (say BCC). Each solution phase then has its own free-energy function. A common tangent between the curves may establish coexistence even if both curves are individually convex. In this case two structurally distinct phases do not necessarily merge at a critical point. Each curve must be compared with every other candidate, not only tested for positive curvature.
+\begin{intuition}{Local versus global stability}
+Positive curvature means that small composition fluctuations do not lower the energy of a homogeneous phase. It does not prove that a different crystal structure, or a mixture of two phases, has higher energy. The stable diagram is a global minimization problem.
+\end{intuition}
+\begin{figure}[H]\centering\includegraphics[width=.92\linewidth]{figures/structure-competition.pdf}\caption{Demixing within one structural branch (left) versus coexistence of two distinct structural branches (right). The dashed lines are common tangents in illustrative energy models.}\end{figure}
+\section{Line compounds}\label{sec:18-2}\index{Line compounds}
+For a substitutional solution, atomic sites of the underlying structure can be occupied by either species, with varying degrees of order. A compound such as MgO or an ordered intermetallic has a characteristic arrangement and often a narrow composition range around a stoichiometric ratio. An ideal line compound has a single allowed composition, $x_B=b/(a+b)$ for $A_aB_b$. In a $g$--$x_B$ diagram it is represented by a point, not a smooth curve extending over all compositions. A real compound may have a small homogeneity range due to vacancies or antisite defects; its free energy may then be drawn as a narrow curve.
+
+A negative $\Omega$ in the regular-solution model indicates favorable unlike bonds. It can motivate an ordered structure at low temperature, but does not prove ordering: the simple disordered regular-solution model has no independent order parameter. An ordered phase must be included as another candidate. Compare the Gibbs energy of the ordered compound with that of a solution at the same composition and with possible decompositions.
+\section{Reference formation energies}\label{sec:18-3}\index{Reference formation energies}
+For a binary phase $\phi$, define a common reference (per mole of atoms) using the stable pure components at the chosen $T,p$:
+\begin{equation}
+ \Delta g_f^\phi(x)=g^\phi(x)-(1-x)g_A^{\rm ref}-xg_B^{\rm ref},\qquad x=x_B.
+\end{equation}
+All phases must use the same references. The pure stable elements are then at zero. A hypothetical pure element in an unfavorable structure need not be at zero. For example, if A is FCC in equilibrium, the BCC curve extrapolated to pure A may be above zero. Lecture 31 emphasizes this distinction. By contrast, a mixing energy relative to pure elements in the \emph{same} structure has zero endpoints by construction. These two definitions are related by a linear reference correction for each phase:
+\begin{align}
+\Delta g_f^\phi&=\Delta g_{\rm mix}^\phi +(1-x)(g_A^\phi-g_A^{\rm ref})\\
+&\quad+x(g_B^\phi-g_B^{\rm ref}).
+\end{align}
+Subtracting a single common affine function from all energies leaves the stable compositions, common tangents and hull unchanged. Subtracting a different reference for each phase without restoring the offsets can change the predicted equilibrium.
+\section{Composition and energy normalization}\label{sec:18-4}\index{Composition and energy normalization}
+For $A_aB_b$, one formula unit contains $a+b$ atoms. Its composition is $b/(a+b)$; an energy $E_f^{\rm fu}$ per formula unit becomes
+\begin{equation}
+ e_f=\frac{E_f^{\rm fu}}{a+b}\quad\text{(energy per atom)}.
+\end{equation}
+The analogous molar conversion divides energy per mole of formula units by $a+b$ to give energy per mole of atoms. If the energy is already per atom, do not divide again. The reason is that phase amounts in the lever rule count atoms (or moles of atoms), not formula units. Both composition and energy must refer to the same amount of matter.
+\begin{workedexample}{HW11 Q1: compound versus ideal solution}
+At $1000\,\mathrm K$, AB has formation enthalpy $-10000$ J per mole of AB. On the atom basis, $\Delta h_f=-5000$ J/mol of atoms. Assuming the exercise's negligible entropy difference for the compound and ideal solution referenced to the same pure phases,
+\begin{align*}
+\Delta g_{\rm AB}&\simeq -5000\ \mathrm{J/mol},\\
+\Delta g_{\rm id}(1/2)&=RT\left[\tfrac12\ln\tfrac12+\tfrac12\ln\tfrac12\right]\\
+&=-8.314(1000)\ln2=-5763\ \mathrm{J/mol}.
+\end{align*}
+The ideal solution has lower Gibbs energy at equiatomic composition, so AB is not favored relative to it. In this simplified comparison the crossing is at $T=5000/(R\ln2)=868\,\mathrm K$. This is a crossing of two homogeneous states, not necessarily the temperature at which the compound disappears from the global hull. The question's entropy assumption is interpreted as neglecting the compound's entropy of formation relative to the pure-element reference; an absolute compound entropy alone would not determine that difference.
+\end{workedexample}
+\section{Stable mixtures and lower hull}\label{sec:18-5}\index{Stable mixtures and lower hull}
+Let phases $i,j$ have compositions $x_i<x_j$ and molar energies $g_i,g_j$. For a mixture of these phases at $z_B$ with negligible interfacial energy, conservation gives
+\begin{align}
+ f_i+f_j&=1,& f_i x_i+f_j x_j&=z_B,\\
+ f_j&=\frac{z_B-x_i}{x_j-x_i},&f_i&=\frac{x_j-z_B}{x_j-x_i}.
+\end{align}
+Its energy per mole of atoms is
+\begin{equation}\label{eq:18-tie}
+ g_{ij}(z_B)=g_i+\frac{g_j-g_i}{x_j-x_i}(z_B-x_i).
+\end{equation}
+Thus every possible two-phase mixture gives a straight segment. The lower convex envelope is the lowest achievable energy as a function of composition when all single phases and mixtures are permitted. For a binary system it is sufficient to consider single phases and pairs for the minimum energy; three phases may share a common tangent at an invariant condition. A stable solution can contribute a curved part of the envelope; the discrete hull of line compounds consists of straight segments.
+\begin{derivation}{Why must the slopes increase?}
+Take three points $x_i<x_j<x_k$. The point $j$ is above the line from $i$ to $k$ if
+\begin{align*}
+ g_j &> g_i+\frac{g_k-g_i}{x_k-x_i}(x_j-x_i),\\
+ (g_j-g_i)(x_k-x_j)&>(g_k-g_j)(x_j-x_i),\\
+ \frac{g_j-g_i}{x_j-x_i}&>\frac{g_k-g_j}{x_k-x_j}.
+\end{align*}
+The slope decreases at $j$. A mixture of $i,k$ lowers the energy at $x_j$, so $j$ cannot be a lower-hull vertex. Equality means collinearity: the intermediate phase is degenerate with a mixture and is not a strict vertex.
+\end{derivation}
+\section{Slope algorithm}\label{sec:18-6}\index{Slope algorithm}
+\begin{recipe}{Construct a discrete binary lower hull by hand}
+\begin{enumerate}
+\item Convert all energies to a common per-atom basis and find each $x_B$. Add pure-element endpoints with their reference energies.
+\item Sort by increasing composition. At repeated compositions retain the lowest energy; record equal-energy degeneracies.
+\item Start a list containing the first two points. Add the next candidate at the right.
+\item For the last three points $i,j,k$, calculate $m_{ij}$ and $m_{jk}$. If $m_{jk}<m_{ij}$, remove $j$ and compare the new last three. Do not merely skip it once: earlier vertices can also become unstable.
+\item Repeat until the slopes are nondecreasing, then add the next candidate. Continue to the right endpoint. Keep collinear points as degenerate phases or omit them only from the vertex list.
+\end{enumerate}
+\end{recipe}
+\begin{figure}[H]\centering\includegraphics[width=.76\linewidth]{figures/slope-removal.pdf}\caption{The decrease in slope at the middle point is the test for removal. The replacement chord has a lower energy at the middle composition.}\end{figure}
+\begin{workedexample}{HW11 Q5: X--Y compounds at 0 K}
+The supplied enthalpies are in eV per formula unit. The normalized data are:
+\begin{center}\small\begin{tabular}{lrrr}\toprule Phase & $x_Y$ & $E_f^{\rm fu}$ & $e_f$ (eV/atom)\\\midrule
+X &0&0&0\\
+$X_4Y$&0.200&$-1.800$&$-0.3600$\\
+$X_3Y$&0.250&$-2.500$&$-0.6250$\\
+$X_2Y$&0.3333&$-2.600$&$-0.8667$\\
+XY&0.500&$-3.000$&$-1.5000$\\
+$XY_2$&0.6667&$-2.200$&$-0.7333$\\
+$XY_3$&0.750&$-2.000$&$-0.5000$\\
+$XY_4$&0.800&$-1.875$&$-0.3750$\\
+Y&1&0&0\\\bottomrule\end{tabular}\end{center}
+The first two slopes are $-0.36/0.2=-1.8$ and $(-0.625+0.36)/0.05=-5.3$. Remove $X_4Y$. The revised slope X--$X_3Y$ is $-2.5$; the next slope to $X_2Y$ is $-2.9$, so remove $X_3Y$. X--$X_2Y$ is $-2.6$ and $X_2Y$--XY is $-3.8$, so remove $X_2Y$. On the Y-rich side the successive candidate slopes are $4.6$, $2.8$, $2.5$ and $1.875$ (rounded, before removals); each new point removes the preceding candidate. The final slopes are $-3$ and $+3$.
+\[
+\boxed{\mathrm{X}\;\longrightarrow\;\mathrm{XY}\;\longrightarrow\;\mathrm{Y}.}
+\]
+Only XY is a stable compound among the specified candidates. The two chord functions, $-3x_Y$ and $3x_Y-3$, lie below all other points. This independent check verifies the stack procedure.
+\end{workedexample}
+\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{figures/hw11-hull.pdf}\caption{HW11 Q5, computed using the supplied data after dividing by the number of atoms per formula unit. Open points are above the hull.}\end{figure}
+\begin{workedexample}{2021 Final Q5: V--O system at 0 K}
+Here the original question explicitly gives formation energies in eV/atom, so only compositions require conversion. The sorted values are
+\begin{center}\small\begin{tabular}{lrr}\toprule Phase & $x_O$ & $e_f$ (eV/atom)\\\midrule V&0&0\\ $V_7O_3$&0.3&$-0.5$\\ VO&0.5&$-2.3$\\ $V_2O_3$&0.6&$-2.5$\\ $V_3O_5$&0.625&$-2.2$\\ $VO_2$&0.6667&$-2.5$\\ $V_2O_5$&0.7143&$-2.3$\\ $V_3O_{10}$&0.7692&$-1.4$\\ O&1&0\\\bottomrule\end{tabular}\end{center}
+Remove $V_7O_3$ when VO enters ($-1.667>-9$); remove $V_3O_5$ when $VO_2$ enters ($12>-7.2$); remove $V_3O_{10}$ when O enters ($16.38>6.067$, rounded). The final successive slopes are $-4.6,-2,0,4.2,8.05$. Hence the stable sequence is V, VO, $V_2O_3$, $VO_2$, $V_2O_5$, O. The flat tie segment between $V_2O_3$ and $VO_2$ does not mean that intermediate compounds are automatically stable: their energies must lie on that segment.
+\end{workedexample}
+\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{figures/vo-hull.pdf}\caption{The V--O hull for the 2021 Final data, not a prediction using additional real-world compounds.}\end{figure}
+\section{Decomposition products and phase amounts}\label{sec:18-7}\index{Decomposition products and phase amounts}
+For a compound above the hull, read the two adjacent stable vertices that bracket its composition. The vertical distance from its point to the hull is the energy above hull:
+\begin{equation}
+ e_{\rm above}=e_{\rm candidate}-e_{\rm hull}(x)\geq 0.
+\end{equation}
+It is the driving energy per atom for decomposition at the specified conditions, not the kinetic activation barrier.
+\begin{workedexample}{Decomposition of $X_2Y$ in HW11}
+At $x_Y=1/3$, the tie line between X and XY gives $e_{\rm hull}=-3(1/3)=-1$ eV/atom. Thus $e_{\rm above}=-2.6/3+1=0.1333$ eV/atom. The atom fractions are $f_{XY}=(1/3)/(1/2)=2/3$, $f_X=1/3$. In formula units the reaction is $X_2Y\to X+XY$, releasing $0.4$ eV per formula unit. Both calculations agree; multiplying the per-atom result by three restores the reaction basis.
+\end{workedexample}
+\section{Chemical-potential intercepts}\label{sec:18-8}\index{Chemical-potential intercepts}
+For a differentiable phase $g(x)$, the Gibbs--Duhem result from Chapter 14 is $\mu_A=g-xg'$ and $\mu_B=g+(1-x)g'$. For two coexisting phases, the common supporting line is $g=\mu_A(1-x)+\mu_Bx$. Its slope is $\mu_B-\mu_A$. For formation energies, the intercepts give \emph{relative} chemical potentials $\Delta\mu_i=\mu_i-g_i^{\rm ref}$, in the same normalization as the plotted energy. A line compound by itself specifies only one linear combination of the chemical potentials; its adjacent hull slopes bound the allowable range.
+\begin{workedexample}{Reservoir limits from the X--Y hull}
+X--XY has line $e=-3x$; hence $\Delta\mu_X=0$ and $\Delta\mu_Y=-3$ eV/atom. XY--Y has $e=-3+3x$; hence $\Delta\mu_X=-3$ and $\Delta\mu_Y=0$. A stable XY compound satisfies $\Delta\mu_X+\Delta\mu_Y=-3$ eV per formula unit with both relative potentials nonpositive. Coexistence with X or Y selects an endpoint of this interval. This construction becomes useful for defect formation in Chapter 21.
+\end{workedexample}
+\section{Zero-K versus finite-T caveat}\label{sec:18-9}\index{Zero-K versus finite-T caveat}
+At finite $T$, the relevant quantity at fixed $p$ is $g=h-Ts$, not simply a computed electronic energy. Zero-temperature energy hulls approximate enthalpy hulls when pressure-volume terms and other corrections are negligible or included. The stable phases can change when vibrational, configurational, magnetic or electronic entropy is included. For the lecture's simplified model, a disordered solution usually gains configurational entropy more rapidly than a stoichiometric compound. As $T$ rises its $g$ curve drops relative to the compound; the stability interval of the compound can shrink, vanish at a congruent order--disorder transition, or meet two other phases on a common tangent. This is a tendency, not a universal result.
+\begin{figure}[H]\centering\includegraphics[width=.92\linewidth]{figures/compound-temperature.pdf}\caption{Illustrative free-energy competition at two temperatures. The compound is a strict hull vertex at low temperature and above the solution curve at high temperature.}\end{figure}
+\begin{checkpoint}{Chapter 18}
+\begin{enumerate}
+\item Why is the lowest-energy point at each composition not sufficient to determine stability?
+\item A compound is 0.2 eV/atom above the hull and contains five atoms per formula unit. What does this imply for the decomposition energy per formula unit?
+\item Why must a formation-energy hull and a mixing-energy plot use consistent pure-phase reference states?
+\end{enumerate}
+\end{checkpoint}
+\begin{recap}{Core ideas}Normalize first; compare all phases on a common energy basis; remove decreasing slopes; use the lever rule on the stable chord; read relative chemical potentials from its intercepts.\end{recap}
+\index{convex hull}\index{line compound}\index{formation energy}

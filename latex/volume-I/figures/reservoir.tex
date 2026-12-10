@@ -1,0 +1,7 @@
+\begin{tikzpicture}[>=Stealth]
+\node[draw=Ink,minimum width=4.0cm,minimum height=2cm,align=center] (sys) {System\\$U,S,V,N$};
+\node[draw=Ink,fill=Wash,minimum width=4.2cm,minimum height=2cm,align=center,right=1.8cm of sys] (res) {Thermal reservoir\\$T_0=\mathrm{constant}$};
+\draw[<->,line width=.8pt] (sys.east)--node[above] {$Q$} (res.west);
+\node[below=2mm of sys,font=\footnotesize] {Rigid, impermeable container};
+\node[below=2mm of res,font=\footnotesize] {Energy exchange only};
+\end{tikzpicture}

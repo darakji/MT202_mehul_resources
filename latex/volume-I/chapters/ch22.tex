@@ -1,0 +1,144 @@
+\chapter{Experimental and Computational Thermodynamics}\label{ch:22}
+\sources{Lecture 34, slides 1--27. No corresponding transcript exists in the archive. This chapter follows the slide sequence; additional worked calculations are explicitly illustrative. HW11 Q5 and 2021 Final Q4 connect to the applications.}
+\chapterintro{Thermodynamics becomes a materials-design tool when free energies, phase stability and response functions can be measured or calculated. The final lecture connects these quantities to calorimetry, computational phase diagrams, photovoltaics and batteries.}
+\section{Calorimetry, DSC and DTA}\label{sec:22-1}\index{Calorimetry, DSC and DTA}
+Most condensed-matter transformations in this course are studied at fixed pressure and temperature. Gibbs energy determines equilibrium, but Gibbs energy is not usually measured directly. Enthalpy is closely related to heat transferred at constant pressure when there is only pressure--volume work, while heat capacity determines its temperature derivative. Calorimetry supplies much of the information needed to construct Gibbs-energy functions.
+
+In differential scanning calorimetry (DSC), a sample and a reference are subjected to a programmed temperature scan. The difference in heat flow needed to follow the program is measured, with an appropriate calibration and baseline. For heat-flow DSC the differential signal is inferred from the temperature difference across calibrated thermal paths; in power-compensation DSC the differential heating power is measured. This distinction refines the simplified same-temperature description of Lecture 34.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=.7cm]
+\node[draw=Accent,rounded corners=1pt,fill=Wash,minimum width=11cm,minimum height=3.6cm] (f) {};
+\node[font=\small] at (0,1.45) {Programmed heating: $T(t)$};
+\node[draw=Ink,fill=white,minimum width=3.4cm,minimum height=1.1cm,align=center] (s) at (-2.6,.2) {Sample pan\\$C_{p,s}$};
+\node[draw=Ink,fill=white,minimum width=3.4cm,minimum height=1.1cm,align=center] (r) at (2.6,.2) {Reference pan\\$C_{p,r}$};
+\draw[mtaxis] (-2.6,-1.3)--(-2.6,-.38) node[midway,left] {$\dot Q_s$};
+\draw[mtaxis] (2.6,-1.3)--(2.6,-.38) node[midway,right] {$\dot Q_r$};
+\node[draw=Muted,fill=white,minimum width=6cm] (d) at (0,-2.6) {Differential heat-flow signal};
+\draw[mtaxis] (s.south west) -| (-4.8,-2.6)--(d.west);
+\draw[mtaxis] (r.south east) -| (4.8,-2.6)--(d.east);
+\end{tikzpicture}\caption{Idealized DSC measurement principle. The schematic is not a specific commercial instrument design.}\end{figure}
+With a scan rate $\beta=\dd T/\dd t$ (K/s), a reversible single-phase heat flow satisfies $\dot Q_p=C_p\beta$. For a properly calibrated baseline-corrected differential measurement, $\Delta\dot Q\simeq(C_{p,s}-C_{p,r})\beta$. Divide by mass or amount to obtain specific or molar heat capacity. Latent heat is inferred by integrating a transition peak above its baseline, not by reading its peak height.
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[mtplot,width=.76\linewidth,height=.36\linewidth,xlabel={Temperature},ylabel={Heat flow (endothermic up)},xtick=\empty,ytick=\empty,xmin=0,xmax=10,ymin=0,ymax=5.6,samples=120,domain=0:10]
+\addplot[Muted,dashed]{.7+.13*x};
+\addplot[Accent,thick]{.7+.13*x+3.4*exp(-((x-5)/.65)^2)};
+\node[font=\scriptsize,anchor=west] at (axis cs:6.0,1.35) {baseline};\node[font=\scriptsize,anchor=south] at (axis cs:5,4.95) {transition peak};
+\end{axis}\end{tikzpicture}\caption{Schematic DSC endotherm at constant scan rate. Enthalpy corresponds to the time integral of the excess heat flow, equivalently its temperature integral divided by the scan rate. Instrument sign conventions can differ.}\end{figure}
+\begin{workedexample}{Illustrative DSC peak and heat capacity}
+A 10 mg sample is scanned at $10$ K/min $=1/6$ K/s. Suppose its baseline-corrected sensible heat flow is 2.0 mW, after removing the reference contribution. Then $C_p=0.002/(1/6)=0.012$ J/K, and $c_p^{\rm mass}=0.012/0.010=1.2$ J/(g K). If the excess melting peak integrates to $0.50$ J in time, the latent heat is $0.50/0.010=50$ J/g. These numbers are illustrative, not lecture measurements.\end{workedexample}
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}\toprule Technique & Directly relevant quantity\\\midrule DSC & Calibrated differential heat flow; heat capacities and transition/reaction enthalpies.\\ DTA & Sample--reference temperature difference under a common thermal program; transition signatures. Quantitative enthalpy needs calibration.\\ Bomb calorimeter & Heat at constant volume; reaction internal energy after appropriate corrections.\\ Electrochemical measurement & Reversible cell voltage; chemical-potential or activity differences.\\\bottomrule\end{tabularx}\end{center}
+A measured effective heat capacity of a transforming multiphase sample can include changes in phase fractions and latent heat. To construct individual Gibbs-energy curves, single-phase property data are particularly useful. Heating-rate dependence and hysteresis also signal that the measured path may not be a sequence of equilibrium states.
+\section{Reconstructing thermodynamic functions}\label{sec:22-2}\index{Reconstructing thermodynamic functions}
+At constant $p$ and composition in a single phase, the identities from Chapters 4 and 8 are
+\[c_p=\pd{h}{T}{p},\qquad \pd{s}{T}{p}=\frac{c_p}{T},\qquad \pd{g}{T}{p}=-s.\]
+For a reference temperature $T_0$ and consistent molar basis,
+\begin{align}h(T)&=h(T_0)+\int_{T_0}^{T}c_p(T')\dd T',\\s(T)&=s(T_0)+\int_{T_0}^{T}\frac{c_p(T')}{T'}\dd T',\\g(T)&=h(T)-Ts(T).\end{align}
+Alternatively $\partial^2g/\partial T^2=-c_p/T$ at fixed pressure and composition. Integrating twice gives the same result only when the two integration constants are specified. Heat capacity alone cannot establish the relative energies of different phases; reference enthalpies and entropies must be mutually consistent. If crossing a first-order transition in an equilibrium heating path, add the latent enthalpy $\Delta h_{\rm tr}$ and entropy $\Delta h_{\rm tr}/T_{\rm tr}$. Do not double count the same latent heat in the sensible-heat integral.
+\begin{derivation}{A polynomial heat-capacity model}
+For $c_p=a+bT+c/T^2$, integrate term by term:
+\begin{align}h-h_0&=a(T-T_0)+\tfrac b2(T^2-T_0^2)+c(1/T_0-1/T),\\s-s_0&=a\ln(T/T_0)+b(T-T_0)+\tfrac c2(1/T_0^2-1/T^2).
+\end{align}
+This illustrative model is valid only over its fitted temperature interval. The $c/T^2$ term must not be extrapolated to $T=0$.\end{derivation}
+\begin{workedexample}{Illustrative reconstruction of $g(T)$}
+Let $T_0=300$ K, $h_0=0$, $s_0=40$ J/(mol K) and $c_p=25$ J/(mol K) constant up to 600 K. Then $h(600)=25(600-300)=7500$ J/mol; $s(600)=40+25\ln2=57.329$ J/(mol K). Consequently $g(600)=7500-600(57.329)=-26.90$ kJ/mol on the chosen reference scale. No stability conclusion follows until the other candidate phase energies are expressed on the same reference basis.\end{workedexample}
+\section{Phase-diagram databases and CALPHAD}\label{sec:22-3}\index{Phase-diagram databases and CALPHAD}
+CALPHAD (CALculation of PHAse Diagrams) represents the Gibbs energies of candidate phases as functions of temperature, composition and, when needed, additional variables. Pure-element reference functions, ideal mixing, nonideal interaction terms and contributions for ordered sublattices are combined and assessed against experimental or calculated information. At prescribed $T,p$ and overall composition, a minimizer determines phase fractions and compositions subject to conservation. This is the numerical version of the common-tangent and convex-hull construction from Chapters 16--19.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm, every node/.style={font=\small}]
+\node[draw=Accent,fill=Wash,minimum width=4.9cm,minimum height=1cm,align=center] (a) {Experiments and calculated energies};
+\node[draw=Muted,right=1.3cm of a,minimum width=4.2cm,minimum height=1cm,align=center] (b) {Assess Gibbs functions\\for candidate phases};
+\node[draw=Muted,below=of b,minimum width=4.2cm,minimum height=1cm,align=center] (c) {Thermodynamic database};
+\node[draw=Muted,left=1.3cm of c,minimum width=4.9cm,minimum height=1cm,align=center] (d) {Minimize total $G$\\at specified $T,p,z$};
+\node[draw=Accent,fill=Wash,below=of d,minimum width=4.9cm,minimum height=1cm,align=center] (e) {Trace phase boundaries\\and phase fractions};
+\draw[mtaxis](a)--(b);\draw[mtaxis](b)--(c);\draw[mtaxis](c)--(d);\draw[mtaxis](d)--(e);
+\end{tikzpicture}\caption{CALPHAD workflow. The reliability of the result depends on the candidate phases, database assessment and the specified constraints.}\end{figure}
+Lecture 34 illustrates the Al--Mg system and a thermodynamic database (TDB). A unary entry specifies piecewise analytic functions in temperature. A common form, written with numerical $T$ in kelvin, is
+\begin{equation}g(T)=a+bT+cT\ln T+dT^2+eT^3+f/T.\end{equation}
+Here coefficients have appropriate units so each term is an energy per mole. Differentiating gives
+\begin{equation}c_p=-Tg''(T)=-c-2dT-6eT^2-2f/T^2.\end{equation}
+This demonstrates how calorimetry constrains fitted functions. The slide's displayed coefficient of $T^2$ differs slightly from its accompanying TDB text; we avoid transcribing an inconsistent numeric expression. The compound energy formalism treats occupations on different sublattices, and can describe ordered phases, vacancies and composition ranges. Its detailed parameterization is beyond the lecture.
+
+The lecture illustrates a short Python workflow with \texttt{pycalphad}, using a TDB file and the set of relevant phases. In outline (adapted from slides 7--8, not executed):
+\begin{quote}\small\ttfamily
+from pycalphad import Database, binplot\\
+import pycalphad.variables as v\\
+import matplotlib.pyplot as plt\\
+dbf = Database('Al-Mg\_Zhong.tdb')\\
+comps = ['AL', 'MG', 'VA']\\
+phases = list(dbf.phases.keys())\\
+binplot(dbf, comps, phases,\\
+\hspace*{1em}\{v.N: 1, v.P: 101325,\\
+\hspace*{2em}v.T: (300, 1000, 10),\\
+\hspace*{2em}v.X('MG'): (0, 1, 0.02)\})\\
+plt.show()
+\end{quote}
+The named database must be obtained separately; the course ZIP does not supply it. The code demonstrates the input structure of the lecture, not a verified result for a particular software release. A database is not interchangeable with a program: the program performs equilibrium calculations, whereas the database provides assessed phase models.
+\section{Computational convex hulls}\label{sec:22-4}\index{Computational convex hulls}
+At a fixed temperature, calculate $g^\alpha(x)$ for each candidate phase $\alpha$, on the same reference scale and normalization. The lower envelope of all feasible mixtures is the equilibrium Gibbs energy. Repeat the construction at successive temperatures, and track changes in coexistence compositions to produce a phase diagram. For 0 K calculations, one commonly approximates $g$ by static formation enthalpy (or total energy at low pressure, neglecting zero-point contributions). This is the basis for computational materials databases discussed in Lecture 34, which uses a Co--O example from Materials Project.
+\begin{recipe}{From calculated structures to a phase diagram}\begin{enumerate}\item Select candidate phases, including possible competing structures and end members.\item Compute formation energies with consistent elemental references and a common per-atom normalization.\item Construct the 0 K lower hull (Chapter 18); calculate decomposition energies and products.\item At finite $T$, include appropriate configurational, vibrational, electronic and magnetic free-energy contributions.\item Minimize total free energy with composition conservation, and trace the boundaries. Compare with measurements.\end{enumerate}\end{recipe}
+For a compound $A_mB_n$ whose calculated energy per formula unit is $E_{A_mB_n}$, define
+\[e_f=\frac{E_{A_mB_n}-m\mu_A^0-n\mu_B^0}{m+n}.\]
+Use a consistent electronic-structure method and reference phases. The energy above hull is $e_f-e_{\rm hull}(x_B)\geq0$ among the considered candidates. For the HW11 Q5 data, Chapter 18 explicitly performs this conversion and obtains the X--XY--Y hull. A phase on that hull is stable with respect to the supplied candidates at 0 K, not necessarily at operating temperature or in contact with an external reservoir. A phase above the hull may persist kinetically. The database can be incomplete and numerical errors may change near-hull rankings.
+\section{Solar cells and band gaps}\label{sec:22-5}\index{Solar cells and band gaps}
+A photovoltaic semiconductor absorbs photons, creating excited electrons and holes. Contacts and internal fields permit collection of the carriers in an external circuit. An idealized photon of energy $h\nu$ can excite a carrier across a band gap $E_g$ when $h\nu\geq E_g$; selection rules and absorption coefficients also matter. Carriers with excess energy typically thermalize toward band edges. The voltage and current therefore depend on electronic structure and loss processes.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[Wash] (0,0) rectangle (7,.7);\fill[Accent!35] (0,.7) rectangle (7,1.6);\fill[Accent!12] (0,1.6) rectangle (7,2.5);
+\draw[Ink] (0,0) rectangle (7,2.5);\draw[Ink] (0,.7)--(7,.7);\draw[Ink] (0,1.6)--(7,1.6);
+\node at (3.5,2.05) {Electron-selective side};\node at (3.5,1.15) {Absorber};\node at (3.5,.35) {Hole-selective side};
+\foreach \x in {1,2,3,4,5,6}{\draw[-{Stealth},Muted,thick] (\x,3.25)--(\x,2.6);}
+\node at (3.5,3.55) {Incident photons};
+\draw[Ink,thick] (7,2.1)--(8,2.1)--(8,1.5);\draw[Ink,thick] (8,.7)--(8,.35)--(7,.35);
+\draw[Ink,thick,fill=white] (7.65,.7) rectangle (8.35,1.5);\node[right] at (8.35,1.1) {Load};
+\draw[mtaxis] (7.15,2.1)--(7.8,2.1) node[above,font=\scriptsize] {$e^-$};
+\end{tikzpicture}\caption{Idealized illuminated photovoltaic stack connected to an external load. Layer geometry is schematic; real solar cells have optical coatings and more complex transport and contacts.}\end{figure}
+The lecture emphasizes three material-level properties: band gap (associated with voltage), density of accessible states (related to optical absorption and carrier populations), and band curvature (related to carrier effective mass and mobility). The open-circuit voltage $V_{\rm oc}$ is governed by the splitting of electron and hole electrochemical potentials under illumination and is typically smaller than $E_g/e$. The short-circuit current $I_{\rm sc}$ depends on photon absorption, generation and collection, not only on the density of states. In a simple parabolic band $m^*\propto(\dd^2E/\dd k^2)^{-1}$; mobility additionally depends on scattering.
+
+A small gap accepts more of the incident spectrum but limits achievable voltage; a large gap can give higher voltage but rejects more low-energy photons. The detailed-balance limit for an ideal single-junction cell (Shockley--Queisser limit) balances absorption, radiative recombination and energy losses. The lecture identifies the approximate 1.3--1.5 eV gap range as favorable for such cells under a standard solar spectrum. This is an optimization of efficiency, not simply matching the maximum of the photon spectrum. The analogy with Carnot is that there is a physical upper bound for a specified idealized device; the numerical limits arise from different models. Tandem architectures change the assumptions of the single-junction bound.
+\begin{workedexample}{Illustrative wavelength threshold}
+Using $hc\simeq1240$ eV nm, a semiconductor with $E_g=1.4$ eV has a threshold wavelength $\lambda_g=1240/1.4\simeq886$ nm. Photons with longer wavelengths have insufficient energy for direct across-gap excitation in this ideal picture. Increasing the gap to 2 eV reduces the threshold to 620 nm, excluding more of the spectrum.\end{workedexample}
+\Needspace{8\baselineskip}
+\begin{intuition}{Why defect chemistry matters in photovoltaics}
+Deep defects can facilitate electron--hole recombination, reducing the carrier populations and the quasi-Fermi-level splitting. Shallow donors or acceptors can be useful for conductivity. Whether a particular defect is beneficial depends on its levels, formation energy, charge state and recombination activity; its mere presence is not enough. The CZTS antisite problem in Chapter 21 is a direct course example.\end{intuition}
+\section{Batteries and voltage/capacity/rate}\label{sec:22-6}\index{Batteries and voltage/capacity/rate}
+A lithium-ion cell stores energy through electrochemical reactions involving two electrodes and an electrolyte. During discharge, Li$^+$ moves through the electrolyte from the negative to the positive electrode while electrons travel through the external circuit. During charging the directions reverse. The electrolyte ideally conducts ions but not electrons. All three material classes affect operation.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[Accent!20] (0,0) rectangle (2.2,2.2);\fill[Wash] (2.2,0) rectangle (6.6,2.2);\fill[Accent!40] (6.6,0) rectangle (8.8,2.2);
+\draw[Ink] (0,0) rectangle (8.8,2.2);\draw[Ink] (2.2,0)--(2.2,2.2);\draw[Ink] (6.6,0)--(6.6,2.2);
+\node[align=center] at (1.1,1.1) {Negative\\electrode};\node[align=center] at (7.7,1.1) {Positive\\electrode};
+\node at (4.4,.38) {Electrolyte};\draw[mtaxis,thick] (2.65,1.4)--(6.15,1.4) node[midway,above] {Li$^+$};
+\draw[Ink,thick] (1.1,2.2)--(1.1,3.2)--(3.7,3.2);\draw[Ink,thick] (5.1,3.2)--(7.7,3.2)--(7.7,2.2);\draw[Ink,fill=white] (3.7,2.9) rectangle (5.1,3.5);\node at (4.4,3.2) {Load};\draw[mtaxis] (1.5,3.2)--(3.2,3.2) node[midway,above] {$e^-$};\draw[mtaxis] (5.4,3.2)--(7.1,3.2);
+\end{tikzpicture}\caption{Lithium-ion cell during discharge. The ion and electron paths are separate; their combined transfer maintains charge balance.}\end{figure}
+For a positive-electrode insertion reaction referenced to Li metal,
+\[\mathrm{MO_2+Li\rightarrow LiMO_2},\qquad\Delta_r G=G_{\mathrm{LiMO_2}}-G_{\mathrm{MO_2}}-G_{\mathrm{Li}}.\]
+The quantities are molar Gibbs energies per mole of reaction. From maximum reversible non-expansion work, $\Delta_rG=-n\mathcal FV$ where $n$ is moles of electrons transferred per mole of reaction and $\mathcal F=96485$ C/mol (Faraday constant). Thus
+\begin{keyresult}{Voltage, charge and rate}
+\[V=-\frac{\Delta_rG}{n\mathcal F},\qquad Q_{\rm th}=\frac{n\mathcal F}{3600M_{\rm mass}}\quad\mathrm{Ah/kg}.\]
+Here $M_{\rm mass}$ is the active-material mass in kg per mole of reaction on the chosen mass basis. Voltage depends on Gibbs energy; capacity on transferable charge per mass; rate depends on kinetics.\end{keyresult}
+The full cell voltage is the difference of the positive and negative electrode potentials relative to a common reference. If $n$ moles of electrons are transferred per mole of active formula unit, theoretical capacity in mAh/g is numerically equal to Ah/kg. Energy is $\int V\dd Q$; the estimate $V_{\rm avg}Q$ uses the charge-weighted average voltage. The lecture's rate expression is an activated trend $\exp[-E_a/(RT)]$ for molar activation energy, or $\exp[-E_a/(\kb T)]$ for energy per microscopic event. A diffusion coefficient may be modeled as $D=D_0e^{-E_a/(\kb T)}$, but device rate also depends on length scales, electronic transport and interfacial processes. A high equilibrium voltage does not imply fast charging.
+\begin{workedexample}[unbreakable]{Illustrative voltage and capacity}
+Suppose a host reaction transfers two electrons per formula unit, has $\Delta_rG=-600$ kJ/mol, and the declared active mass is $0.150$ kg/mol. Then
+\[V=\frac{600000}{2(96485)}=3.11\ \mathrm V,\qquad Q_{\rm th}=\frac{2(96485)}{3600(0.150)}=357.35\ \mathrm{Ah/kg}.\]
+At this average voltage the active-material specific energy is about $1111$ Wh/kg. This is not a practical full-cell energy density: both electrode masses, electrolyte, current collectors and inactive materials are excluded. A 1C current would nominally discharge the rated capacity in one hour; 2C would correspond to half an hour if that capacity remained accessible.\end{workedexample}
+A Ragone plot compares specific energy with specific power. Because a large power often incurs larger polarization or reduced accessible capacity, the two metrics cannot generally be inferred from each other by thermodynamics alone. This is the lecture's motivation for considering energy and rate together when designing storage materials.
+\section{DFT and materials discovery}\label{sec:22-7}\index{DFT and materials discovery}
+Lecture 34 closes with density functional theory (DFT) as a way to accelerate materials screening. The many-electron wavefunction is difficult to compute directly for solids. In Kohn--Sham DFT, ground-state electronic density is the basic variable, and an auxiliary noninteracting system is used to reproduce that density. The exchange--correlation functional is approximated in practical calculations. A calculation is therefore a model, not a substitute for physical understanding or validation. The lecture's research illustrations cover photovoltaic screening and battery-material prediction.
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{.35\linewidth}X@{}}\toprule Calculated quantity & Materials-design connection\\\midrule Static total energy & 0 K formation enthalpy approximation, decomposition stability and insertion voltages.\\ Electronic DOS and band structure & Gap estimates, band-edge states and carrier effective mass.\\ Defect formation energies and levels & Equilibrium populations, possible doping and trapping.\\ Migration barriers & Activated hopping and diffusion models, relevant to rate.\\ Finite-temperature free energies & Temperature-dependent phase stability, when thermal contributions are included.\\\bottomrule\end{tabularx}\end{center}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm,every node/.style={font=\small,align=center}]
+\node[draw=Accent,fill=Wash,minimum width=3.6cm,minimum height=1.1cm] (a) {Candidate structures};
+\node[draw=Muted,right=.8cm of a,minimum width=3.3cm,minimum height=1.1cm] (b) {DFT calculations};
+\node[draw=Muted,right=.8cm of b,minimum width=3.6cm,minimum height=1.1cm] (c) {Energies, levels,\\migration barriers};
+\node[draw=Muted,below=of c,minimum width=3.6cm,minimum height=1.1cm] (d) {Thermodynamics\\and kinetics models};
+\node[draw=Muted,left=.8cm of d,minimum width=3.3cm,minimum height=1.1cm] (e) {Screen and rank\\candidates};
+\node[draw=Accent,fill=Wash,left=.8cm of e,minimum width=3.6cm,minimum height=1.1cm] (f) {Experimental\\validation};
+\draw[mtaxis](a)--(b);\draw[mtaxis](b)--(c);\draw[mtaxis](c)--(d);\draw[mtaxis](d)--(e);\draw[mtaxis](e)--(f);
+\end{tikzpicture}\caption{A computational materials-discovery workflow. Models, approximations and experimental validation remain essential.}\end{figure}
+Static DFT energies are not general finite-temperature Gibbs energies. An electronic ground-state calculation can omit configurational disorder, vibrational entropy and excited-state contributions. Common approximate functionals also produce errors in band gaps and relative energies. Migration barriers do not themselves equal a measured diffusivity. ML can speed up exploration, but training data, uncertainty, transferability and physical constraints must still be considered. These qualifications extend the final lecture's message that computation is a tool, not the scientific argument itself.
+\Needspace{9\baselineskip}
+\section{Course synthesis}\label{sec:22-8}\index{Course synthesis}
+The central logic of this course is remarkably consistent. Begin by identifying the system, its constraints, conserved amounts and exchangeable quantities. Select the correct thermodynamic potential. Derive its differential and equilibrium conditions, then introduce a material model or measurements. Compare the possible states on a consistent basis. Only after equilibrium is established should one ask about the rate of approach or kinetic trapping.
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}X@{}}\toprule Problem type & Central method\\\midrule Work and heat & First law and actual process path.\\ Irreversible processes & Entropy of system plus surroundings.\\ Generalized systems & Legendre transforms and Maxwell relations.\\ Phase equilibrium & Equal chemical potentials; slopes from Clapeyron.\\ Solutions & Activities, common tangents and mass balance.\\ Materials stability & Global lower convex hull, not just local energy.\\ Point defects & Reservoir-constrained formation free energy and entropy.\\ Functional materials & Equilibrium property predictions plus kinetics and validation.\\\bottomrule\end{tabularx}\end{center}
+\begin{checkpoint}{Three questions}\begin{enumerate}\item Why does $C_p(T)$ alone not fix the Gibbs-energy difference of two phases?\item Why might a battery with a high equilibrium voltage have poor high-rate capacity?\item What does stability on a static 0 K convex hull fail to establish about a real material?\end{enumerate}\end{checkpoint}
+\begin{recap}{Applications}Calorimetry constrains temperature-dependent free energies. CALPHAD uses assessed phase models to minimize Gibbs energy. Photovoltaics require optical absorption, carrier collection and suitable electronic structure. Batteries require favorable reaction Gibbs energy, capacity, transport and stability. DFT and ML can supply inputs and accelerate screening, but do not replace thermodynamic reasoning or experimental tests.\end{recap}

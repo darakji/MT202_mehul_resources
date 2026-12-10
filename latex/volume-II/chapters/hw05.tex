@@ -1,0 +1,163 @@
+\chapter{Homework 5: Irreversibility et al.}
+\sources{MT202\_Homework5.pdf, pp. 1--2. Volume I, Chapters 6--9.}
+\section{Q1. Claimed heat engine}
+The supplied heat input and rejection magnitudes are $Q_H=100000\,\mathrm{Btu}$ at $400\,\mathrm K$ and $Q_L=40000\,\mathrm{Btu}$ at $200\,\mathrm K$. Claimed work output: $W=16(3412.14)=54594.24\,\mathrm{Btu}$.
+
+\textbf{First law:} For a complete cycle, $\Delta U=0$, and
+\[W_{\rm required}=100000-40000=60000\,\mathrm{Btu}=17.5843\,\mathrm{kWh}.\]
+The stated work is smaller by $5405.76\,\mathrm{Btu}$; the quoted transfers do not close a cyclic energy balance.
+
+\textbf{Second law:} For an engine exchanging heat only with these two reservoirs,
+\[\Delta S_{\rm univ}=-\frac{100000}{400}+\frac{40000}{200}=\boxed{-50\,\mathrm{Btu/K}}<0.\]
+Moreover, the claimed efficiency is $54594.24/100000=54.59\%$, above the Carnot limit $1-200/400=50\%$. Even the efficiency inferred from the heat transfers ($60\%$) exceeds this limit. The engine is not viable as described, regardless of the first-law inconsistency.
+\section{Q2. Improving Carnot efficiency}
+\[\eta=1-\frac{T_L}{T_H},\quad \pd\eta{T_H}{T_L}=\frac{T_L}{T_H^2},\quad \pd\eta{T_L}{T_H}=-\frac1{T_H}.\]
+For equal small magnitudes $\Delta T>0$, raising $T_H$ increases efficiency by $T_L\Delta T/T_H^2$; lowering $T_L$ increases it by $\Delta T/T_H$. The ratio is $T_H/T_L>1$ in favour of lowering the cold temperature.
+
+For equal finite changes, $\eta_{\rm hot}-\eta=T_L\Delta T/[T_H(T_H+\Delta T)]$, whereas $\eta_{\rm cold}-\eta=\Delta T/T_H$. The latter is again larger for $0<\Delta T<T_L$. This is a purely thermodynamic comparison, not an engineering cost comparison. For equal fractional changes the finite comparison differs in size but has the same ordering.
+\section{Q3. Battery powered water lift}
+No. The battery is not a cyclic device operating solely on heat from a single thermal reservoir: its chemical state changes as it discharges. The lifting work is supported by its chemical free-energy decrease, even if it absorbs heat to maintain its temperature.
+
+For a battery exchanging heat with surroundings at temperature $T$ and operating at constant pressure, the first law gives $\Delta H=Q-W_{\rm nonPV,out}$ (only pressure work besides useful work). The second law gives $\Delta S-Q/T\ge0$. Combining,
+\[W_{\rm nonPV,out}\le T\Delta S-\Delta H=-\Delta G.\]
+Electrical work can become gravitational potential energy of water, with motor losses reducing the useful output. The battery cannot repeatedly lift water without recharging or consuming reactants. Restoring its initial state requires energy and entropy accounting; the Kelvin--Planck statement is not violated.
+\section{Q4. Electrical dissipation in a resistor}
+Given $I=10\,\mathrm A$, resistance $25\,\Omega$, $\Delta t=1\,\mathrm s$, $m=0.010\,\mathrm{kg}$, $c_p=836\,\mathrm{J/(kg\,K)}$. Assume constant resistance and heat capacity, negligible mechanical changes and an ideal electrical work source. The electrical work input is
+\[W_{\rm elec}=I^2R_{\rm el}\Delta t=10^2(25)(1)=2500\,\mathrm J.\]
+At constant $T=300\,\mathrm K$ the resistor returns to the same thermal state, so $\Delta S_{\rm res}=0$. At constant pressure with no other energy changes, $Q_{\rm res}=-2500\,\mathrm J$ and $Q_{\rm amb}=+2500\,\mathrm J$.
+\[\boxed{\Delta S_{\rm univ}=0+2500/300=8.333\,\mathrm{J/K}}.\]
+Electrical work transfers energy but not entropy in this idealized accounting.
+
+\textbf{(a) Adiabatically insulated resistor:} $Q=0$. At fixed pressure the electrical input changes enthalpy by $2500\,\mathrm J$. Thus $m c_p=8.36\,\mathrm{J/K}$ and
+\[T_f=300+2500/8.36=599.043\,\mathrm K.\]
+Entropy is a state function. Integrate over an equivalent reversible constant-pressure heating path:
+\[\Delta S_{\rm res}=m c_p\ln(T_f/300)=8.36\ln(599.043/300)=\boxed{5.7814\,\mathrm{J/K}}.\]
+No entropy is exchanged with a heat reservoir. With the ideal work source assumption, $\Delta S_{\rm univ}=\Delta S_{\rm res}$. The process is adiabatic, not isentropic. For a strictly fixed-volume model, $c_V$ would be needed; the problem supplies $c_p$, used here for the solid at fixed pressure or with negligible expansion differences.
+\section{Q5. Combustion and formation of hydrocarbons}
+Ordinary spontaneous combustion is irreversible. For an isolated composite containing fuel, oxidizer, products and surroundings, $\Delta S_{\rm univ}>0$ for the actual burning process. The reaction entropy of the reacting matter alone is not the entropy production of the universe.
+
+For example, at constant $T,p$ with only pressure work, $Q_p=\Delta H_{\rm rxn}$ and $\Delta S_{\rm surroundings}=-\Delta H_{\rm rxn}/T$. Hence
+\[\Delta S_{\rm univ}=\Delta S_{\rm rxn}-\frac{\Delta H_{\rm rxn}}{T}=-\frac{\Delta G_{\rm rxn}}{T}>0\]
+for a spontaneous reaction with finite driving force in this simplified reservoir model.
+
+\textbf{(a)} Photosynthesis uses solar radiation to drive reactions that would not proceed spontaneously under the same conditions in the dark. The resulting biomass can subsequently undergo geological chemical transformations. Neither process is the exact thermodynamic reversal of burning with all surroundings restored. An entropy decrease within a chosen subsystem is permitted if entropy production and export elsewhere more than compensate. Including radiation, the environment and all chemical changes yields $\Delta S_{\rm univ}\ge0$ (strictly positive for the actual irreversible processes). The second law is not disproved.
+\section{Q6. Heating water with one reservoir}
+Assume $1\,\mathrm{kg}$ of liquid water throughout, constant $c_p=4182\,\mathrm{J/(kg\,K)}$, no phase change, and fixed pressure. The heat received is
+\[Q=m c_p(T_f-T_i)=(1)(4182)(373-273)=418200\,\mathrm J.\]
+Entropy changes:
+\begin{align*}
+\Delta S_{\rm water}&=\int_{273}^{373}\frac{4182}{T}\dd T=\boxed{1305.23\,\mathrm{J/K}},\\
+\Delta S_{\rm reservoir}&=-\frac{418200}{373}=\boxed{-1121.18\,\mathrm{J/K}},\\
+\Delta S_{\rm univ}&=1305.23-1121.18=\boxed{184.05\,\mathrm{J/K}}>0.
+\end{align*}
+The transfer is irreversible because the initial temperature difference is finite.
+
+\textbf{(a)} Use a succession of reservoirs with temperatures infinitesimally above the water temperature. In the reversible limit, each supplies $\delta Q=m c_p\dd T$ and loses $\delta Q/T$ entropy, exactly balancing the water entropy gain:
+\[\Delta S_{\rm reservoirs}=-\int_{273}^{373}\frac{4182}{T}\dd T=-1305.23\,\mathrm{J/K},\quad \boxed{\Delta S_{\rm univ}=0}.\]
+\section{Q7. Fundamental equations of a monatomic ideal gas}
+Let $s_0$ be the molar entropy at $T_0,v_0$ of the same gas, $p_0=RT_0/v_0$, $v=V/N$, $s=S/N$. Choose the conventional internal-energy zero for which $U=\tfrac32NRT$. Then $H=\tfrac52NRT$, $c_V=3R/2$, $c_p=5R/2$.
+
+From $T\dd S=\dd U+p\dd V$ at fixed $N$,
+\[\dd s=c_V\frac{\dd T}{T}+R\frac{\dd v}{v}.\]
+Integration, with the molar reference entropy encoding the species-dependent constant, yields
+\[s=s_0+\frac32R\ln(T/T_0)+R\ln(v/v_0).\]
+Solving for $T$ gives the energy representation
+\[U(S,V,N)=\frac32NRT_0\left(\frac{Nv_0}{V}\right)^{2/3}\exp\left[\frac{2(S/N-s_0)}{3R}\right].\]
+Check extensivity: scaling $S,V,N$ by the same factor leaves $S/N,V/N$ invariant and scales $U$ by that factor.
+
+\textbf{Enthalpy:} $H=U+pV$ and $\dd H=T\dd S+V\dd p+\mu\dd N$. Replace $v$ by $RT/p$ in $s$:
+\[s=s_0+c_p\ln(T/T_0)-R\ln(p/p_0).\]
+Hence $T=T_0\exp[(s-s_0)/c_p](p/p_0)^{R/c_p}$ and
+\[\boxed{H(S,p,N)=\frac52NRT_0\left(\frac{p}{p_0}\right)^{2/5}\exp\left[\frac{2(S/N-s_0)}{5R}\right]}.\]
+
+\textbf{Helmholtz energy:} $F=U-TS$, natural variables $T,V,N$. Direct substitution gives
+\[\boxed{F(T,V,N)=NT\left[\frac32R-s_0-\frac32R\ln(T/T_0)-R\ln\frac{V}{Nv_0}\right]}.\]
+For instance $-(\partial F/\partial V)_{T,N}=NRT/V=p$.
+
+\textbf{Gibbs energy:} $G=H-TS$ with natural variables $T,p,N$. Using the pressure entropy representation,
+\[\boxed{G(T,p,N)=NT\left[\frac52R-s_0-\frac52R\ln(T/T_0)+R\ln(p/p_0)\right]}.\]
+Its pressure derivative gives $NRT/p=V$. Both $-F_T$ and $-G_T$ give the correct entropy at their respective fixed variables. These are fundamental equations, not just definitions of the potentials. The reference state makes all logarithms dimensionless. An alternative energy zero $u_*$ adds $Nu_*$ consistently to all four energy potentials.
+\section{Q8. Heat capacity along a polytropic path}
+For a mechanically reversible path $pV^c=k$, at fixed $N$, log differentiation gives $\dd p/p=-c\dd V/V$. The ideal-gas equation gives
+\[\frac{\dd T}{T}=\frac{\dd p}{p}+\frac{\dd V}{V}=(1-c)\frac{\dd V}{V}.\]
+Using $\delta Q=\dd U+p\dd V$,
+\[\delta Q=C_V\dd T+NRT\frac{\dd V}{V}=\left(C_V+\frac{NR}{1-c}\right)\dd T.\]
+Because $C_p-C_V=NR$,
+\[\boxed{C_{\rm poly}=\frac{C_p-cC_V}{1-c}}\qquad(c\ne1).\]
+The formula also holds for molar or mass-specific capacities if the same basis is used for every term. $c=0$ gives $C_p$; as $c\to\infty$, $C_{\rm poly}\to C_V$. $c=1$ is isothermal, so the ratio of heat to temperature change is not a finite heat capacity.
+
+\textbf{(a)} At $c=\gamma=C_p/C_V$, the numerator vanishes, so $\boxed{C_{\rm poly}=0}$. This corresponds to a reversible adiabat for constant $\gamma$. A path heat capacity can be negative without contradicting positive equilibrium $C_p$ or $C_V$.
+\section{Q9. Massieu functions}
+Start in the entropy representation:
+\[\dd S=\frac1T\dd U+\frac pT\dd V-\frac\mu T\dd N.\]
+Define $a=1/T$, $b=p/T$. In the Legendre convention used in Volume I, subtract each transformed coordinate multiplied by its entropy slope.
+
+\textbf{Enthalpy analogue} (transform $V$):
+\begin{align*}\Psi_H&=S-bV,\\
+\dd\Psi_H&=a\dd U+b\dd V-\frac\mu T\dd N-b\dd V-V\dd b\\
+&=a\dd U-V\dd b-\frac\mu T\dd N.\end{align*}
+Thus $\boxed{\Psi_H(U,p/T,N)=S-pV/T}$. It is not $-H/T$.
+
+\textbf{Helmholtz analogue} (transform $U$):
+\[\Psi_F=S-aU,\quad\dd\Psi_F=-U\dd a+b\dd V-\frac\mu T\dd N.\]
+Hence $\boxed{\Psi_F(1/T,V,N)=-F/T}$.
+
+\textbf{Gibbs analogue} (transform both):
+\[\Psi_G=S-aU-bV,\quad\dd\Psi_G=-U\dd a-V\dd b-\frac\mu T\dd N.\]
+Hence $\boxed{\Psi_G(1/T,p/T,N)=-G/T}$. All have units of entropy. In contrast with energy potentials, the entropy-based potentials are maximized under the corresponding reservoir constraints. Sign conventions for Massieu functions vary; the definitions and differentials above fix ours.
+\section{Q10. Dielectric Carnot cycle}
+Use the course convention for total polarization $\rho$, electric field $E$ and fixed volume $V$:
+\[\dd U=T\dd S+E\dd\rho,\quad \dd F=-S\dd T+E\dd\rho.\]
+The Maxwell relation gives
+\[\pd S\rho T=-\pd ET\rho,\quad \dd S=\frac{C_\rho}{T}\dd T-\pd ET\rho\dd\rho.\]
+For an ideal dielectric, $U=U(T)$ and thus
+\[0=\pd U\rho T=E-T\pd ET\rho.\]
+Therefore $E=T h(\rho)$ for some function $h$. The usual linear Curie dielectric has $E=kT\rho$ with $k>0$, and for constant $C_\rho$,
+\[S=C_\rho\ln(T/T_*)-\tfrac12 k\rho^2+S_*;\qquad T=T_1\exp\left[\frac{k(\rho^2-\rho_1^2)}{2C_\rho}\right]\]
+on an isentrope. This explicitly fixes the adiabat curvature. For positive $\rho$, isothermal depolarization absorbs heat, while polarization releases heat.
+
+Choose $T_H>T_L$ and positive polarizations such that $\rho_A>\rho_B>\rho_C>0$, with $\rho_D>\rho_C$, and $\rho_A^2-\rho_D^2=\rho_B^2-\rho_C^2=(2C_\rho/k)\ln(T_H/T_L)$. The engine cycle is:
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=*]
+\item $A\to B$: isothermal depolarization at $T_H$; $\Delta S>0$, $Q_H=T_H\Delta S>0$.
+\item $B\to C$: reversible adiabatic depolarization; temperature falls to $T_L$.
+\item $C\to D$: isothermal polarization at $T_L$; $Q_{CD}=-T_L\Delta S<0$.
+\item $D\to A$: reversible adiabatic polarization; temperature rises to $T_H$.
+\end{enumerate}
+\textbf{(a)} The $T$--$S$ diagram is a clockwise rectangle. The $E$--$\rho$ diagram is counterclockwise because work on the dielectric is $\int E\dd\rho$ (positive generalized work term), so net work delivered is the negative of that integral.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mtplot,width=.48\linewidth,height=6cm,xlabel={$\rho$ (scaled)},ylabel={$E$ (scaled)},xmin=1.15,xmax=3.32,ymin=0.9,ymax=6.65,ticks=none,clip=false]
+\addplot[Accent,very thick,domain=2:3,samples=2]{2*x};
+\addplot[Accent,very thick,dashed,domain=1.41421356:2,samples=60]{2*x*exp(ln(2)*(x^2-4)/2)};
+\addplot[Accent,very thick,domain=1.41421356:2.64575131,samples=2]{x};
+\addplot[Accent,very thick,dashed,domain=2.64575131:3,samples=60]{x*exp(ln(2)*(x^2-7)/2)};
+\draw[->,Accent,thick] (axis cs:2.65,5.3)--(axis cs:2.35,4.7);
+\draw[->,Accent,thick] (axis cs:1.8,2.76637533)--(axis cs:1.7,2.31423400);
+\draw[->,Accent,thick] (axis cs:1.8,1.8)--(axis cs:2.1,2.1);
+\draw[->,Accent,thick] (axis cs:2.79,3.66119629)--(axis cs:2.84,4.10872545);
+\addplot[only marks,mark=*,Ink] coordinates {(3,6) (2,4) (1.41421356,1.41421356) (2.64575131,2.64575131)};
+\node[above right] at (axis cs:3,6) {A};\node[above left] at (axis cs:2,4) {B};\node[below left] at (axis cs:1.41421356,1.41421356) {C};\node[below right] at (axis cs:2.64575131,2.64575131) {D};
+\node[above left,font=\small] at (axis cs:2.55,5.1) {$T_H$};\node[below,font=\small] at (axis cs:2.05,2.05) {$T_L$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[->,Ink] (0,0)--(4.6,0) node[right] {$S$};\draw[->,Ink] (0,0)--(0,4.6) node[above] {$T$};
+\draw[Muted,dotted] (0,3.8) node[left] {$T_H$}--(1.1,3.8);\draw[Muted,dotted] (0,1.4) node[left] {$T_L$}--(1.1,1.4);
+\fill[Accent!8] (1.1,1.4) rectangle (3.8,3.8);
+\draw[Accent,very thick] (1.1,3.8) node[above left]{A}--(3.8,3.8) node[above right]{B}--(3.8,1.4) node[below right]{C}--(1.1,1.4) node[below left]{D}--cycle;
+\draw[->,Accent,thick] (2.1,3.8)--(2.8,3.8);\draw[->,Accent,thick] (3.8,2.9)--(3.8,2.25);\draw[->,Accent,thick] (2.8,1.4)--(2.1,1.4);\draw[->,Accent,thick] (1.1,2.25)--(1.1,2.9);
+\draw[Muted,dotted] (1.1,1.4)--(1.1,0) node[below] {$S_A$};\draw[Muted,dotted] (3.8,1.4)--(3.8,0) node[below] {$S_B$};
+\end{tikzpicture}
+\caption{A consistent Curie-model dielectric cycle ($k=1$, $C_\rho=1/\ln2$, $T_H=2$, $T_L=1$ in scaled units), and the corresponding entropy rectangle. Dashed lines in the left plot are isentropes; arrows indicate engine operation.}
+\end{figure}
+\Needspace{6\baselineskip}\textbf{(b) Efficiency.} The printed equation of state is $\rho/V=(a+b/T)E$, giving $E=T\rho/[V(aT+b)]$. At fixed volume,
+\[\pd ET\rho=\frac{b\rho}{V(aT+b)^2},\quad E-T\pd ET\rho=\frac{aT^2\rho}{V(aT+b)^2}.\]
+The general EOS with $a\ne0$ is therefore incompatible with $U=U(T)$ over a finite polarization interval. The ideal dielectric assumption is consistent for $a=0$ (and $b>0$), in which case $k=1/(Vb)$. Even for a nonideal dielectric, a reversible Carnot cycle between the same two temperatures has the same efficiency; the curves and heat amounts may differ.
+
+In a reversible cycle, the two adiabats have $\Delta S=0$ and the entropy changes of the isotherms are opposite. Thus
+\begin{align*}Q_H&=T_H\Delta S,\qquad Q_L=-T_L\Delta S,\\
+\Delta U_{\rm cycle}&=0=Q_H+Q_L+W_{\rm on,net},\\
+-W_{\rm on,net}&=(T_H-T_L)\Delta S,\\
+\eta&=\frac{-W_{\rm on,net}}{Q_H}=\boxed{1-\frac{T_L}{T_H}}.
+\end{align*}
+This is identical to the ideal-gas Carnot efficiency. It depends only on the two reservoir temperatures and reversibility, not on the working substance.

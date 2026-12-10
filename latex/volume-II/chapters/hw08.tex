@@ -1,0 +1,161 @@
+\chapter{Homework 8: Clapeyron and Clausius 2.0}
+\sources{MT202\_Homework8.pdf, pp. 1--2. Volume I, Chapters 10--13.}
+\section{Q1. Throttling liquid carbon dioxide}
+The supplied $p$--$T$ diagram places the triple point at about $216.55\,\mathrm K$ and $5.11\,\mathrm{atm}$. The final pressure, $1\,\mathrm{atm}$, lies below the triple-point pressure; liquid CO$_2$ is not the stable condensed phase there. The stated final temperature $194.5\,\mathrm K$ is the sublimation temperature to the precision intended by the question. The diagram thus permits solid--gas coexistence. The phase amounts must be determined from the enthalpy balance, not from $T$ and $p$ alone.
+
+\textbf{(a) Gas fraction.} For steady adiabatic throttling with no shaft work and negligible kinetic and potential energy differences, $h_f=h_i=24.2\,\mathrm{kJ/mol}$. At the outlet,
+\begin{align*}
+h_s&=6.75\,\mathrm{kJ/mol},\\
+h_g&=h_s+\Delta h_{\rm sub}=6.75+25.1=31.85\,\mathrm{kJ/mol}.
+\end{align*}
+If $f_g=N_g/N$, the mixture enthalpy is
+\begin{align*}
+h_f&=(1-f_g)h_s+f_gh_g,\\
+f_g&=\frac{h_i-h_s}{h_g-h_s}=\frac{24.2-6.75}{25.1}=0.695219.
+\end{align*}
+Therefore $\boxed{f_g=69.52\%,\quad f_s=30.48\%}$. Since $h_s<h_i<h_g$, both phases are present. The molar and mass fractions agree for the same chemical substance. The result uses the handout's rounded sublimation point; no precise equilibrium prediction at a temperature differing slightly from that point is implied.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\draw[mtaxis](0,0)--(9,0)node[right]{$h$ (kJ/mol)};
+\draw[mtcurve,very thick](1,0)--(8,0);
+\foreach \x/\h/\lab in {1/6.75/Solid,5.8665/24.2/Outlet mixture,8/31.85/Gas}{\node[mtpoint]at(\x,0){};\node[below=5pt]at(\x,0){\h};\node[above=7pt]at(\x,0){\lab};}
+\draw[<->,Muted](1,-.8)--(5.8665,-.8)node[midway,below]{$17.45$};\draw[<->,Muted](5.8665,-.8)--(8,-.8)node[midway,below]{$7.65$};
+\node[align=center] at(4.5,1.05){$p=1\,\mathrm{atm}$, $T\simeq194.5\,\mathrm K$};
+\end{tikzpicture}\caption{Enthalpy lever rule at the outlet coexistence state. The inlet enthalpy equals that of the outlet mixture. The lengths are proportional to enthalpy differences.}\end{figure}
+\section{Q2. Entropy versus volume during a first-order transition}
+Consider a fixed amount $N$ of a pure substance undergoing equilibrium coexistence of two phases $\alpha,\beta$ at fixed $T,p$ on their phase boundary. Neglect interfacial excess contributions. With $N_\beta$ the number of moles in phase $\beta$,
+\begin{align*}
+V&=(N-N_\beta)v_\alpha+N_\beta v_\beta=Nv_\alpha+N_\beta\Delta v,\\
+S&=(N-N_\beta)s_\alpha+N_\beta s_\beta=Ns_\alpha+N_\beta\Delta s.
+\end{align*}
+If $\Delta v\ne0$, eliminate $N_\beta=(V-Nv_\alpha)/\Delta v$ to obtain
+\[\boxed{S=Ns_\alpha+\frac{\Delta s}{\Delta v}(V-Nv_\alpha).}\]
+This is an affine linear function of $V$ between the pure-phase endpoints. Its slope is $\Delta s/\Delta v=(\dd p/\dd T)_{\rm coex}$. The intercept depends on the chosen entropy and volume references. If $\Delta v=0$ and $\Delta s\ne0$, volume cannot distinguish the two phases and the claimed single-valued function is not defined. The relation is for changing phase fractions at a fixed coexistence state, not for an arbitrary path along a varying-$T,p$ coexistence line.
+
+\textbf{(a) Relation between $\Delta U$ and $\Delta H$.} At fixed coexistence pressure,
+\[\Delta U=\Delta H-p\Delta V.\]
+From Clapeyron, using differences with consistent normalization,
+\[\frac{\dd p}{\dd T}=\frac{\Delta H}{T\Delta V}\quad\Rightarrow\quad p\Delta V=\Delta H\frac pT\frac{\dd T}{\dd p}.\]
+But $\dd\ln T/\dd\ln p=(p/T)(\dd T/\dd p)$, so
+\[\boxed{\Delta U=\Delta H\left(1-\frac{\dd\ln T}{\dd\ln p}\right).}\]
+The logarithmic derivative is taken along coexistence. This form requires positive $p,T$ and a defined inverse slope (or an appropriate finite limit). If $\Delta H=0$ and $\Delta V\ne0$, use $\Delta U=-p\Delta V$ directly rather than the indeterminate product $0\times\infty$.
+\section{Q3. Isentropic compression until ice starts melting}
+Given $T_i=270\,\mathrm K$, $p_i=101325\,\mathrm{Pa}$, $c_p=2010\,\mathrm{J/(kg\,K)}$, $v=1.09\times10^{-3}\,\mathrm{m^3/kg}$ and $\alpha_V=1.58\times10^{-4}\,\mathrm{K^{-1}}$. Use the mass-specific Gibbs differential $\dd g=-s\dd T+v\dd p$ to write
+\[\dd s=\frac{c_p}{T}\dd T-v\alpha_V\dd p.\]
+For an isentrope,
+\begin{align*}
+a=\left.\frac{\dd p}{\dd T}\right|_s&=\frac{c_p}{Tv\alpha_V}\\
+&=\frac{2010}{270(1.09\times10^{-3})(1.58\times10^{-4})}\\
+&=4.3226364\times10^7\,\mathrm{Pa/K}.
+\end{align*}
+Hold this slope constant as directed. The solid's path is $p=p_i+a(T-270)$. The melting curve has slope $b=-1.35\times10^7\,\mathrm{Pa/K}$; using the ordinary atmospheric melting point $T_m^0=273.15\,\mathrm K$ as the reference, its equation is $p=p_i+b(T-273.15)$. At onset of melting,
+\begin{align*}
+a(T_*-270)&=b(T_*-273.15),\\
+T_*&=\frac{270a-273.15b}{a-b}=\boxed{270.750\,\mathrm K},\\
+p_*&=101325+4.3226364\times10^7(270.749651-270)\\
+&=\boxed{32.506\,\mathrm{MPa}}.
+\end{align*}
+For the rounded lecture reference $T_m^0=273\,\mathrm K$, $T_*=270.714\,\mathrm K$, $p_*\simeq30.96\,\mathrm{MPa}$. The solid warms slightly while its equilibrium melting temperature decreases as pressure rises. The calculation ends at the first onset of melting, not after complete melting.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mtplot,width=.78\linewidth,height=5.2cm,xlabel={$T$ (K)},ylabel={$p$ (MPa)},xmin=269.7,xmax=273.5,ymin=0,ymax=55,xtick={270,271,272,273},ytick={0,10,20,30,40,50},legend pos=north east,legend cell align=left]
+\addplot[Accent,thick,domain=269.7:273.15,samples=2]{.101325-13.5*(x-273.15)};\addlegendentry{Melting boundary}
+\addplot[Muted,very thick,domain=270:270.749651,samples=2]{.101325+43.226364*(x-270)};\addlegendentry{Solid isentrope}
+\addplot[only marks,mark=*,Accent] coordinates{(270,.101325)(270.749651,32.50603)(273.15,.101325)};
+\draw[densely dashed,Muted](axis cs:270.749651,0)--(axis cs:270.749651,32.50603)--(axis cs:269.7,32.50603);
+\node[anchor=south west,font=\scriptsize] at(axis cs:270.749651,32.50603){Onset};
+\node[font=\scriptsize]at(axis cs:270.1,12){Solid};\node[font=\scriptsize]at(axis cs:272.5,22){Liquid};
+\end{axis}\end{tikzpicture}\caption{Numerically plotted ice melting boundary and the calculated isentrope. Their intersection gives the pressure and temperature of incipient melting.}\end{figure}
+\section{Q4. Vapour pressure and melting estimate for lithium}
+For an ideal vapour with negligible liquid molar volume, the Clapeyron equation becomes
+\[\frac{\dd\ln p}{\dd T}=\frac{\Delta h_{\rm vap}}{RT^2}.\]
+With constant $\Delta h_{\rm vap}=156000\,\mathrm{J/mol}$, integrate from $p_b=1\,\mathrm{atm}$ at $T_b=1620\,\mathrm K$ to $T=1000\,\mathrm K$:
+\begin{align*}
+\ln(p_l^*/\mathrm{atm})&=\frac{156000}{8.314}\left(\frac1{1620}-\frac1{1000}\right),\\
+p_l^*&=\boxed{7.6083\times10^{-4}\,\mathrm{atm}}\simeq77.09\,\mathrm{Pa}.
+\end{align*}
+\textbf{(a) Intersection of vapour-pressure curves.} The solid relation is $\ln(p_s^*/\mathrm{atm})=13.049-19314/T$. The liquid relation from above is
+\[\ln(p_l^*/\mathrm{atm})=B/1620-B/T,\qquad B=156000/8.314=18763.53\,\mathrm K.\]
+Equate the two relations:
+\begin{align*}
+13.049-19314/T_*&=B/1620-B/T_*,\\
+T_*&=\frac{19314-B}{13.049-B/1620}=\boxed{375.34\,\mathrm K}.
+\end{align*}
+The corresponding pressure is $p_*=\exp(13.049-19314/T_*)\,\mathrm{atm}\simeq2.09\times10^{-17}\,\mathrm{atm}$. Both vapour-pressure relations intersect at solid--liquid--vapour coexistence, i.e., an estimated \emph{triple point}. The handout calls the requested temperature the standard melting point; identifying these temperatures requires neglecting the pressure dependence of the solid--liquid melting temperature from $p_*$ to 1 atm. No melting volume or latent heat is supplied to calculate that correction. The result is also sensitive to extrapolation of the constant-latent-heat fit and is not claimed to be an accurate measured melting point.
+\section{Q5. Silver in an evacuated chamber}
+At $1500\,\mathrm K$, the temperature exceeds the supplied atmospheric melting point $1235\,\mathrm K$. Silver expands upon melting, so the ordinary melting slope is positive; the low chamber pressure favors liquid rather than solid if a condensed phase is present. Using Ag's usual molar mass $107.8682\,\mathrm{g/mol}$ (not provided in the handout), the total amount is
+\[N=100/107.8682=0.927057\,\mathrm{mol}.\]
+First compute the saturation pressure of liquid Ag using the given equation:
+\begin{align*}
+p_l^*&=\exp\left(12.5-\frac{30671}{1500}\right)\,\mathrm{atm}\\
+&=3.53604\times10^{-4}\,\mathrm{atm}=35.829\,\mathrm{Pa}.
+\end{align*}
+The trial pressure if all silver were gaseous is
+\[p_{\rm trial}=\frac{NRT}{V}=0.927057(8.314)(1500)/1=11561.3\,\mathrm{Pa}.\]
+Since $p_{\rm trial}>p_l^*$, all-gas equilibrium is impossible. The pressure is pinned to $p_l^*$ by liquid--vapour coexistence. Neglect the volume of the condensed silver relative to $1\,\mathrm{m^3}$:
+\begin{align*}
+N_g&=\frac{p_l^*V}{RT}=\frac{35.829(1)}{8.314(1500)}=0.002873\,\mathrm{mol},\\
+N_l&=N-N_g=0.92418\,\mathrm{mol},\\
+f_g&=\frac{N_g}{N}=0.003099,\qquad f_l=1-f_g=0.996901.
+\end{align*}
+Thus the equilibrium state is $\boxed{0.310\%\text{ vapour},\quad 99.690\%\text{ liquid}}$, with no solid. Masses are approximately 0.310 g and 99.690 g. The melting enthalpy is not needed for the calculation because temperature is controlled rather than energy. The answer assumes bulk equilibrium, no competing phases and negligible condensed volume.
+\section{Q6. Warming required for 20\% higher rainfall in the toy model}
+The problem assumes rainfall is proportional to the mean water vapour pressure. To estimate it with saturation pressure, assume that the over-ocean relative humidity remains unchanged (in particular, saturated air satisfies this). Under those assumptions the required pressure ratio is $p_2^*/p_1^*=1.20$. Use $T_1=16+273.15=289.15\,\mathrm K$, $\Delta h_{\rm vap}=40600\,\mathrm{J/mol}$ and a constant latent heat:
+\begin{align*}
+\ln(1.20)&=\frac{40600}{8.314}\left(\frac1{289.15}-\frac1{T_2}\right),\\
+T_2&=\left[\frac1{289.15}-\frac{8.314}{40600}\ln(1.20)\right]^{-1}\\
+&=292.306\,\mathrm K=19.156^\circ\mathrm C,\\
+\Delta T&=292.306-289.15=\boxed{3.16\,\mathrm K}.
+\end{align*}
+The estimated threshold is a warming of about $3.16^\circ\mathrm C$ relative to the question's assumed baseline. This is a conditional thermodynamic model calculation using the supplied temperature and rainfall proportionality; it is not a validated flood-risk or climate forecast.
+\section{Q7. Relative humidity, cooling and dew point}
+Let the initial temperature be $T_i=28+273.15=301.15\,\mathrm K$ with relative humidity $r_i=0.60$, and the night temperature be $T_f=288.15\,\mathrm K$. Interpret unchanged humidity as unchanged water vapour content at approximately constant total pressure \emph{before} condensation; the initial partial pressure is $p_v=0.60p^*(T_i)$. For the trial state without condensation,
+\begin{align*}
+\frac{p^*(T_i)}{p^*(T_f)}&=\exp\left[\frac{40600}{8.314}\left(\frac1{288.15}-\frac1{301.15}\right)\right],\\
+r_{f,\rm trial}&=\frac{p_v}{p^*(T_f)}=0.60\frac{p^*(T_i)}{p^*(T_f)}=1.2470.
+\end{align*}
+The trial humidity is $124.70\%$, so equilibrium saturation must be reached before 15$^\circ$C. To compute the dew point set $p^*(T_d)=0.60p^*(T_i)$:
+\begin{align*}
+\ln(0.60)&=\frac{40600}{8.314}\left(\frac1{301.15}-\frac1{T_d}\right),\\
+T_d&=\left[\frac1{301.15}-\frac{8.314}{40600}\ln(0.60)\right]^{-1}\\
+&=291.953\,\mathrm K=\boxed{18.80^\circ\mathrm C}.
+\end{align*}
+Because the forecast minimum lies below the dew point, condensation is thermodynamically possible. Equilibrium relative humidity after condensation is 100\%, not 124.7\%. Condensation could produce dew or fog; rainfall is not guaranteed. If the question literally means that the \emph{relative} humidity stays fixed at 60\%, it never reaches saturation. The intended reading is constant moisture content before condensation.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[mtplot,width=.8\linewidth,height=5.3cm,xlabel={$T$ ($^\circ$C)},ylabel={$p_v/p^*(28^\circ\mathrm C)$},xmin=14,xmax=29,ymin=.38,ymax=1.10,xtick={15,18.8,23,28},xticklabels={15,18.8,23,28},ytick={.4,.6,.8,1},legend pos=north west,legend cell align=left]
+\addplot[Accent,thick,domain=14:29,samples=100]{exp(40600/8.314*(1/301.15-1/(x+273.15)))};\addlegendentry{Saturation pressure}
+\addplot[Muted,thick,dashed,domain=15:28,samples=2]{.6};\addlegendentry{No-condensation trial}
+\addplot[Accent,very thick,domain=15:18.802871,samples=30]{exp(40600/8.314*(1/301.15-1/(x+273.15)))};
+\draw[-{Stealth},Ink] (axis cs:27,.6)--(axis cs:24,.6);
+\draw[-{Stealth},Ink] (axis cs:18.2,.579589)--(axis cs:16.4,.522238);
+\addplot[only marks,mark=*,Accent] coordinates{(28,.6)(18.802871,.6)(15,.48115)};
+\node[font=\scriptsize,anchor=north west]at(axis cs:18.9,.59){Dew point};
+\end{axis}\end{tikzpicture}\caption{Calculated saturation pressure and constant-partial-pressure cooling trial. Once the dew point is reached, equilibrium follows the saturation curve as vapour condenses. The horizontal trial extension is not the actual equilibrium path.}\end{figure}
+\section{Q8. Thermal expansion at fixed field versus fixed magnetic moment}
+Consider a smooth single-phase bulk magnetic material at fixed amount and pressure, with total magnetic moment $M'$ and $H'=\mu_0 H$. Use the six-response framework of Lecture 21. The Gibbs potential including the magnetic Legendre transform obeys
+\[\dd G_m=-S\dd T+V\dd p-M'\dd H'.\]
+Define the response coefficients in the following normalization:
+\begin{align*}
+\alpha_{V,H'}&=\frac1V\pd VT{p,H'},& \alpha_{V,M'}&=\frac1V\pd VT{p,M'},\\
+\gamma&=\frac1V\pd V{H'}{T,p},&\chi&=\frac1V\pd {M'}{H'}{T,p},\\
+\beta&=\pd {M'}T{p,H'}.&&
+\end{align*}
+Here $\gamma$ is the volume magnetostriction response to field, $\chi$ is susceptibility per volume in the $H'$ convention, and $\beta$ is the total moment's temperature derivative. The Maxwell relation from $G_{pH'}=G_{H'p}$ is $V\gamma=-\pd{M'}p{T,H'}$.
+
+At fixed pressure,
+\begin{align*}
+\dd V&=V\alpha_{V,H'}\dd T+V\gamma\dd H',\\
+\dd M'&=\beta\dd T+V\chi\dd H'.
+\end{align*}
+To keep $M'$ constant, impose $\dd M'=0$, assuming $\chi\ne0$:
+\[\pd{H'}T{p,M'}=-\frac{\beta}{V\chi}.\]
+Substitute into $\dd V$ and divide by $V\dd T$:
+\[\boxed{\alpha_{V,M'}=\alpha_{V,H'}-\frac{\gamma\beta}{V\chi}.}\]
+Equivalently, $\alpha_{V,H'}-\alpha_{V,M'}=\gamma\beta/(V\chi)$. This same expression can be written directly as the product of the two cross derivatives divided by $V(\partial M'/\partial H')_{T,p}$, so differing definitions of magnetic coefficients do not change the result.
+
+\textbf{(a) Which is larger?} For positive susceptibility, the sign of the difference is the sign of $\gamma\beta$. If $\gamma>0$ and $\beta<0$, then $\alpha_{V,M'}>\alpha_{V,H'}$. If $\gamma\beta>0$, the reverse holds. There is no universal inequality between the two expansion coefficients: stability restricts the magnitudes of cross-responses but not their signs.
+
+\textbf{(b) Nearly zero fixed-field expansion.} Yes. Write
+\[\alpha_{V,H'}=\alpha_{V,M'}+\frac{\gamma\beta}{V\chi}.\]
+A positive fixed-moment expansion can be cancelled by a negative magnetovolume term. At fixed field, heating may reduce magnetic order or moment ($\beta<0$); if the higher-moment state favors a larger volume ($\gamma>0$), the magnetic response contributes contraction and can offset ordinary thermal expansion. This is a qualitative mechanism for low-expansion magnetic alloys. The referenced Handout 3 is not present in the supplied archive, so no particular data or mechanism unique to that handout is assumed.

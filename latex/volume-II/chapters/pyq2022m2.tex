@@ -1,0 +1,62 @@
+\chapter{2022 Midterm 2}
+\sources{ThermoFall26/PYQs/2022/2022.pdf, pp. 3--4. Maximum 25 marks plus 2 bonus. Volume I, Chapters 7--13.}
+\section{Q1. BCC, HCP and FCC iron (14 marks)}
+Use the paper's idealized inputs, not real-world iron phase boundaries. Let $\Delta$ denote HCP minus BCC. Interpret the given $0.097$ eV/atom as the enthalpy difference relative to BCC; the reference enthalpy of BCC is otherwise unspecified. Take room temperature as $298$ K. Convert using $1$ eV/atom $=96485$ J/mol and interpret the printed molar-mass unit as g/mol.
+\begin{align*}
+\Delta h&=0.097(96485)=9359.05\ \mathrm{J/mol},\\
+ v_B&=(56/8)\,10^{-6}=7.000\times10^{-6}\ \mathrm{m^3/mol},\\
+ v_H&=(56/9)\,10^{-6}=6.22222\times10^{-6}\ \mathrm{m^3/mol},\\
+ \Delta v&=-7.77778\times10^{-7}\ \mathrm{m^3/mol}.
+\end{align*}
+At coexistence $g_H=g_B$, so $\Delta s=\Delta h/T$ and $\dd p/\dd T=\Delta s/\Delta v=\Delta h/(T\Delta v)$. Using constant $\Delta h,\Delta v$ as instructed,
+\[p(T)=120\ \mathrm{atm}+\frac{\Delta h}{\Delta v}\ln(T/298).\]
+At 400 K, $\Delta h/\Delta v=-1.20331\times10^{10}$ Pa and
+\[p(400)=120(101325)-1.20331\times10^{10}\ln(400/298)
+=\boxed{-3.530\times10^9\ \mathrm{Pa}}\quad(-34839\ \mathrm{atm}).\]
+The negative-pressure extrapolation is not a positive hydrostatic compression requirement. In the supplied model HCP is favored over BCC already at ambient pressure at 400 K; no positive additional pressure is needed for that pair. This is not a realistic Fe phase prediction. The assumption of invariant enthalpies and unequal constant volumes is not globally exact ($\partial h/\partial p=v-Tv_T$); this integration is the specified approximate coexistence model.
+
+\textbf{(a) (2 marks).} With $H'=\mu_0H$, molar magnetic moment $m'$, use $\dd g=-s\dd T+v\dd p-m'\dd H'$. At fixed $p$ and coexistence,
+\[0=-\Delta s\dd T-\Delta m'\dd H',\quad \boxed{\frac{\dd T_c}{\dd H'}=-\frac{\Delta m'}{\Delta s}>0}.\]
+HCP is nonmagnetic, BCC has positive moment along the applied field, so $\Delta m'<0$; the positive enthalpy difference gives $\Delta s>0$. Increasing the aligned field stabilizes BCC, raising the transition temperature. For a domain-averaged zero-field moment the initial slope may vanish; integrating the positive-field response still favors BCC.
+
+\textbf{(a.i) (2 marks).} At fixed pressure the HCP chemical potential has the steeper negative slope because $s_H>s_B$. The applied field lowers the BCC curve by $\int_0^{H'}m'_B\dd H'$, leaving HCP unchanged in the stated model. The crossing moves to higher temperature.
+\begin{figure}[H]\centering\includegraphics[width=.82\linewidth]{figures/pyq22_fe.pdf}\caption{Local, illustrative chemical-potential branches at 120 atm. The zero-field crossing is 298 K; a positive aligned field lowers BCC and moves the crossing right. The arbitrary vertical reference and illustrative magnetic energy are not measured iron data.}\end{figure}
+\textbf{(b) (2 marks).} At fixed $T$, $0=\Delta v\dd p-\Delta m'\dd H'$, so $\boxed{\dd p_c/\dd H'=\Delta m'/\Delta v>0}$. Since both differences are negative, greater pressure is needed to compensate magnetic stabilization of BCC.
+
+\textbf{(c) (2 marks).} For FCC minus BCC, $\Delta h_F=0.150(96485)=14472.75$ J/mol, $\Delta v_F=(56/8.5-56/8)10^{-6}=-4.11765\times10^{-7}$ m$^3$/mol. At the zero-field transition $1185$ K, $\Delta s_F=\Delta h_F/1185>0$. Thus $\dd T_c/\dd p=\Delta v_F/\Delta s_F<0$: compression lowers the BCC--FCC transition temperature since FCC is denser.
+
+\textbf{(d) (2 marks).} The unary phase rule permits a triple point ($F=1-3+2=0$), but does not guarantee one. At zero field all three can coexist only if the BCC--HCP and BCC--FCC coexistence equations intersect. With $k_H=\Delta h_H/\Delta v_H$, $k_F=\Delta h_F/\Delta v_F$,
+\[120p_a+k_H\ln(T/298)=p_a+k_F\ln(T/1185),\quad p_a=101325\ \mathrm{Pa}.\]
+Hence
+\[\ln(T/298)=\frac{-119p_a+k_F\ln(298/1185)}{k_H-k_F}.\]
+Using $k_H=-1.20331\times10^{10}$ Pa and $k_F=-3.51482\times10^{10}$ Pa gives $T\simeq2430$ K and $p\simeq-25.24$ GPa. This mathematical intersection lies at negative pressure. There is no common positive-pressure intersection within this particular extrapolated model. Real Fe, other phases, and nonconstant enthalpies/densities are outside its validity. The local constant-entropy straight-line extrapolation also does not give a physical positive-temperature intersection.
+\section{Q2. Paraelectric Carnot engine (8 + 2 bonus marks)}
+At fixed volume and amount, $\dd U=T\dd S+E\dd\rho$, where $\rho$ denotes total polarization (the extensive electric coordinate). Set $F=U-TS$, then $\dd F=-S\dd T+E\dd\rho$. The EOS in the question gives
+\[E=\frac{T\rho}{V(aT+b)},\qquad S_\rho=-E_T=-\frac{b\rho}{V(aT+b)^2}.\]
+Consistency requires $U_\rho=E-TE_T=aT^2\rho/[V(aT+b)^2]$. Therefore $U=U(T)$ is consistent only for $a=0$ (or the trivial $\rho=0$), not generally for the printed positive $a$. The efficiency derivation below is independent of this conflict. For a concrete ideal-cycle sketch take the consistent limiting EOS $E=kT\rho$ with $k=1/(Vb)$ and constant $C_\rho=C>0$.
+
+\textbf{(a) (3 marks).} At a fixed $T$, $E\propto\rho$. With $\dd U=C\dd T$,
+\[\dd S=\frac{C}{T}\dd T-k\rho\dd\rho.\]
+The reversible adiabats satisfy $\dd S=0$, giving
+\[T=T_1\exp\left[\frac{k}{2C}(\rho^2-\rho_1^2)\right].\]
+An engine cycle starts at high $T$, depolarizes isothermally ($\dd\rho<0$, heat enters), then depolarizes adiabatically to $T_L$. At $T_L$ polarize isothermally (heat leaves), then polarize adiabatically back to $T_H$. The $E$--$\rho$ loop runs counterclockwise for the positive work term; $\oint E\dd\rho<0$ denotes net work supplied by the engine. With the printed EOS ($a>0$), use $S=S_0(T)-b\rho^2/[2V(aT+b)^2]$ to generate isentropes instead; $U$ then also depends on $\rho$.
+
+\textbf{(b) (1 mark).} The $T$--$S$ diagram is the clockwise rectangle with two horizontal isotherms and two vertical reversible adiabats.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figures/pyq22_carnot.pdf}\caption{Calculated consistent ideal-paraelectric Carnot cycle (dimensionless $k=C=1$, $T_H=2$, $T_L=1$). States A--B--C--D--A have the same labels in both panels. The actual positive-$a$ EOS requires a nonideal caloric relation.}\end{figure}
+\textbf{(c) (4 marks).} For the ideal model the heat on the hot isotherm is $Q_H=-kT_H(\rho_B^2-\rho_A^2)/2>0$. At the cold isotherm $Q_L=-kT_L(\rho_D^2-\rho_C^2)/2<0$. The adiabats imply
+\[\rho_B^2-\rho_C^2=\rho_A^2-\rho_D^2=\frac{2C}{k}\ln(T_H/T_L),\]
+so $\rho_A^2-\rho_B^2=\rho_D^2-\rho_C^2$. More generally, define $\Delta S=S_B-S_A>0$. Because $S_B=S_C$, $S_D=S_A$,
+\[Q_H=T_H\Delta S,\qquad Q_L=-T_L\Delta S.\]
+The first law over the cycle yields $W_{\rm out}=Q_H+Q_L$; hence
+\[\boxed{\eta=\frac{W_{\rm out}}{Q_H}=1-\frac{T_L}{T_H}}.\]
+It is identical for an ideal gas or a magnetic working substance, provided all legs are reversible and the same reservoir temperatures apply. The word paramagnet in (c) does not affect the general result.
+
+\textbf{(d) Bonus (2 marks).} The entire cycle must remain in the paraelectric stability region. A possible strategy is a soluble impurity that lowers the paraelectric Gibbs energy relative to ferroelectric, e.g. appreciable mixing in paraelectric and negligible mixing in ferroelectric. Then $\Delta g=g_{\rm para}-g_{\rm ferro}$ decreases at fixed temperature and their crossing can move to lower $T$. Mechanical strain or pressure may likewise lower the transition if the sign of the appropriate response difference is favorable. An aligned electric field generally favors the phase with larger polarization; it is not automatically a means of stabilizing paraelectric. Quantitative stabilization at 298 K requires actual free-energy and response data; neither a specific dopant nor a required pressure is given. Suppressing nucleation is metastable rather than equilibrium stabilization and does not establish a reversible engine.
+\section{Q3. Epitaxial volume response (3 marks)}
+For a homogeneous pure hydrostatic material, $\dd\mu=-s\dd T+v\dd p$; at fixed $T$, $\dd\mu=v\dd p$. From $\kappa_T=-v^{-1}(\partial v/\partial p)_T$,
+\[\boxed{\pd{v}{\mu}{T}=\pd{v}{p}{T}\pd{p}{\mu}{T}=-\kappa_T}.\]
+Thus an isothermal compressibility measurement suffices for the molar volume response of a pure hydrostatic phase. Units agree: $(\mathrm{m^3/mol})/(\mathrm{J/mol})=\mathrm{Pa^{-1}}$. For an ideal vapor $\Delta\mu=RT\ln(p_{v,2}/p_{v,1})$, so $\Delta v\simeq-\kappa_T RT\ln(p_{v,2}/p_{v,1})$ for a small change, \emph{if} the solid pressure follows the pure-phase relation.
+
+For the stated epitaxial substrate with variable deposited amount, the open-system Maxwell relation may be the more appropriate measurement strategy. At fixed substrate inventory and other imposed mechanical constraints, use $\mathcal G=G-\mu_{\rm res}N_d$ with $\dd\mathcal G=-S\dd T+V\dd p-N_d\dd\mu_{\rm res}$ (assuming $p$ independent of the vapor activity). Then
+\[\boxed{\pd{V}{\mu_{\rm res}}{T,p}=-\pd{N_d}{p}{T,\mu_{\rm res}}}.\]
+Measure adsorption or deposited amount versus imposed pressure at fixed chemical potential instead of a tiny volume change. For $v_d=V_d/N_d$, a derivative also involves changes in $N_d$ and subtraction of the substrate response. Do not equate this total-volume derivative to the pure-phase molar derivative without the hydrostatic, fixed-amount assumptions. Epitaxial stress introduces further mechanical coordinates if not fixed.

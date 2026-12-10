@@ -1,0 +1,22 @@
+name: Error or inconsistency
+description: Report a mathematical, diagram or text error.
+title: "[Correction] "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Location and PDF version
+      placeholder: Volume I v1.3, Chapter 17, Fig. 17.2
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction and reasoning
+      description: Reference lecture/page or HW/PYQ ID. Do not attach restricted source files.

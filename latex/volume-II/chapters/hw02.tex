@@ -1,0 +1,83 @@
+\chapter{Homework 2: Systems and equilibrium}
+\sources{MT202\_Homework2.pdf, pp. 1--2. Volume I, Chapters 2--4.}
+\section{Q1. Two systems exchanging heat}
+The rigid diathermal wall allows energy transfer but no volume or matter transfer. The isolated composite has $U^A+U^B=U_{\rm tot}$ and at equilibrium $T^A=T^B=T_f$.
+\[U^A=\tfrac32(2)RT_f=3RT_f,\qquad U^B=\tfrac52(3)RT_f=7.5RT_f.\]
+For $U_{\rm tot}=2500\,\mathrm J$,
+\[T_f=\frac{2500}{10.5(8.314)}=28.638\,\mathrm K.\]
+\[\boxed{U^A=\frac{3}{10.5}(2500)=714.29\,\mathrm J,\quad U^B=1785.71\,\mathrm J.}\]
+\textbf{(a)} With $T_i^A=250\,\mathrm K$ and $T_i^B=350\,\mathrm K$, the total energy is instead
+\[U_{\rm tot}=R[3(250)+7.5(350)]=3375R=28059.75\,\mathrm J.\]
+Therefore
+\[\boxed{T_f=\frac{3(250)+7.5(350)}{10.5}=321.43\,\mathrm K}.\]
+The equilibrium temperature is a heat-capacity-weighted mean, not an arithmetic mean. The result uses the stated constant heat capacities even at low temperature.
+\section{Q2. Movable diathermal piston}
+$N^A=0.5$, $N^B=0.75\,\mathrm{mol}$, $T_i^A=200$, $T_i^B=300\,\mathrm K$, $V_{\rm tot}=0.020\,\mathrm{m^3}$. At equilibrium $T^A=T^B=T_f$ and $p^A=p^B=p_f$; the piston is impermeable, so the amounts do not change.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.95cm,y=.95cm]
+\draw[thick,Ink] (0,0) rectangle (6,2);\fill[Wash] (.04,.04) rectangle (2.37,1.96);\draw[Accent,line width=2pt] (2.4,0)--(2.4,2);
+\node at (1.2,1.3) {A};\node at (4.2,1.3) {B};\node at (1.2,.65) {$8\,\mathrm L$};\node at (4.2,.65) {$12\,\mathrm L$};
+\draw[<->,Ink] (1.65,2.22)--(3.15,2.22) node[midway,above] {movable};
+\node[align=center] at (3,-.58) {$T^A=T^B$, $p^A=p^B$};
+\end{tikzpicture}\caption{Final equilibrium: the partition is at 40\% of the total chamber volume. Heat may pass through the piston; particles cannot.}
+\end{figure}
+Energy conservation:
+\begin{align*}
+\tfrac32(0.5)R(200)+\tfrac52(0.75)R(300)&=[0.75+1.875]RT_f,\\
+T_f&=\frac{150+562.5}{2.625}=\boxed{271.43\,\mathrm K}.
+\end{align*}
+Using $p_fV^A=N^ART_f$, $p_fV^B=N^BRT_f$ and adding,
+\[p_f=\frac{(0.5+0.75)(8.314)(271.4286)}{0.020}=\boxed{1.4104\times10^5\,\mathrm{Pa}}.\]
+The volume ratio equals the mole ratio:
+\[V^A=\frac{0.5}{1.25}(20)=\boxed{8\,\mathrm{dm^3}},\qquad V^B=\boxed{12\,\mathrm{dm^3}}.\]
+Check: $V^A+V^B=20\,\mathrm{dm^3}$, and the ideal-gas law gives the same $p_f$ for each.
+\section{Q3. Hydrostatic response differentials}
+For fixed composition, define $\alpha_V=V^{-1}(\partial V/\partial T)_p$ and $\kappa_T=-V^{-1}(\partial V/\partial p)_T$. Start from $V=V(T,p)$:
+\[\dd V=\pd{V}{T}{p}\dd T+\pd{V}{p}{T}\dd p=V\alpha_V\dd T-V\kappa_T\dd p.\]
+Rearrange to obtain the requested expressions:
+\[\boxed{\dd p=\frac{\alpha_V}{\kappa_T}\dd T-\frac{\dd V}{V\kappa_T}},\qquad
+\boxed{\dd T=\frac{\kappa_T}{\alpha_V}\dd p+\frac{\dd V}{V\alpha_V}}.\]
+The second expression requires $\alpha_V\ne0$ and the first $\kappa_T\ne0$; if a coefficient vanishes use the original differential.
+
+\textbf{(a)} For $V=NRT/p$,
+\[\alpha_V=\frac1V\frac{NR}{p}=\boxed{\frac1T},\qquad \kappa_T=-\frac1V\left(-\frac{NRT}{p^2}\right)=\boxed{\frac1p}.\]
+\section{Q4. Heating confined copper}
+Given $p_i=1\,\mathrm{atm}$, $\theta_i=5^\circ\mathrm C$, $\alpha_V=4.95\times10^{-5}\,\mathrm{K^{-1}}$, $\kappa_T=6.17\times10^{-12}\,\mathrm{Pa^{-1}}$. Treat the coefficients as constant over the stated intervals. Celsius temperature differences equal kelvin differences.
+
+At constant volume, $\dd p=(\alpha_V/\kappa_T)\dd T$. For heating to $10^\circ\mathrm C$,
+\begin{align*}
+p_f&=p_i+\frac{\alpha_V}{\kappa_T}(5)\\
+&=101325+\frac{4.95\times10^{-5}}{6.17\times10^{-12}}(5)\\
+&=\boxed{4.02148\times10^7\,\mathrm{Pa}\simeq396.9\,\mathrm{atm}}.
+\end{align*}
+\textbf{(a)} The largest pressure is $1000\,\mathrm{atm}$, so the permitted increment is $999\,\mathrm{atm}$, not $1000$.
+\[\Delta T=\frac{\kappa_T}{\alpha_V}(999)(101325)=12.6172\,\mathrm K.\]
+$\boxed{\theta_{\rm max}=5+12.6172=17.62^\circ\mathrm C}.$ This is a constant-coefficient model, not a mechanical failure assessment.
+
+\textbf{(b)} For $V_i=100$ and $V_f=100.005\,\mathrm{cm^3}$, integrate $\dd V/V=\alpha_V\dd T-\kappa_T\dd p$:
+\begin{align*}
+\ln(V_f/V_i)&=\alpha_V\Delta T-\kappa_T(p_f-p_i),\\
+p_f&=101325+\frac{(4.95\times10^{-5})(5)-\ln(100.005/100)}{6.17\times10^{-12}}\\
+&=\boxed{3.21113\times10^7\,\mathrm{Pa}\simeq316.9\,\mathrm{atm}}.
+\end{align*}
+The common small-strain approximation $\ln(V_f/V_i)\simeq\Delta V/V_i=5\times10^{-5}$ gives essentially the same result.
+\section{Q5. Temperature response of a stretched wire}
+Let $F$ denote applied tensile force, $A$ cross-section, $L$ length, $Y$ Young's modulus, and $\alpha_L=L^{-1}(\partial L/\partial T)_F$. In the incremental elastic model,
+\[Y=\frac{\dd F/A}{\dd L/L}\bigg|_T,\qquad \pd{L}{F}{T}=\frac{L}{YA}.\]
+Thus
+\[\dd L=L\alpha_L\dd T+\frac{L}{YA}\dd F.\]
+Set $\dd L=0$ to get
+\[\boxed{\pd{F}{T}{L}=-YA\alpha_L}.\]
+For an ordinary metal with $\alpha_L>0$, heating at fixed length decreases tension. This conclusion is local and ceases to describe a taut wire once the tension reaches zero.
+
+\textbf{(a)} Since $\delta W=F\dd L$, $\dd V=0$ and $\dd N=0$, the equilibrium fundamental differential is
+\[\boxed{\dd U=T\dd S+F\dd L}.\]
+The heat identification $\delta Q=T\dd S$ applies on a reversible path.
+
+\textbf{(b)} Under the reduced extensive model $U(S,L,N)$, Euler's theorem gives $\boxed{U=TS+FL+\mu N}$. Fixing $N$ for a process does not remove $\mu N$ from the Euler relation. If the full model retains $V$ as an independent extensive coordinate, the Euler form also contains $-pV$, even when $\dd V=0$.
+
+\textbf{(c)} Since $T=U_S$ and $F=U_L$, equality of mixed derivatives gives
+\[\boxed{\pd{F}{S}{L,N}=\pd{T}{L}{S,N}}.\]
+The right side is measurable by a small reversible adiabatic extension of the wire. Another method uses the measured $C_L=T(\partial S/\partial T)_L$:
+\[\pd{F}{S}{L}=\pd{F}{T}{L}\pd{T}{S}{L}=-\frac{TYA\alpha_L}{C_L}.\]
+Here $C_L$ is the heat capacity of the entire wire. Its units ensure the derivative has units of force per entropy.

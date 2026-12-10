@@ -1,0 +1,30 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{12mm}
+{\sffamily\bfseries\color{Accent}\large MT202\quad /\quad STUDENT COMPANION\par}
+\vspace{18mm}
+{\sffamily\bfseries\color{Ink}\fontsize{36}{40}\selectfont Thermodynamics\\and Kinetics\par}
+\vspace{6mm}
+{\color{Muted}\Large A Comprehensive Student Companion\par}
+\vspace{9mm}
+{\color{Accent}\rule{\linewidth}{1.1pt}}
+\vspace{12mm}
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.87cm]
+\draw[mtaxis] (0,0) -- (9,0) node[right] {$x$};
+\draw[mtaxis] (0,0) -- (0,4.8) node[above] {$g$};
+\draw[mtcurve,domain=.3:8.7,samples=100] plot (\x,{.055*(\x-2.1)^2*(\x-6.9)^2+1.05+.10*\x});
+\draw[Ink,line width=1pt] (2.1,1.26)--(6.9,1.74);
+\draw[mtaux] (2.1,1.26)--(2.1,0) node[below] {$x^\alpha$};
+\draw[mtaux] (6.9,1.74)--(6.9,0) node[below] {$x^\beta$};
+\node[mtpoint] at (2.1,1.26) {};
+\node[mtpoint] at (6.9,1.74) {};
+\node[anchor=south,font=\small\sffamily,color=Muted] at (4.5,1.65) {common tangent};
+\end{tikzpicture}
+\end{center}
+\vfill
+{\sffamily\bfseries\color{Accent}2026 EDITION\par}
+{\small\color{Muted}Volume I: Theory companion --- v1.3\par}
+\medskip
+{\small Unofficial student companion to MT202, taught by Prof.\ Sai Gautam Gopalakrishnan at IISc. Prepared by students with AI assistance from the course materials; not an official answer key. Shared with the MT202 class Teams group.\par}
+\end{titlepage}

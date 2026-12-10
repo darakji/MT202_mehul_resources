@@ -1,0 +1,3 @@
+# Chunk method — copy prompt
+
+Teach Lecture [number] from its full PDF and transcript. Inspect relevant original HW/PYQs using the course map. Outline the chunks, then teach only the requested chunk: physical motivation → definitions/constraints → derivation → graphical/physical interpretation → reusable recipe → relevant example and common trap. Keep it concise and identify sources; distinguish lecture content from your clarification. End with exactly three short conceptual checkpoints without answers. Wait for my response, check each answer, correct misconceptions and continue only when requested.

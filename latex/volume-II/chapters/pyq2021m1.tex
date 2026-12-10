@@ -1,0 +1,37 @@
+\chapter{2021 Midterm 1}
+\sources{ThermoFall26/PYQs/2021/Midterm1: 1.jpg--5.jpg (six images). Exam dated 6 September 2021. Volume I, Chapters 1--6.}
+\section{Q1. Li--air battery (3 marks)}
+Use a hydrostatic, electrically active system with oxygen exchange. Choose $S,V,N_{\mathrm{O_2}},Z$ as extensive coordinates, with $Z$ the signed charge transferred in the chosen electrical work convention. Their conjugates are $T,-p,\mu_{\mathrm{O_2}},\phi$; $U$ is a dependent state function. Of the nine quantities ($U$ and four conjugate pairs), four coordinates suffice to specify a state at fixed other material inventories. The differential is
+\[\boxed{\dd U=T\dd S-p\dd V+\mu_{\mathrm{O_2}}\dd N_{\mathrm{O_2}}+\phi\dd Z.}\]
+For an extensive system the Euler relation includes \emph{all} extensive quantities, even those held constant in this experiment:
+\[U=TS-pV+\mu_{\mathrm{O_2}}N_{\mathrm{O_2}}+\phi Z+\sum_j\mu_jN_j.\]
+The sum represents fixed material inventories (e.g. Li and electrolyte components), if counted independently. In the simplified four-coordinate model the expected expression omits this sum, assuming homogeneity in just the four retained variables. If $Z$ is defined as positive charge delivered rather than charge supplied, the electrical term must change sign. If electrons are counted in moles, use their electrochemical potential instead of counting the same transfer twice. The count assumes independent charge and oxygen coordinates; a specified reaction-only constraint may reduce it.
+\section{Q2. Constraints and independent changes (2 marks)}
+For a closed simple hydrostatic system, two independent state variables are sufficient once the amount is fixed.
+\begin{enumerate}[label=(\roman*)]
+\item False. Adiabatic means $Q=0$; entropy generation may be positive even though $p,V,T$ can change.
+\item False. At fixed $T$, $p,V,S$ are related through the EOS and fundamental relation; they cannot change independently.
+\item False. At fixed $p$, $V,T,U$ are similarly linked.
+\item True as a possibility: fixing the system volume alone does not impose a relation between the surroundings' volume and energy. If the composite is additionally constrained to fixed total volume, the surroundings' volume is also fixed; that extra restriction is not in the statement.
+\end{enumerate}
+\section{Q3. Fundamental equations (5 marks)}
+The third course postulate requires extensivity and positive $S_U=1/T$; the second concerns the entropy maximum at unconstrained equilibrium. Work on positive $U,V,N$ unless otherwise stated.
+\begin{enumerate}[label=(\alph*)]
+\item $S=(N^2V^2U^3)^{1/7}e^{-N^2/V^2}$. Scaling all extensive variables by $\lambda$ gives $S\mapsto\lambda S$. Also
+\[\pd{S}{U}{V,N}=\frac{3S}{7U}>0.\]
+It passes these necessary algebraic tests. Stability is not automatic: at fixed $U,V$, set $n=N/V$. Then $S$ is proportional to $n^{2/7}e^{-n^2}$, whose second derivative becomes positive for sufficiently large $n$ (the leading term is $4n^2$ times the function). Hence it is not globally concave; use only a stable domain if demanding the full maximum principle. This qualification distinguishes the common intended scaling/monotonicity answer from a proof of stability.
+\item $S=(NVU)^{1/3}\sin(U/V)\cos(N/V)$ scales linearly, but
+\[S_U=(NVU)^{1/3}\cos(N/V)\left[\frac{\sin(U/V)}{3U}+\frac{\cos(U/V)}V\right].\]
+For example $U/V=\pi$, $N/V$ small and positive, the derivative is negative. Not admissible over the stated unrestricted domain.
+\item $U=S^3/(NV^2)+\ln(S/NV)$. Under scaling,
+\[U(\lambda S,\lambda V,\lambda N)=U(S,V,N)-\ln\lambda,\]
+not $\lambda U$. Even though $T=3S^2/(NV^2)+1/S>0$ for $S>0$, it fails extensivity. The formula is understood formally (dimensionful arguments would require reference scales).
+\end{enumerate}
+\section{Q4. Thermoelastic cable (5 marks)}
+For the idealized uniform copper wire, use tensile stress $\sigma=F/A$ and small-strain thermoelasticity:
+\[\frac{\dd L}{L}=\frac{\dd F}{YA}+\alpha_l\dd T.\]
+Here $Y=128\,\mathrm{GPa}$, $A=1500\,\mathrm{mm^2}=1.5\times10^{-3}\,\mathrm{m^2}$, $L=10^4$ m, $\alpha_l=5.5\times10^{-6}\,\mathrm{K^{-1}}$; $YA=1.92\times10^8$ N. At fixed temperature the allowed $10$ m extension corresponds to $\Delta F=1.92\times10^5$ N, less than the specified $2.00\times10^5$ N threshold. Compression reduces tension. At fixed length, $\Delta F=-YA\alpha_l\Delta T$: heating lowers tension; cooling increases tension. For uniform cooling from 298 to 77 K, $\Delta F=2.334\times10^5$ N in the ideal fixed-length model.
+
+\textbf{Qualification:} this is the intended classroom comparison of boundary conditions, not a prediction for the locally cooled cable in the story. The temperature distribution, cooled length, supports and available cooling energy are not specified. For a freely contracting section the thermal stress vanishes; for a constrained uniform section the fixed-length result applies. Therefore cooling has the favorable sign under restraint, but the question cannot establish that the proposed local operation attains the threshold.
+\section{Q5. Two diatomic gases (10 marks)}
+Use the shared worked solution in Section~\ref{sec:2021gas} (2021 Midterm 2 Q5). The images for these two question entries are identical. The initial data, all three processes, entropy balances and comparison of entropy generation are addressed there.

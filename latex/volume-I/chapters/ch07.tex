@@ -1,0 +1,177 @@
+\chapter{Carnot Cycles and Clausius Inequality}\label{ch:07}
+\sources{Lectures 12--13 (8 and 10 September), matching transcripts; HW5 Q2 and Q10; 2025 Midterm 2 Q3 (original paper, p. 3); other generalized-cycle question families in the source map.}
+\chapterintro{A Carnot cycle is not primarily a gas-engine design. It is a reversible way of transferring entropy between two temperatures, and its efficiency is independent of the working substance.}
+\section{Four reversible legs}\label{sec:7-1}\index{Four reversible legs}
+A reversible engine operating between reservoirs $T_H>T_L>0$ can exchange heat only when its own temperature matches that of the reservoir in the reversible limit. To connect the two isotherms without exchanging heat at intermediate temperatures, use reversible adiabats. These four legs define the Carnot cycle. Denote them by $A\to B\to C\to D\to A$, with $A\to B$ the hot isotherm.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXXl@{}}\toprule
+Leg & Constraint & Heat transfer & Entropy change\\\midrule
+$A\to B$ & $T=T_H$ & $Q_H>0$ & $+\Delta S$\\
+$B\to C$ & $S=S_B$ & $0$ & $0$\\
+$C\to D$ & $T=T_L$ & $-Q_L<0$ & $-\Delta S$\\
+$D\to A$ & $S=S_A$ & $0$ & $0$\\\bottomrule
+\end{tabularx}\end{center}
+Here $Q_H,Q_L$ are positive magnitudes as in Chapter 6, and $\Delta S=S_B-S_A>0$. Since entropy returns to its original value,
+\begin{align}Q_H&=T_H\Delta S, & Q_L&=T_L\Delta S,\\ W_{\rm out}&=Q_H-Q_L=(T_H-T_L)\Delta S.\end{align}
+\begin{keyresult}{Carnot efficiency}
+\[\eta_C=\frac{W_{\rm out}}{Q_H}=1-\frac{T_L}{T_H}.\]
+This result requires only reversibility, a cyclic working substance, and two reservoirs; it does not require an ideal-gas equation of state. Use absolute temperatures.\end{keyresult}
+\section{Gas Carnot cycle}\label{sec:7-2}\index{Gas Carnot cycle}
+Consider $N$ moles of ideal gas with constant total heat capacities $C_V,C_p$, $\gamma=C_p/C_V$. The sign convention is $\dd U=\delta Q+\delta W$, with reversible $\delta W=-p\dd V$. We derive each leg because examination problems frequently request individual heat and work values rather than efficiency alone.
+\subsection*{A to B: reversible isothermal expansion}
+At $T_H$, $U$ is unchanged. Since $V_B>V_A$,
+\begin{align}W_{AB}&=-\int_{V_A}^{V_B}\frac{NRT_H}{V}\dd V=-NRT_H\ln\frac{V_B}{V_A}<0,\\ Q_{AB}&=-W_{AB}=NRT_H\ln\frac{V_B}{V_A},\\ \Delta S_{AB}&=NR\ln(V_B/V_A)>0.\end{align}
+\subsection*{B to C: reversible adiabatic expansion}
+$Q_{BC}=0$, $\Delta S_{BC}=0$. From $C_V\dd T=-NRT\dd V/V$,
+\[\frac{\dd T}{T}=-(\gamma-1)\frac{\dd V}{V},\quad TV^{\gamma-1}=\text{constant}.\]
+Therefore $V_C/V_B=(T_H/T_L)^{1/(\gamma-1)}$ and $W_{BC}=C_V(T_L-T_H)<0$.
+\subsection*{C to D: reversible isothermal compression}
+The gas is compressed at $T_L$, $V_D<V_C$:
+\begin{align}W_{CD}&=-NRT_L\ln(V_D/V_C)>0,\\ Q_{CD}&=NRT_L\ln(V_D/V_C)<0,\\ \Delta S_{CD}&=NR\ln(V_D/V_C)<0.\end{align}
+\subsection*{D to A: reversible adiabatic compression}
+$Q_{DA}=0$, $\Delta S_{DA}=0$, and $W_{DA}=C_V(T_H-T_L)>0$. The two adiabats require
+\[T_HV_A^{\gamma-1}=T_LV_D^{\gamma-1},\quad T_HV_B^{\gamma-1}=T_LV_C^{\gamma-1}.\]
+Dividing these equations yields $V_B/V_A=V_C/V_D$. Equivalently, this follows from $\sum\Delta S=0$. The work terms of the adiabatic legs cancel. If $r=V_B/V_A>1$,
+\[W_{\rm cycle}=-NR(T_H-T_L)\ln r,\quad Q_H=NRT_H\ln r.\]
+The ratio $-W_{\rm cycle}/Q_H$ gives the Carnot efficiency. Note that $W_{\rm cycle}<0$ is work \emph{on} the system, not the positive output.
+\Needspace{4\baselineskip}
+\begin{workedexample}{One mole of monatomic gas}
+Let $T_H=600\,\mathrm K$, $T_L=300\,\mathrm K$, $V_B=2V_A$. Then $\gamma=5/3$ and $V_C/V_B=V_D/V_A=2^{3/2}$. Using $R=8.314\,\mathrm{J\,mol^{-1}K^{-1}}$,
+\begin{align*}Q_H&=8.314(600)\ln2=3457.7\,\mathrm J,\\ Q_L&=8.314(300)\ln2=1728.8\,\mathrm J,\\ W_{BC}&=\tfrac32(8.314)(-300)=-3741.3\,\mathrm J,\\ W_{DA}&=+3741.3\,\mathrm J,\\ W_{\rm out}&=1728.8\,\mathrm J,\qquad \eta=0.50.\end{align*}
+The isothermal works on the gas are $-Q_H$ and $+Q_L$. The state-function changes over the entire cycle vanish.
+\end{workedexample}
+\section{T--S and P--V diagrams}\label{sec:7-3}\index{T--S and P--V diagrams}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth]
+\begin{scope}[x=1.1cm,y=1.1cm]
+\draw[mtaxis] (0,0)--(4.2,0) node[right]{$V$};\draw[mtaxis] (0,0)--(0,3.8) node[above]{$p$};
+% dimensionless TH=3, TL=2, gamma=5/3, VA=1, VB=1.8
+\draw[mtcurve,->,domain=1:1.8,samples=30] plot(\x,{3/\x});
+\draw[mtcurve,->,domain=1.8:3.3068,samples=30] plot(\x,{3*1.8^(2/3)/\x^(5/3)});
+\draw[mtcurve,->,domain=3.3068:1.8371,samples=30] plot(\x,{2/\x});
+\draw[mtcurve,->,domain=1.8371:1,samples=30] plot(\x,{3/\x^(5/3)});
+\node[mtpoint,label=above:$A$] at (1,3) {};\node[mtpoint,label=above:$B$] at (1.8,1.6667) {};\node[mtpoint,label=right:$C$] at (3.3068,.6048) {};\node[mtpoint,label=below left:$D$] at (1.8371,1.0887) {};
+\node[text=Muted] at (2.8,2.6) {$T_H$};\node[text=Muted] at (2.9,.23) {$T_L$};
+\end{scope}
+\begin{scope}[shift={(6.4,0)},x=1cm,y=1.1cm]
+\draw[mtaxis] (0,0)--(4.1,0) node[right]{$S$};\draw[mtaxis] (0,0)--(0,3.8) node[above]{$T$};
+\fill[Wash] (1,1.2) rectangle (3.2,3);
+\draw[mtcurve,->] (1,3)--(3.2,3);\draw[mtcurve,->] (3.2,3)--(3.2,1.2);\draw[mtcurve,->] (3.2,1.2)--(1,1.2);\draw[mtcurve,->] (1,1.2)--(1,3);
+\foreach \x/\y/\l/\pos in {1/3/A/above left,3.2/3/B/above right,3.2/1.2/C/below right,1/1.2/D/below left}{\node[mtpoint,label=\pos:$\l$] at (\x,\y) {};}
+\draw[mtaux] (0,3)--(1,3);\draw[mtaux] (0,1.2)--(1,1.2);\node[left] at (0,3) {$T_H$};\node[left] at (0,1.2) {$T_L$};\node[below] at (1,0) {$S_A$};\node[below] at (3.2,0) {$S_B$};
+\end{scope}
+\end{tikzpicture}\caption{Left: ideal-gas Carnot cycle (schematic scaled axes), with clockwise direction. Right: the Carnot rectangle in $T$--$S$ space, valid for any reversible working substance.}\end{figure}
+The gas-cycle area $\oint p\dd V$ equals positive work output. On the $T$--$S$ plot, $\oint T\dd S$ equals net reversible heat input and therefore output. The rectangle has area $(T_H-T_L)(S_B-S_A)$. Reversing the arrows produces a reversible refrigerator or heat pump; the signs of heat and work reverse.
+\begin{pitfall}{Which curves are steeper?}
+For an ideal gas $\pd{p}{V}{T}=-p/V$, while $\pd{p}{V}{S}=-\gamma p/V$. The adiabat is steeper at the same state, not simply because it happens to be drawn above or below an isotherm.\end{pitfall}
+\section{General working substances}\label{sec:7-4}\index{General working substances}
+For a fixed-composition, fixed-volume dielectric or magnet, write $\dd U=T\dd S+Y\dd X$ with $Y=E$, $X=\rho$ (total polarization), or $Y=H'=\mu_0H$, $X=M'$ (total magnetic moment). Work is now $+Y\dd X$, the opposite sign to gas pressure work. On a plot of $Y$ versus $X$, a heat engine runs counterclockwise if the loop is simple and the only work is this conjugate pair. The work output is $-\oint Y\dd X$.
+
+If the working substance obeys the idealized caloric relation $U=U(T)$, an isothermal leg has $\delta Q_{\rm rev}=-Y\dd X$. For $Y>0$, heat is absorbed during isothermal depolarization or demagnetization. During an adiabat $C_X\dd T=Y\dd X$, so polarization or magnetization raises temperature when $C_X>0$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,x=1.5cm,y=1.2cm]
+\draw[mtaxis] (0,0)--(4.6,0) node[right]{$X$};\draw[mtaxis] (0,0)--(0,3.6) node[above]{$Y$};
+% Exact dimensionless Curie-type example, Y=TX, C_X=1/ln(2).
+% A=(3,3), B=(2,2), C=(sqrt(2),sqrt(2)/2), D=(sqrt(7),sqrt(7)/2).
+\coordinate (a) at (3,3);\coordinate (b) at (2,2);\coordinate (c) at (1.414214,.707107);\coordinate (d) at (2.645751,1.322876);
+\draw[mtcurve,->] (a)--(b);
+\draw[mtcurve,->,domain=2:1.414214,samples=50] plot(\x,{\x*exp(ln(2)*(\x^2-4)/2)});
+\draw[mtcurve,->] (c)--(d);
+\draw[mtcurve,->,domain=2.645751:3,samples=50] plot(\x,{.5*\x*exp(ln(2)*(\x^2-7)/2)});
+\foreach \pt/\lab/\pos in {a/A/above,b/B/above left,c/C/below left,d/D/below right}{\node[mtpoint,label=\pos:$\lab$] at (\pt) {};}
+\draw[mtaux,domain=.3:2,samples=2] plot(\x,{\x});\draw[mtaux,domain=.3:1.414214,samples=2] plot(\x,{.5*\x});
+\node[text=Muted] at (3.7,3.05) {$T_H$};\node[text=Muted] at (3.65,1.3) {$T_L$};
+\end{tikzpicture}\caption{Calculated dimensionless $Y$--$X$ cycle for $Y=TX$, constant $C_X=1/\ln2$, $T_H=1$ and $T_L=1/2$. Adiabats obey $T/T_0=\exp[(X^2-X_0^2)/(2C_X)]$. Hot isothermal demagnetization $A\to B$ and cold isothermal magnetization $C\to D$ give net negative work on the system.}\end{figure}
+\begin{recipe}{Any Carnot working substance}
+Write the fundamental differential and the EOS. For each isothermal leg obtain heat from $T\dd S$ or the first law (do not assume $\dd U=0$ unless justified). For each reversible adiabat set $\dd S=0$ and $Q=0$, solve for endpoints if required. Use the cycle entropy closure to relate the two isotherms, then calculate $W_{\rm out}$ and efficiency. For several work modes the total work is the sum of all conjugate-pair integrals.\end{recipe}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Ideal dielectric and EOS consistency (HW5 Q10)}
+The supplied EOS is $\rho/V=(a+b/T)E$ at fixed $V$; the question also assumes $U=U(T)$. In the idealized consistent case $a=0$, $b>0$, $E=T\rho/(Vb)$, so
+\[\delta Q_{\rm rev}=-\frac{T\rho}{Vb}\dd\rho\quad(T\ \text{fixed}).\]
+During hot depolarization from $\rho_A$ to $\rho_B<\rho_A$, $Q_H=T_H(\rho_A^2-\rho_B^2)/(2Vb)$. The cold leg satisfies $Q_L=T_L(\rho_D^2-\rho_C^2)/(2Vb)$. Closure $Q_H/T_H=Q_L/T_L$ gives equal differences of squared polarizations. The efficiency is $1-T_L/T_H$, as for an ideal gas.
+
+\textbf{Editorial consistency note:} the general EOS with nonzero $a$ cannot in general satisfy the stated $U(T)$ assumption. From $\dd F=-S\dd T+E\dd\rho$, $\pd{S}{\rho}{T}=-\pd{E}{T}{\rho}$, hence
+\[\pd{U}{\rho}{T}=E-T\pd{E}{T}{\rho}=\frac{aT^2\rho}{V(aT+b)^2}.\]
+For general $a$, use the entropy differential rather than imposing $\Delta U=0$ on the isotherm. Then $\delta Q_{\rm rev}=-Tb\rho\dd\rho/[V(aT+b)^2]$. Reversible-cycle entropy closure still yields exactly the Carnot efficiency. The $T$--$S$ diagram remains the rectangle above.\end{workedexample}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Real-gas Carnot cycle (2025 Midterm 2 Q3)}
+The original examination asks for explicit $\dd U,\delta Q,\delta W$ calculations, not only the universal efficiency argument. Consider a fixed amount $N$, put $B=Nb$, $A_0=aN^2$, and use a van der Waals fluid on a stable single-phase branch:
+\[p=\frac{NRT}{V-B}-\frac{A_0}{V^2}.\]
+From the energy equation (Chapter 9), $\pd{U}{V}{T}=T\pd{p}{T}{V}-p=A_0/V^2$. Thus $\dd U=C_V(T)\dd T+A_0\dd V/V^2$. Thermodynamic consistency implies $C_V$ is independent of $V$ for constant $a,b$. Assume constant $C_V$ for explicit endpoints; the efficiency is unchanged if $C_V(T)$ varies.
+\begin{align*}
+\delta W&=-\frac{NRT}{V-B}\dd V+\frac{A_0}{V^2}\dd V,\\
+\delta Q_{\rm rev}&=\dd U-\delta W=C_V\dd T+\frac{NRT}{V-B}\dd V.
+\end{align*}
+On an isotherm $i\to j$ at $T_*$, integrating gives
+\begin{align*}
+\Delta U_{ij}&=A_0(1/V_i-1/V_j),\\
+W_{ij}&=-NRT_*\ln\frac{V_j-B}{V_i-B}+A_0(1/V_i-1/V_j),\\
+Q_{ij}&=NRT_*\ln\frac{V_j-B}{V_i-B}.
+\end{align*}
+On a reversible adiabat $i\to j$, $Q_{ij}=0$ and $W_{ij}=\Delta U_{ij}=C_V(T_j-T_i)+A_0(1/V_i-1/V_j)$. Also
+\[0=\frac{C_V}{T}\dd T+\frac{NR}{V-B}\dd V\ \Longrightarrow\ T(V-B)^{NR/C_V}=\mathrm{constant}.\]
+Apply these results to the four legs: hot isotherm $AB$, adiabatic expansion $BC$, cold isotherm $CD$, adiabatic compression $DA$. The adiabats imply $(V_B-B)/(V_A-B)=(V_C-B)/(V_D-B)=r$. The $A_0$ terms in work sum to zero by telescoping; the two $C_V\Delta T$ terms cancel. Hence
+\begin{align*}
+Q_{AB}&=NRT_H\ln r,\quad Q_{CD}=-NRT_L\ln r,\\
+W_{\rm cycle}&=-NR(T_H-T_L)\ln r,\\
+\eta&=-W_{\rm cycle}/Q_{AB}=1-T_L/T_H.
+\end{align*}
+The $T$--$S$ plot is the same rectangle as the ideal-gas cycle. On the $p$--$V$ plot the isotherms follow the van der Waals EOS and adiabats follow $T(V-B)^{NR/C_V}=\mathrm{constant}$; their local slopes satisfy $(\partial p/\partial V)_S=(\partial p/\partial V)_T-T(\partial p/\partial T)_V^2/C_V$, so the adiabats are steeper on stable branches. Do not apply $pV^\gamma=\mathrm{constant}$ to the real gas.
+\end{workedexample}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,x=1.65cm,y=1.15cm]
+\draw[mtaxis] (0,0)--(4.1,0) node[right]{$V$};\draw[mtaxis] (0,0)--(0,4.2) node[above]{$p$};
+\draw[mtcurve,->,domain=1:1.8,samples=40] plot(\x,{3/(\x-.2)-.2/\x^2});
+\draw[mtcurve,->,domain=1.8:3.1394,samples=40] plot(\x,{3*1.6^(2/3)/(\x-.2)^(5/3)-.2/\x^2});
+\draw[mtcurve,->,domain=3.1394:1.6697,samples=40] plot(\x,{2/(\x-.2)-.2/\x^2});
+\draw[mtcurve,->,domain=1.6697:1,samples=40] plot(\x,{3*.8^(2/3)/(\x-.2)^(5/3)-.2/\x^2});
+\node[mtpoint,label=above:$A$] at (1,3.55){};\node[mtpoint,label=above right:$B$] at (1.8,1.81327){};\node[mtpoint,label=right:$C$] at (3.1394,.6601){};\node[mtpoint,label=below left:$D$] at (1.6697,1.289){};
+\end{tikzpicture}\caption{Illustrative van der Waals cycle on stable branches; curves evaluated with dimensionless parameters $B=0.2$, $A_0=0.2$, $NR=1$, $C_V=1.5$, $T_H=3$, $T_L=2$. The associated $T$--$S$ rectangle is unchanged in form.}\end{figure}
+\section{Heat-engine feasibility}\label{sec:7-5}\index{Heat-engine feasibility}
+For any two-reservoir engine, $\Delta S_{\rm sys}=0$ because it is cyclic, so
+\[S_{\rm gen}=-Q_H/T_H+Q_L/T_L\geq0.\]
+Rearrange $Q_L\geq Q_HT_L/T_H$, giving $\eta\leq1-T_L/T_H$. Equality is attained in the reversible limit. More explicitly,
+\[W_{\rm out}=Q_H(1-T_L/T_H)-T_LS_{\rm gen}.\]
+For fixed heat input and bath temperatures, entropy generation reduces work output by $T_LS_{\rm gen}$. For a refrigerator, the same reversible heat ratio gives $\mathrm{COP}_{R,C}=T_L/(T_H-T_L)$, an upper bound for the same reservoirs.
+\Needspace{4\baselineskip}
+\begin{workedexample}{Improving efficiency (HW5 Q2)}
+At fixed $T_L$, $\pd{\eta_C}{T_H}{T_L}=T_L/T_H^2>0$. At fixed $T_H$, $\pd{\eta_C}{T_L}{T_H}=-1/T_H$. Since $T_L/T_H<1$, lowering $T_L$ by a small given temperature interval increases efficiency more than raising $T_H$ by the same interval. The result also holds for equal finite feasible changes $d>0$: $\Delta\eta_{\rm lower}=d/T_H$, while $\Delta\eta_{\rm raise}=T_Ld/[T_H(T_H+d)]$. Practical accessibility of low temperatures is a separate engineering question.\end{workedexample}
+\section{Clausius inequality for cycles and processes}\label{sec:7-6}\index{Clausius inequality for cycles and processes}
+Let a closed cyclic device exchange signed heat increments $\delta Q_j$ with reservoirs at $T_j$. Its own entropy change is zero, while the reservoirs change by $-\int\delta Q_j/T_j$. Therefore
+\begin{keyresult}{Cyclic Clausius inequality}
+\[\oint\frac{\delta Q}{T_{\rm res}}\leq0.\]
+Equality applies to a reversible cycle; strict inequality describes entropy-producing cycles. The temperature in the denominator is the temperature of the actual reservoir exchanging heat, not an arbitrarily chosen system temperature.\end{keyresult}
+To extend the result to a process, consider an actual path $I\to F$ followed by an auxiliary reversible return path $F\to I$. The two together form a cycle:
+\begin{align*}\int_I^F\frac{\delta Q_{\rm actual}}{T_{\rm res}}+\int_F^I\frac{\Qrev}{T}&\leq0,\\ \int_I^F\frac{\delta Q_{\rm actual}}{T_{\rm res}}+S_I-S_F&\leq0.\end{align*}
+Consequently
+\begin{equation}\Delta S_{\rm sys}\geq\int_I^F\frac{\delta Q_{\rm actual}}{T_{\rm res}}.\end{equation}
+The difference is the total entropy production of the system plus the heat-transfer interfaces in this reservoir accounting. When written locally for a closed system with appropriate boundary temperature $T_b$, the balance is $\dd S=\delta Q/T_b+\dd_i S$, with $\dd_i S\geq0$. If the reservoir is at a different temperature, entropy production at the interface must also be included. The inequality is not a prescription for calculating actual heat from a state change.
+\Needspace{4\baselineskip}
+\begin{workedexample}{Finite-temperature-difference engine}
+A cyclic device absorbs $Q_H=1000\,\mathrm J$ from $500\,\mathrm K$ and rejects $Q_L=700\,\mathrm J$ to $300\,\mathrm K$. The Clausius sum is $1000/500-700/300=-1/3\,\mathrm{J/K}$. It passes the entropy test with $S_{\rm gen}=1/3\,\mathrm{J/K}$ and energy balance gives $W_{\rm out}=300\,\mathrm J$. Its efficiency is $0.30$, compared with $\eta_C=0.40$. The $100\,\mathrm J$ deficit is $T_LS_{\rm gen}$.\end{workedexample}
+\section{Statistical entropy and microstates}\label{sec:7-7}\index{Statistical entropy and microstates}
+The macroscopic entropy postulate does not require a microscopic model. Lecture 13 introduces a statistical interpretation to explain why relaxing a constraint generally increases entropy. A macrostate specifies quantities such as energy, volume and composition; a microstate specifies a microscopic configuration compatible with those quantities.
+
+If $\Omega$ accessible microstates are equally probable, Boltzmann's formula is
+\[S=\kb\ln\Omega.\]
+The logarithm is needed for additivity: for independent subsystems, $\Omega_{12}=\Omega_1\Omega_2$ and $\kb\ln(\Omega_1\Omega_2)=S_1+S_2$. Entropy has units J/K because $\Omega$ is a dimensionless count. A higher multiplicity means a more probable macrostate in the equiprobable model. For large systems, the overwhelming majority of configurations are typically near the equilibrium macrostate.
+\begin{intuition}{Disorder is shorthand, not the definition}
+The count must refer to states accessible under the specified physical constraints. Visual disorder is not a universal quantitative measure of entropy. For a solid melting into a liquid, more atomic arrangements and accessible motions generally contribute to the entropy increase.\end{intuition}
+\section{Two-state counting}\label{sec:7-8}\index{Two-state counting}
+The lecture illustrates equal-energy cis/trans configurations. Suppose $n$ distinguishable sites or molecules each have two possible configurations, and $m$ of them occupy the second state. The number of assignments is
+\[\Omega(n,m)=\binom nm=\frac{n!}{m!(n-m)!}.\]
+The all-first and all-second macrostates each have multiplicity 1. The maximum is near $m=n/2$, since $\Omega(n,m+1)/\Omega(n,m)=(n-m)/(m+1)$. If the number $m$ is unrestricted, the total count over all macrostates is $\sum_m\binom nm=2^n$.
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[mtplot,ybar,bar width=10pt,width=.7\linewidth,height=3.2cm,xlabel={Number in second state $m$},ylabel={Multiplicity $\Omega$},xtick={0,1,2,3,4,5,6,7,8},ymin=0,ymax=78,enlarge x limits=.12]
+\addplot[fill=Accent!55,draw=Accent] coordinates {(0,1)(1,8)(2,28)(3,56)(4,70)(5,56)(6,28)(7,8)(8,1)};
+\end{axis}\end{tikzpicture}\caption{Multiplicity for eight independent two-state sites, illustrating why near-equal populations dominate over perfectly ordered macrostates.}\end{figure}
+\Needspace{4\baselineskip}
+\begin{workedexample}{One hundred equal-energy two-state molecules}
+If all 100 are constrained to the first state, the configurational entropy is zero. If exactly 50 are in each state, $\Omega=\binom{100}{50}\simeq1.009\times10^{29}$ and $S/\kb=\ln\Omega\simeq66.78$. If all populations are allowed, $\Omega=2^{100}$ and $S/\kb=100\ln2\simeq69.31$. The two counts describe different constraints, not conflicting results. For one mole of independent, unrestricted two-state objects, $S=N_A\kb\ln2=R\ln2$.
+\end{workedexample}
+For ideal-gas free expansion to twice the volume, the position multiplicity ratio is $2^n$, giving $\Delta S=n\kb\ln2=NR\ln2$, consistent with Chapter 6. Microscopic fluctuations are not forbidden by the macroscopic second law.
+\Needspace{6\baselineskip}
+\begin{checkpoint}{Chapter 7}
+\begin{enumerate}\item Why does Carnot efficiency not depend on the working substance?\item Why is a magnetic heat-engine cycle counterclockwise in $H'$--$M'$ space while a gas engine is clockwise in $p$--$V$ space?\item What is the difference between $\binom{100}{50}$ and $2^{100}$ in the two-state model?\end{enumerate}\end{checkpoint}
+\begin{recap}{What to retain}
+Carnot: two reversible isotherms and two isentropes, $Q_H/T_H=Q_L/T_L$, $\eta_C=1-T_L/T_H$. For arbitrary cycles the Clausius sum is nonpositive. Use $S=\kb\ln\Omega$ only for the specified equiprobable microstates; distinguish molar and particle normalization.\end{recap}

@@ -1,0 +1,96 @@
+\chapter{Mathematical identities and derivative manipulation}\label{app:math}
+\section*{Exact differentials and transformations}
+For a smooth state function $f(x,y)$, $\dd f=f_x\dd x+f_y\dd y$. For a differential $M\dd x+L\dd y$ to be exact locally, $\partial_y M=\partial_x L$; on a simply connected smooth domain this is also sufficient. The following identities assume that the indicated derivatives exist and that denominators do not vanish:
+\begin{align*}
+\pd{x}{y}{z}&=1/\pd{y}{x}{z},\\
+\pd{x}{y}{z}\pd{y}{z}{x}\pd{z}{x}{y}&=-1,\\
+\pd{f}{x}{y}&=\pd{f}{x}{z}+\pd{f}{z}{x}\pd{z}{x}{y}.
+\end{align*}
+The last identity is the chain rule when $(x,z)$ is a valid independent coordinate pair. Holding $f$ fixed in $\dd f$ yields $\pd{y}{x}{f}=-f_x/f_y$. For $x,y$ independent, define $J(a,b)=\partial(a,b)/\partial(x,y)$. Then $\pd{a}{b}{c}=J(a,c)/J(b,c)$. At singular states or phase boundaries apply these smooth identities separately on the appropriate branches.
+\section*{Simple-system response relations}
+At fixed composition define $\alpha=V^{-1}(\partial V/\partial T)_p$ and $\kappa_T=-V^{-1}(\partial V/\partial p)_T$. In a stable single phase,
+\begin{align*}
+\dd V&=V\alpha\dd T-V\kappa_T\dd p,\\
+\dd S&=(C_p/T)\dd T-V\alpha\dd p,\\
+C_p-C_V&=TV\alpha^2/\kappa_T,\\
+\kappa_S&=\kappa_T C_V/C_p,\\
+\pd{T}{p}{S}&=TV\alpha/C_p,\\
+\pd{U}{V}{T}&=T\pd{p}{T}{V}-p,\\
+\pd{H}{p}{T}&=V(1-T\alpha),\\
+\pd{T}{p}{H}&=V(T\alpha-1)/C_p.
+\end{align*}
+Use total $C$ with total $V$, or molar $c$ with molar $v$. For an ideal gas $\alpha=1/T$, $\kappa_T=1/p$, and the Joule and Joule--Thomson coefficients vanish.
+\section*{Solving an unfamiliar derivative}
+Choose natural variables for the supplied data; write the differential, set the held coordinate's differential to zero, eliminate unwanted variables, then check dimensions, sign, and a known ideal-gas limit. See Chapter 9 for derivations.
+\chapter{Physical constants and unit conversions}\label{app:constants}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule Symbol & Value (rounded where appropriate) & Use\\\midrule
+$k_B$ & $1.380649\times10^{-23}$ J/K; $8.617333\times10^{-5}$ eV/K & per particle\\
+$N_A$ & $6.02214076\times10^{23}$ mol$^{-1}$ & particles per mole\\
+$R=N_Ak_B$ & $8.314462618$ J/(mol K) & per mole\\
+$e$ & $1.602176634\times10^{-19}$ C & elementary charge magnitude\\
+$\mathcal F=N_Ae$ & $96485.33$ C/mol & molar charge\\
+$\mu_B$ & $9.27401\times10^{-24}$ J/T; $5.78838\times10^{-5}$ eV/T & magnetic moment\\
+$h$ & $6.62607015\times10^{-34}$ J s & Planck constant\\
+$c$ & $299792458$ m/s & speed of light\\
+$\mu_0$ & approximately $4\pi\times10^{-7}$ H/m & vacuum permeability\\\bottomrule
+\end{tabularx}
+\begin{align*}
+1\ \mathrm{eV/particle}&=96.4853\ \mathrm{kJ/mol},\\
+1\ \mathrm{atm}&=101325\ \mathrm{Pa},\quad 1\ \mathrm{bar}=10^5\ \mathrm{Pa},\\
+1\ \mathrm{L}&=10^{-3}\ \mathrm{m^3},\quad 1\ \mathrm{cm^3}=10^{-6}\ \mathrm{m^3},\\
+1\ \mathrm{Pa\,m^3}&=1\ \mathrm J,\quad 1\ \mathrm{L\,atm}=101.325\ \mathrm J,\\
+1\ \mathrm{cal_{th}}&=4.184\ \mathrm J,\quad 1\ \mathrm{Ah}=3600\ \mathrm C,\\
+T/\mathrm K&=t/{}^\circ\mathrm C+273.15,\quad hc\simeq1239.84\ \mathrm{eV\,nm}.
+\end{align*}
+Use the calorie conversion specified in a question when supplied; distinguish the thermochemical calorie from other historical definitions. Convert formula-unit energies to per-atom energies before a hull calculation. A numerical difference in kelvin equals the difference in degrees Celsius, but absolute temperatures in ratios and logarithms must be in kelvin.
+\chapter{Thermodynamic potentials and generalized work terms}\label{app:potentials}
+For a simple bulk equilibrium system with independently variable amounts,
+\begin{align*}
+\dd U&=T\dd S-p\dd V+\sum_i\mu_i\dd N_i,\\
+\dd H&=T\dd S+V\dd p+\sum_i\mu_i\dd N_i,\\
+\dd F&=-S\dd T-p\dd V+\sum_i\mu_i\dd N_i,\\
+\dd G&=-S\dd T+V\dd p+\sum_i\mu_i\dd N_i.
+\end{align*}
+\begin{center}\begin{tabularx}{\linewidth}{@{}lllX@{}}\toprule Potential & Definition & Controls & Minimum principle (admissible internal variations)\\\midrule
+$U$ & $U$ & $S,V,N_i$ & energy minimum\\
+$H$ & $U+pV$ & $S,p,N_i$ & enthalpy minimum\\
+$F$ & $U-TS$ & $T,V,N_i$ & Helmholtz minimum\\
+$G$ & $U-TS+pV$ & $T,p,N_i$ & Gibbs minimum\\
+$\Phi$ & $F-\sum_{i\in I}\mu_i^{\rm res}N_i$ & $T,V,\mu_i^{\rm res}$ & reservoir-constrained minimum; keep impermeable amounts fixed\\\bottomrule\end{tabularx}\end{center}
+The potentials at imposed controls use the reservoir values for off-equilibrium variations. The minimum applies only within the constraints and with appropriate reservoirs; equality of a derivative is not sufficient for global stability.
+\section*{Generalized work}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule Mode & Reversible contribution to $\dd U$ & Transform when force is imposed\\\midrule
+Hydrostatic & $-p\dd V$ & $+pV$\\
+Surface & $\Gamma\dd A$ & $-\Gamma A$\\
+Tension & $F_{\rm tens}\dd L$ & $-F_{\rm tens}L$\\
+Electric & $E\dd\rho$ (total polarization) & $-E\rho$\\
+Magnetic & $H'\dd M'$ & $-H'M'$\\
+Charge & $\varphi\dd Z$ & $-\varphi Z$\\\bottomrule\end{tabularx}
+The electrical and magnetic expressions follow the scalar aligned-field course convention and are not universal electromagnetic energy conventions. For an irreversible boundary displacement use the actual external force. For coexistence at fixed composition basis, compare the appropriate transformed potential per mole. For $\dd G_*=-S\dd T+V\dd p-\sum_j X_j\dd Y_j$, the coexistence relation is $-\Delta s\dd T+\Delta v\dd p-\sum_j\Delta x_j\dd Y_j=0$.
+\chapter{Phase diagram construction rules and algorithms}\label{app:phase}
+\section*{Common tangent and lever rule}
+For a binary molar function $g(x)$, $\mu_A=g-xg'$ and $\mu_B=g+(1-x)g'$. Two solution branches coexist when their slopes and tangent intercepts match and the line supports all allowed branches. At $x^\alpha<z<x^\beta$,
+\[f^\alpha=(x^\beta-z)/(x^\beta-x^\alpha),\quad f^\beta=(z-x^\alpha)/(x^\beta-x^\alpha).\]
+Fractions must lie in $[0,1]$ and sum to unity. For a ternary tie triangle solve the three independent linear conservation equations (including normalization), or use opposite triangle areas on a common composition basis.
+\section*{Discrete convex hull}
+Normalize each formation energy per atom, sort points by composition, retain the lowest energy at equal composition, and append points to a stack. While the slope of the last segment is smaller than that of the preceding segment, remove their shared vertex and recompute. Record collinear points as degenerate. Verify each segment is below all intervening candidate points and final slopes are nondecreasing. For a point at $x$ between adjacent hull vertices, linearly interpolate $e_{\rm hull}(x)$; decomposition driving energy per atom is $e-e_{\rm hull}(x)$. The intercepts of a formation-energy tangent are chemical-potential differences from the same elemental references.
+\section*{Phase diagram checklist}
+At fixed pressure, use $F=C-P+1$ for ordinary systems. At fixed pressure and temperature, use $F=C-P$ when those controls can be independently fixed; at an invariant, fixing an already determined control is not an additional independent constraint. Phase fractions are not counted. Plot pure endpoints and compound compositions first; anchor invariant horizontal lines at the three coexistence compositions. Eutectic $L\to\alpha+\beta$ and eutectoid $\gamma\to\alpha+\beta$ consume the middle-composition phase on cooling. Peritectic $L+\alpha\to\beta$ and peritectoid $\alpha+\gamma\to\beta$ produce the middle-composition phase. Congruent transformations conserve individual phase composition. Check every field with a horizontal tie line and a vertical cooling path. If a phase is suppressed, recalculate the supporting envelope; do not simply erase lines. Mark missing data and schematic choices explicitly.
+\input{backmatter/checkpoint-answers}
+\chapter{References, lecture index and errata}\label{app:refs}
+\section*{Primary course sources}
+Sai Gautam Gopalakrishnan, MT202 course lecture PDFs (L1--L34), lecture transcripts (L1--L33, recordings dated 2021), homework sets 1--11 and associated supplementary material, and archived examination papers 2021--2025, as supplied in the ThermoFall26 archive. The text is an unofficial student companion, not an instructor-issued textbook. Original diagrams and explanations are student reconstructions. Mayank Kumar's earlier student notes were consulted as a secondary comparison source.
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule Lectures & Chapters & Topic\\\midrule
+1--3 & 1 & Foundations\\4--5 & 2 & Entropy and equilibrium\\6 & 3 & Extensivity\\7--8 & 4 & Generalized work\\9 & 5 & Ideal gas\\10--11 & 6 & Second law\\12--13 & 7 & Carnot cycles\\14--15 & 8 & Potentials\\16--17 & 9 & Maxwell relations\\18 & 10 & Unary transitions\\19 & 11 & Clapeyron\\20 & 12 & Vapour pressure\\21 & 13 & Generalized phase equilibria\\22--23 & 14 & Partial molar quantities\\24--25 & 15 & Activity\\26--27 & 16 & Ideal solutions\\28 & 17 & Regular solutions\\29 & 18 & Hulls\\30--31 & 19 & Binary diagrams\\32 & 20 & Physical origins of mixing\\33 & 21 & Defects\\34 & 22 & Applications\\\bottomrule\end{tabular}\end{center}
+\section*{Selected errata and clarifications}
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}X@{}}\toprule Source & Treatment in this companion\\\midrule
+HW5 Q10 & The supplied dielectric EOS and $U(T)$ require a consistency check (Chapter 7).\\
+HW6 Q5, Q7 & Suspected copper expansivity exponent and unspecified gas amount; conditional solutions (Chapter 9).\\
+L21 & The two-state first-order magnetic example gives $4\mu_B/(k_B\ln2)=3.88$ K/T, using the correct moment.\\
+HW9 Q1 & Binary Gibbs--Duhem argument does not by itself establish the general multicomponent assertion.\\
+HW10 Q4 & One phase fraction is zero for the given ternary overall composition.\\
+HW11 Q3--4 & Missing invariant data and unspecified pressure; assumed values clearly labelled.\\
+L33 & Formation entropy gives a positive Arrhenius intercept when positive.\\
+L34 & Inconsistent polynomial coefficient in database illustration; code not executed.\\\bottomrule\end{tabularx}
+\section*{Corrections}
+Report any error in the class Teams group with the volume, page and the lecture or question it concerns. The archive has no Lecture 34 transcript and no 2026 examination papers. The index lists all numbered section titles and selected additional terms.

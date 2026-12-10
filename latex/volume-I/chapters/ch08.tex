@@ -1,0 +1,296 @@
+\chapter{Legendre Transformations and Thermodynamic Potentials}\label{ch:potentials}
+\chapterintro{Equilibrium is a statement about what can vary and what is held fixed. A useful potential makes those constraints explicit.}
+\sources{Lectures 14--15 (15 and 17 September 2021 transcripts; corresponding handwritten lecture PDFs). HW5 Q7, Q9; HW6 Q2; HW7 Q5; HW8 Q1; 2021 Midterm 2 Q3. Supplemental derivations are identified where appropriate.}
+\section{Why change natural variables?}\label{sec:natural}\index{Why change natural variables?}
+For a simple compressible, multicomponent system, the fundamental relation in the energy representation is
+\begin{equation}\label{eq:fundamental}
+\dd U=T\dd S-p\dd V+\sum_i\mu_i\dd N_i.
+\end{equation}
+The natural variables of $U$ are $S,V,\{N_i\}$. These are sufficient to specify the equilibrium state in this representation. They are not necessarily convenient variables to control experimentally: maintaining a prescribed temperature is generally easier than prescribing entropy.
+\begin{intuition}{Choose variables that match the experiment}
+A thermostat fixes temperature, not entropy. A pressure reservoir fixes pressure, not volume. Changing the thermodynamic potential allows us to express the energy-minimization principle using the variables that the experiment actually controls.
+\end{intuition}
+
+\subsection{From entropy maximization to energy minimization}
+Let $\xi$ denote an internal coordinate allowed to vary, with all other relevant conserved quantities suppressed. For an isolated system, the equilibrium value maximizes $S(U,\xi)$. Since $(\partial S/\partial U)_\xi=1/T$, the differential at fixed entropy gives
+\begin{align}
+0&=\frac{1}{T}\dd U+\pd{S}{\xi}{U}\dd\xi,\\
+\pd{U}{\xi}{S}&=-T\pd{S}{\xi}{U}.
+\end{align}
+At an interior entropy maximum the derivative on the right vanishes. Differentiating again along fixed $S$, and evaluating at that stationary point, gives
+\begin{equation}
+\left.\left(\frac{\partial^2 U}{\partial\xi^2}\right)_S\right|_{\rm eq}=-T\left.\left(\frac{\partial^2 S}{\partial\xi^2}\right)_U\right|_{\rm eq}>0,
+\end{equation}
+for positive $T$ and a nondegenerate maximum. Thus the same equilibrium is a local minimum of $U$ at fixed $S$. The constraints in the two extremum principles are different. A closed, rigid, insulated system undergoing spontaneous relaxation actually has fixed $U$, not fixed $S$; its entropy increases. This is the starting point of Lecture 14 (pp. 1--5).
+\section{Tangent construction and Legendre transforms}\label{sec:tangent}\index{Tangent construction and Legendre transforms}
+Consider a differentiable, strictly convex function $y(x)$. At $x=x_0$ the tangent has slope $m=y'(x_0)$ and intercept $\psi=y(x_0)-mx_0$. If the relation between $m$ and $x_0$ is invertible, the same curve can be characterized by $\psi(m)$.
+\begin{figure}[!htb]
+\centering\input{figures/legendre-tangent}
+\caption{A tangent line represents the curve through its slope and intercept. The illustration uses an original convex function; it is not a copied lecture diagram.}\label{fig:tangent}
+\end{figure}
+\Needspace{4\baselineskip}
+\begin{derivation}{Replace $x$ by its conjugate slope $m$}
+\begin{align}
+\psi &=y-mx,\\
+\dd\psi&=\dd y-m\dd x-x\dd m\\
+&=-x\dd m,\qquad (\dd y=m\dd x).
+\end{align}
+Hence $\psi$ has natural variable $m$, and $\dd\psi/\dd m=-x$. The cancellation of $\dd x$ is the defining algebraic step.
+\end{derivation}
+\Needspace{4\baselineskip}
+\begin{workedexample}{An elementary convex function}
+Take $y(x)=ax^2/2$ with $a>0$. Its conjugate slope is $m=ax$, so $x=m/a$. Substitution gives
+\[\psi(m)=\frac{a}{2}\left(\frac{m}{a}\right)^2-m\frac{m}{a}=-\frac{m^2}{2a}.\]
+As a consistency check, $\dd\psi/\dd m=-m/a=-x$, in agreement with the general result above.
+\end{workedexample}
+
+\section{Internal energy, enthalpy and free energies}\label{sec:potential-table}\index{Internal energy, enthalpy and free energies}
+\begin{assumptions}{Simple compressible system}
+For compactness, this example uses a single species, total quantities, and equilibrium state differentials. Additional work modes can be included by adding the corresponding conjugate terms to \cref{eq:fundamental}.
+\end{assumptions}
+\Needspace{4\baselineskip}
+\begin{derivation}{Helmholtz energy}
+Replace $S$ by $T=\pd{U}{S}{V,N}$:
+\begin{align}
+ F&=U-TS,\\
+ \dd F&=\dd U-T\dd S-S\dd T\\
+ &=T\dd S-p\dd V+\mu\dd N-T\dd S-S\dd T\\
+ &=-S\dd T-p\dd V+\mu\dd N.\label{eq:helmholtz}
+\end{align}
+Thus $F=F(T,V,N)$ and $S=-\pd{F}{T}{V,N}$.
+\end{derivation}
+\Needspace{4\baselineskip}
+\begin{derivation}{Enthalpy and Gibbs energy}
+The slope conjugate to volume is $-p$, so subtracting its product with $V$ adds $pV$:
+\begin{align}
+H&=U+pV,\quad G=H-TS,\\
+\dd H&=\dd U+p\dd V+V\dd p=T\dd S+V\dd p+\mu\dd N,\\
+\dd G&=\dd H-T\dd S-S\dd T=-S\dd T+V\dd p+\mu\dd N.
+\end{align}
+For multiple species replace $\mu\dd N$ by $\sum_i\mu_i\dd N_i$. For a homogeneous simple bulk system the Euler relation $U=TS-pV+\sum_i\mu_iN_i$ also gives
+\[H=TS+\sum_i\mu_iN_i,\qquad F=-pV+\sum_i\mu_iN_i,\qquad G=\sum_i\mu_iN_i.\]
+These Euler forms assume first-order homogeneity; they must not be applied indiscriminately to nonextensive nanosystems.
+\end{derivation}
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={draw=Rule, rounded corners=2pt,minimum width=3.9cm,minimum height=1.05cm,align=center}]
+\node (u) at (0,0) {$U(S,V,N)$}; \node (h) at (6,0) {$H(S,p,N)$};
+\node (f) at (0,-2.2) {$F(T,V,N)$}; \node (g) at (6,-2.2) {$G(T,p,N)$};
+\draw[->,Accent] (u)--node[draw=none,above,minimum width=0pt] {$+pV$} (h);
+\draw[->,Accent] (f)--node[draw=none,below,minimum width=0pt] {$+pV$} (g);
+\draw[->,Accent] (u)--node[draw=none,left,minimum width=0pt] {$-TS$} (f);
+\draw[->,Accent] (h)--node[draw=none,right,minimum width=0pt] {$-TS$} (g);
+\end{tikzpicture}
+\caption{Changing natural variables. Either order of the two transformations gives $G$.}
+\end{figure}
+\begin{table}[H]
+\caption{Standard potentials for one simple compressible species.}\label{tab:potentials}
+\centering\small\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule Potential & Definition & Natural variables & Differential \\ \midrule
+$U$ & $U$ & $S,V,N$ & $T\dd S-p\dd V+\mu\dd N$ \\
+$H$ & $U+pV$ & $S,p,N$ & $T\dd S+V\dd p+\mu\dd N$ \\
+$F$ & $U-TS$ & $T,V,N$ & $-S\dd T-p\dd V+\mu\dd N$ \\
+$G$ & $U-TS+pV$ & $T,p,N$ & $-S\dd T+V\dd p+\mu\dd N$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\Needspace{9\baselineskip}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Monatomic ideal gas (HW5 Q7)}
+For a fixed amount $N$, choose reference state $(T_0,V_0,p_0,S_0)$ with $p_0V_0=NRT_0$. Using $U=\tfrac32NRT$ (chosen energy zero), $H=\tfrac52NRT$, and
+\begin{align*}
+S(T,V)&=S_0+\tfrac32NR\ln(T/T_0)+NR\ln(V/V_0),\\
+S(T,p)&=S_0+\tfrac52NR\ln(T/T_0)-NR\ln(p/p_0),
+\end{align*}
+we can express the potentials in their natural variables:
+\begin{align*}
+H(S,p,N)&=\tfrac52NRT_0\exp\left[\frac{2(S-S_0)}{5NR}\right](p/p_0)^{2/5},\\
+F(T,V,N)&=\tfrac32NRT-T[S_0+\tfrac32NR\ln(T/T_0)+NR\ln(V/V_0)],\\
+G(T,p,N)&=\tfrac52NRT-T[S_0+\tfrac52NR\ln(T/T_0)-NR\ln(p/p_0)].
+\end{align*}
+For arbitrary $N$, take $S_0=Ns_0$, $V_0=Nv_0$, with $s_0,v_0,T_0,p_0$ fixed and $p_0v_0=RT_0$. This preserves extensivity. To check, $-(\partial F/\partial V)_{T,N}=NRT/V=p$ and $(\partial G/\partial p)_{T,N}=NRT/p=V$.
+\end{workedexample}
+\Needspace{4\baselineskip}
+\begin{workedexample}{A generalized work coordinate}
+\textit{Original illustrative example, not a verbatim PYQ.}
+A surface system has $\dd U=T\dd S+\Gamma\dd A$ at fixed composition. Find the potential with natural variables $T$ and $\Gamma$.
+\textbf{Solution.} Transform both $S$ and $A$:
+\begin{align*}
+\mathcal G&=U-TS-\Gamma A,\\
+\dd\mathcal G&=\dd U-T\dd S-S\dd T-\Gamma\dd A-A\dd\Gamma\\
+&=-S\dd T-A\dd\Gamma.
+\end{align*}
+The conjugates are therefore $-S$ and $-A$. The sign differs from the pressure-volume term because the original surface work term is positive.
+\end{workedexample}
+
+\section{Equilibrium under prescribed constraints}\label{sec:equil}\index{Equilibrium under prescribed constraints}
+A thermodynamic potential is useful for predicting equilibrium only after the constraints and admissible internal variations are specified.
+\begin{figure}[!ht]
+\centering\input{figures/reservoir}
+\caption{A rigid, closed system coupled to a large heat reservoir. The reservoir temperature is externally fixed.}\label{fig:reservoir}
+\end{figure}
+\Needspace{7\baselineskip}
+\Needspace{4\baselineskip}
+\begin{derivation}{Reservoir-based minimization}
+For the isolated composite, with fixed total energy and a rigid, impermeable system boundary, $\Delta U_{\rm res}=-\Delta U$. A large reservoir at fixed $T_0$ has $\Delta S_{\rm res}=\Delta U_{\rm res}/T_0$. Hence
+\begin{align}
+\Delta S_{\rm tot}&=\Delta S-\frac{\Delta U}{T_0}\\
+&=-\frac{\Delta(U-T_0S)}{T_0}\geq 0.
+\end{align}
+The system therefore minimizes $U-T_0 S$ over admissible states. At thermal equilibrium $T=T_0$, this is the Helmholtz free energy $F$.
+\end{derivation}
+\subsection{Mechanical and thermal reservoirs}
+For a closed system in contact with reservoirs at $T_0,p_0$, with no other work exchange, energy conservation yields $Q=\Delta U+p_0\Delta V$. Thus
+\[T_0\Delta S_{\rm tot}=T_0\Delta S-\Delta U-p_0\Delta V=-\Delta(U+p_0V-T_0 S)\ge0.\]
+The quantity in parentheses is minimized; at thermal and mechanical equilibrium it equals $G$. Similarly, at fixed $S,p_0,N$, the energy of the system plus the pressure reservoir varies as $\Delta(U+p_0V)$, leading to enthalpy minimization at prescribed entropy. For spontaneous insulated expansion at constant external pressure and only boundary work, $H$ is instead conserved between mechanical equilibrium endpoints; entropy increases. This clarification distinguishes the fixed-entropy variational principle from the actual adiabatic path.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Fixed controls & Extremum & Interpretation\\\midrule
+$U,V,N$ & $S$ maximum & Isolated rigid system\\
+$S,V,N$ & $U$ minimum & Fixed entropy variation\\
+$S,p,N$ & $H$ minimum & Fixed entropy and pressure\\
+$T,V,N$ & $F$ minimum & Thermal contact, rigid wall\\
+$T,p,N$ & $G$ minimum & Thermal and pressure contact\\
+$T,V,\mures$ & $\Phi$ minimum & Thermal and chemical contact\\\bottomrule
+\end{tabularx}\end{center}
+If $\xi$ is a free internal variable, a potential $\mathcal P$ has an interior stationary point when $(\partial\mathcal P/\partial\xi)_{\rm controls}=0$. Positive curvature is sufficient for a strict local minimum in one dimension; global equilibrium requires comparison with all admissible states, including boundary states. A local minimum may be metastable.
+\Needspace{10\baselineskip}
+\begin{recipe}{Selecting a potential}
+\begin{enumerate}
+\item Write the fundamental differential, including every relevant work mode.
+\item Identify the intensive variables fixed by the surroundings.
+\item Legendre-transform the corresponding extensive variables; retain the other constraints.
+\item Minimize over the allowed internal coordinates, not over the fixed external controls.
+\end{enumerate}
+\end{recipe}
+\begin{pitfall}{Setting $\dd G=0$ does not establish equilibrium by itself}
+The equilibrium differential $\dd G=-S\dd T+V\dd p+\mu\dd N$ describes a simple equilibrium state manifold. If an internal coordinate can change, include it in the description. At fixed $T,p,N$, an interior stable equilibrium is stationary with respect to that coordinate and minimizes $G$ over the admissible states.
+\end{pitfall}
+
+\section{Reservoir chemical potential and grand potential}\label{sec:grand}\index{Reservoir chemical potential and grand potential}
+The distinction between a system chemical potential and its reservoir value matters before equilibrium. A reservoir fixes $\mures$ even if the system has a different chemical potential.
+\begin{keyresult}{Open-system equilibrium at fixed $T,V,\mures$}
+\begin{equation}\label{eq:grand}
+\Phi=F-\mures N.
+\end{equation}
+At fixed $T,V,\mures$, $\dd\Phi=(\mu-\mures)\dd N$ for the stated simple system. At an interior equilibrium where particle exchange is allowed in both directions, $\mu=\mures$. The equilibrium state minimizes $\Phi$ over allowed variations.
+\end{keyresult}
+
+The equilibrium representation is obtained by transforming $S$ and $N$ in $U$:
+\begin{align}
+\Phi&=U-TS-\mu N,\\
+\dd\Phi&=-S\dd T-p\dd V-N\dd\mu.
+\end{align}
+For a homogeneous single-component simple system, $\Phi=-pV$. Away from chemical equilibrium the fixed reservoir value must be used, as in Eq.~\eqref{eq:grand}; it is not legitimate to replace it with a changing system chemical potential before minimization. For example, if $\mu>\mures$, then a decrease in $N$ reduces the reservoir-controlled potential. Equilibrium is reached when the exchange driving force vanishes, subject to accessible compositions.
+\subsection{The semi-grand canonical potential}
+A membrane permeable only to component $j$ fixes its chemical potential, while the amounts of all other components are fixed. Transforming $S,N_j$ gives the lecture's semi-grand potential
+\begin{align}
+\phi&=U-TS-\mu_jN_j,\\
+\dd\phi&=-S\dd T-p\dd V-N_j\dd\mu_j+\sum_{i\ne j}\mu_i\dd N_i.
+\end{align}
+At prescribed $T,V,\mu_{j,\rm res},\{N_i\}_{i\ne j}$ minimize $F-\mu_{j,\rm res}N_j$. If several species can cross, transform the corresponding amounts. This is the selective-species convention of Lecture 14 (pp. 18--21), rather than a fixed-total-particle-number exchange convention sometimes used in statistical mechanics.
+\section{Generalized work terms}\index{Generalized work terms}
+For $\dd U=T\dd S-p\dd V+\sum_i\mu_i\dd N_i+\sum_jY_j\dd X_j$, transforming $X_k$ means subtracting $Y_kX_k$. In the differential, $Y_k\dd X_k$ becomes $-X_k\dd Y_k$. Untransformed terms are unchanged. The sign of the work term must be read from the fundamental differential, not guessed from the name of the potential.
+\Needspace{4\baselineskip}
+\begin{workedexample}{Nanoscale surface constraints (2021 Midterm 2 Q3)}
+Two nanosystems are held at constant $T,p$. System A has fixed area but the surface environment can differ; system B has a fixed surface environment and variable area. Start with
+\[\dd U=T\dd S-p\dd V+\Gamma\dd A+\mu\dd N.\]
+For A (closed composition), use $G_A=U-TS+pV$, with $\dd G_A=-S\dd T+V\dd p+\Gamma\dd A+\mu\dd N$. Minimize at fixed $T,p,A,N$ for each specified environment. For B, if the environment fixes the conjugate surface tension $\Gamma$, use
+\[\mathcal G_B=U-TS+pV-\Gamma A,\quad \dd\mathcal G_B=-S\dd T+V\dd p-A\dd\Gamma+\mu\dd N.\]
+Minimize at fixed $T,p,\Gamma,N$. The exam's wording gives constant environment as a proxy for fixed $\Gamma$; strictly, constant pH alone need not fix surface tension, and actual species exchange would require additional chemical-potential terms. This qualification is editorial, not an extra assumption stated in the question.
+\end{workedexample}
+For a magnetic solid, $H'=\mu_0H$ and $M'$ is total magnetic moment. If $\dd U=T\dd S+H'\dd M'$ at fixed volume and composition, the fixed-field potential is $\mathcal G_m=U-TS-H'M'$ and $\dd\mathcal G_m=-S\dd T-M'\dd H'$. A tension-controlled wire follows the same pattern with $F_{\rm tens}\dd L$ transformed into $-L\dd F_{\rm tens}$. These are the foundations of generalized Clapeyron relations in Chapter 13.
+\section{Enthalpy and throttling}\index{Enthalpy and throttling}
+At constant $p,N$ for a simple reversible process, $\dd H=T\dd S=\delta Q_{\rm rev}$, hence $C_p=(\partial H/\partial T)_{p,N}$. At fixed volume instead, $C_V=(\partial U/\partial T)_{V,N}$. Even for irreversible constant-external-pressure processes, $Q=\Delta H$ between mechanical equilibrium endpoints when only boundary work occurs.
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[thick] (0,0) rectangle (10,2); \fill[Wash] (1.3,.05) rectangle (4.8,1.95); \fill[Wash] (5.2,.05) rectangle (8.8,1.95);
+\draw[fill=Muted!40] (4.8,0) rectangle (5.2,2);
+\foreach \y in {.2,.5,.8,1.1,1.4,1.7}{\draw[white] (4.8,\y)--(5.2,\y);}
+\draw[fill=Muted!65] (1,0) rectangle (1.3,2); \draw[fill=Muted!65] (8.8,0) rectangle (9.1,2);
+\draw[->,thick] (-.5,1)--(1,1);\draw[->,thick] (9.1,1)--(10.6,1);\draw[->,Accent,thick] (3.4,1)--(6.6,1);
+\node at (3,1.55) {$p_i,T_i$};\node at (7,1.55) {$p_f,T_f$};\node[below] at (5,0) {Porous plug};\node[above] at (5,2) {Insulated chamber};
+\end{tikzpicture}
+\caption{Piston representation of throttling: high-pressure gas passes through a porous plug to the low-pressure side.}
+\end{figure}
+\Needspace{9\baselineskip}
+\Needspace{4\baselineskip}
+\begin{derivation}{Throttling conserves enthalpy}
+The gas sample receives $p_iV_i$ of work from the inlet piston and does $p_fV_f$ of work on the outlet piston. With $Q=0$ and negligible kinetic and potential energy changes,
+\begin{align}
+U_f-U_i&=p_iV_i-p_fV_f,\\
+U_f+p_fV_f&=U_i+p_iV_i,\\
+H_f&=H_i.
+\end{align}
+This is an irreversible process; enthalpy is a state function so the balance only requires equilibrium endpoints. For a steady-flow device the same result holds per mole under adiabatic, no shaft-work, negligible kinetic/potential energy changes.
+\end{derivation}
+The lecture also writes $\dd H=V\dd p$ for a reversible isentropic fixed-composition path. The corresponding $\int V\dd p$ is distinct from the boundary work $-\int p\dd V$; do not identify it with the actual irreversible throttling path.
+\Needspace{4\baselineskip}
+\begin{workedexample}{Ideal gas throttling (HW6 Q2 and HW7 Q5)}
+For an ideal gas $H=H(T,N)$. At fixed $N$, $\dd H=C_p\dd T$, so $(\partial T/\partial p)_{H,N}=0$. The pressure decreases but the temperature does not change. A reversible isothermal path between the same endpoints gives
+\[\Delta S_{\rm gas}=-NR\ln(p_f/p_i)=NR\ln(p_i/p_f)>0.\]
+For the insulated device and ideal mechanical work sources, $\Delta S_{\rm surroundings}=0$, so entropy is generated even though enthalpy is conserved. For a real gas, $H$ generally depends on both $T$ and $p$; a change of temperature can occur. Chapter 9 derives the Joule--Thomson coefficient.
+\end{workedexample}
+\Needspace{4\baselineskip}
+\begin{workedexample}{Throttling with phase change (HW8 Q1)}
+Liquid $\mathrm{CO_2}$ at 293 K and 5.7 MPa throttles to 194.5 K and 1 atm, where the supplied diagram places the state on the solid--gas coexistence line. The inlet molar enthalpy is 24.2 kJ/mol; the final solid molar enthalpy is 6.75 kJ/mol and the sublimation enthalpy is 25.1 kJ/mol. With gas mole fraction $f_g$,
+\[24.2=(1-f_g)6.75+f_g(6.75+25.1),\qquad f_g=\frac{24.2-6.75}{25.1}=0.695.\]
+The final mixture contains about 69.5\% gas and 30.5\% solid by amount (and mass, since the species is the same). The result lies between zero and one, confirming the assumed two-phase state.
+\end{workedexample}
+\section{Maximum work and non-PV work}\index{Maximum work and non-PV work}
+At a fixed reservoir temperature $T_0$, for a closed system with an ideal work receiver, define $W_{\rm out}=-W_{\rm on}$. The second law gives $Q\le T_0\Delta S$; the first law gives $W_{\rm out}=Q-\Delta U$. Therefore
+\begin{align}
+W_{\rm out}&\le T_0\Delta S-\Delta U=-\Delta F,
+\end{align}
+for isothermal endpoints. Equality is possible for a reversible process. At fixed $V$, the boundary work vanishes, so all work output is non-PV work. At fixed external pressure $p_0$, separate expansion work:
+\begin{align}
+W_{\rm out}&=p_0\Delta V+W_{\rm nonPV,out},\\
+W_{\rm nonPV,out}&\le -\Delta U+T_0\Delta S-p_0\Delta V=-\Delta G.
+\end{align}
+Here endpoints are in thermal and mechanical equilibrium with the reservoirs. Lecture 15 calls $F$ and $G$ free energies because of these maximum reversible work relations. They are state functions, not quantities of work already stored in a system. Work is a path function; the free-energy change sets its upper bound for the specified constraints.
+\begin{pitfall}{Signs and external controls}
+The course uses positive work on the system. Thus the positive maximum extracted work is $-\Delta F$ or $-\Delta G$ as appropriate, not $+\Delta F$ or $+\Delta G$. For the Gibbs energy only non-PV work is counted. A negative Gibbs energy itself does not imply spontaneity; compare changes under the relevant constraints.
+\end{pitfall}
+\section{Electrochemical connection}\index{Electrochemical connection}
+An electrochemical cell at constant $T,p$ can deliver electrical work. Let $z$ be the number of moles of electrons transferred per mole of reaction and $\mathcal F=96485\ \mathrm{C\,mol^{-1}}$ the Faraday constant. Define the cell voltage as the cathode reduction potential minus the anode reduction potential. For one mole of reaction, the reversible electrical work output is $z\mathcal F\Delta\varphi$. Therefore
+\begin{equation}
+\boxed{\Delta_rG=-z\mathcal F\Delta\varphi}.
+\end{equation}
+The lecture refers to this connection as the Nernst equation; the concentration-dependent form will follow when chemical activities are introduced. For positive reversible cell voltage the forward reaction has negative $\Delta_rG$; a real cell at finite current generally yields less electrical work than the reversible bound.
+\Needspace{4\baselineskip}
+\begin{workedexample}{Voltage and reaction energy (original illustration)}
+A reversible cell transfers two moles of electrons per mole of reaction and has voltage 1.10 V. Then
+\[\Delta_rG=-(2)(96485\ \mathrm{C/mol})(1.10\ \mathrm{J/C})=-212.3\ \mathrm{kJ/mol}.\]
+For 0.10 mol of reaction the maximum electrical work output is 21.23 kJ. Do not confuse $\mathcal F$ with the Helmholtz energy $F$ or $z$ with charge in coulombs.
+\end{workedexample}
+\section{Massieu transformations (HW5 Q9)}\index{Massieu transformations}
+Lecture 14 briefly names transforms of the entropy representation; HW5 Q9 asks for the analogues of $H,F,G$. Since
+\[\dd S=\frac1T\dd U+\frac pT\dd V-\frac\mu T\dd N,\]
+write $a=1/T$, $b=p/T$. The analogues of the enthalpy, Helmholtz and Gibbs transformations are respectively
+\begin{align}
+\Psi_H&=S-bV,&\dd\Psi_H&=a\dd U-V\dd b-\frac\mu T\dd N,\\
+\Psi_F&=S-aU=-F/T,&\dd\Psi_F&=-U\dd a+b\dd V-\frac\mu T\dd N,\\
+\Psi_G&=S-aU-bV=-G/T,&\dd\Psi_G&=-U\dd a-V\dd b-\frac\mu T\dd N.
+\end{align}
+Here the enthalpy analogue transforms $V$ in $S(U,V,N)$, not $U$; it is $S-pV/T$, not $-H/T$. All three have entropy units. Alternative sign conventions exist, so explicitly state which Legendre convention is used. Unlike the energy potentials, entropy-based transforms have maximization criteria under suitable fixed controls. At fixed positive $T,p,N$, maximizing $-G/T$ is equivalent to minimizing $G$.
+\Needspace{4\baselineskip}
+\begin{checkpoint}{Test your understanding}
+\begin{enumerate}[label=\textbf{8.\arabic*}]
+\item Why does $\dd G=0$ for a reversible path at fixed $T,p,N$ not prove that an arbitrary constrained state is at equilibrium?
+\item At fixed $T,V$, if $\mu>\mures$, which way does matter move? What changes if only one component can cross the wall?
+\item Is throttling isentropic? Explain for an ideal gas expanding from $p_i$ to $p_f$.
+\end{enumerate}
+Answers are in \cref{app:checkpoint}.
+\end{checkpoint}
+\Needspace{4\baselineskip}
+\begin{recap}{Equations and conditions}
+\begin{itemize}
+\item Subtract the conjugate product to exchange an extensive natural variable for its intensive slope. The original differential fixes the sign.
+\item Select the appropriate potential from the imposed controls, and minimize over free internal variables. Adiabatic is not synonymous with isentropic.
+\item At fixed reservoir $T,V,\mu_{\rm res}$, minimize $F-\mu_{\rm res}N$; selectively exchangeable species lead to the semi-grand potential.
+\item $\Delta H=0$ for idealized throttling, not $\Delta S=0$. For an ideal gas, $\Delta T=0$.
+\item Reversible maximum output: $-\Delta F$ (isothermal, rigid), $-\Delta G$ (isothermal, isobaric, non-PV). Cell voltage: $\Delta_rG=-z\mathcal F\Delta\varphi$.
+\end{itemize}
+\end{recap}
+\sources{L14 pp. 1--22 and L15 pp. 1--17; transcript L14 48:35--56:12, L15 2:33--21:20, 21:29 onward and 54-minute region.}

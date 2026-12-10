@@ -1,0 +1,59 @@
+\chapter{2022 Midterm 3}
+\sources{ThermoFall26/PYQs/2022/2022.pdf, pp. 5--6. Maximum 20 marks plus 2 bonus. Volume I, Chapters 11 and 14--17.}
+\section{Q1. Impurity shift of a polymorphic transition (5 marks)}
+Pure A changes from BCC to FCC at $T_0=900$ K. B dissolves in BCC but not in FCC. In an ideal dilute BCC solution (assumption needed for the numerical estimate), mixing lowers the chemical potential of A:
+\[\mu_A^{\rm BCC}=g_A^{\rm BCC,*}+RT\ln(1-x_B),\qquad \mu_A^{\rm FCC}=g_A^{\rm FCC,*}.\]
+At $T_0$, the pure branches are equal but $RT\ln(1-x_B)<0$, so the mixed BCC is favored. To make FCC competitive one must increase temperature because $s_A^{\rm FCC}>s_A^{\rm BCC}$ (positive transition enthalpy). Thus the onset of FCC formation on heating is shifted \emph{upwards}. BCC mixing stabilizes the low-temperature phase, unlike the usual melting-point depression when the solute prefers the liquid. Complete conversion to pure FCC at nonzero overall B would require a separate B-bearing phase.
+\begin{figure}[H]\centering\includegraphics[width=.78\linewidth]{figures/pyq22_impurity.pdf}\caption{Local A chemical-potential branches; mixing lowers the BCC branch and delays its intersection with pure FCC. Calculated using the constant transition enthalpy approximation and ideal BCC activity at $x_B=0.01$. The plotted crossing (993.4 K) keeps the exact $\ln(0.99)$; the requested $\ln(1-x_B)\simeq-x_B$ gives the boxed 992.87 K.}\end{figure}
+\textbf{(a) (2 marks).} At coexistence,
+\[g_A^{\rm FCC,*}-g_A^{\rm BCC,*}=RT\ln(1-x_B).\]
+With $\Delta h=800$ J/mol and $\Delta s=\Delta h/T_0$, assume these are constant over the temperature interval. Then
+\begin{align*}
+\Delta h(1-T/T_0)&=RT\ln(1-x_B),\\
+\ln(1-x_B)&=\frac{\Delta h}{R}\left(\frac1T-\frac1{T_0}\right),\\
+\frac1T&=\frac1{900}+\frac{8.314}{800}\ln(0.99).
+\end{align*}
+Using the requested $\ln(1-x_B)\simeq-x_B$, $1/T=1/900-8.314(0.01)/800=0.00100719\ \mathrm{K^{-1}}$, so $\boxed{T\simeq992.87\ \mathrm K}$. Using the exact logarithm gives $993.38$ K. If the additional first-order expansion $1/T\simeq1/T_0-\Delta T/T_0^2$ is used,
+\[\Delta T\simeq RT_0^2x_B/\Delta h=84.18\ \mathrm K,\quad T\simeq984.18\ \mathrm K.\]
+This is the strict leading-order dilute shift; the difference is due to retaining or dropping higher-order terms when solving the approximate reciprocal equation. No activity coefficient or heat capacities were provided. The composition is that of the BCC phase at the incipient FCC boundary, not the overall composition throughout coexistence.
+\section{Q2. Magnetic Gibbs phase rule (10 + 2 bonus marks)}
+Use a scalar aligned field $H'=\mu_0 H$, moment $M'$, and the potential
+\[G_H=U-TS+pV-H'M',\quad \dd G_H=-S\dd T+V\dd p-M'\dd H'+\sum_i\mu_i\dd N_i.\]
+Ignore spatial demagnetizing effects, take all phases to experience the same field, and use the phase-dependent Curie-law assumption in the question.
+
+\textbf{(a) (1 mark).} A unary phase diagram has three coordinates $(T,p,H')$, hence is three-dimensional. At specified $p$ it reduces to a $T$--$H'$ section.
+
+\textbf{(b) (1 mark).} Yes. For two phases a coexistence surface in three coordinates has two independent intensive degrees of freedom. At fixed $p$ it is generally a curve in $T,H'$, so different temperatures can coexist at different fields. If both $p$ and $H'$ are fixed, the transition temperature is generically fixed; the question does not fix $H'$.
+
+\textbf{(c) (2 marks).} At fixed $T,p,H'$ and total amounts $N_A,N_B$, let phase $\alpha$ gain $\dd N_A^\alpha,\dd N_B^\alpha$ while $\beta$ loses the same amounts. Then
+\[\dd G_{H,\rm tot}=(\mu_A^\alpha-\mu_A^\beta)\dd N_A^\alpha+(\mu_B^\alpha-\mu_B^\beta)\dd N_B^\alpha.\]
+Stationarity for independent exchanges requires $\boxed{\mu_A^\alpha=\mu_A^\beta,\quad \mu_B^\alpha=\mu_B^\beta}$, with a common temperature, pressure and field. Stable coexistence additionally requires a global minimum (common supporting tangent in the binary case). Magnetic moment is not a conserved composition: varying a phase's moment at fixed applied $H'$ in $U-TS+pV-H'M'$ gives the condition that its conjugate internal field equals the applied field, not equality of phase magnetizations.
+
+\textbf{(d,e) (2 marks each).} For $C$ components and $P$ phases, count common $T,p,H'$ (3), all mole fractions $x_i^\alpha$ ($CP$), and one magnetic intensive response per phase $m^\alpha=M'^\alpha/V^\alpha$ ($P$). There are $3+CP+P$ variables before constraints. The constraints are:
+\begin{enumerate}[label=(\roman*)]
+\item $\sum_i x_i^\alpha=1$ in each phase: $P$ equations.
+\item $\mu_i^\alpha=\mu_i^1$ for every component and $\alpha=2,\ldots,P$: $C(P-1)$ equations.
+\item Curie-law response $m^\alpha=\mathcal C^\alpha H'/T$ with the appropriate phase-dependent constant in the chosen units: $P$ equations. For a nonmagnetic phase, replace by $m^\alpha=0$. Thus moment is determined by the state and field, not an independent composition coordinate. There is no constraint $\sum_\alpha m^\alpha=1$.
+\end{enumerate}
+Common $T,p,H'$ have already been counted once each; do not subtract equality constraints for them again. Overall composition and phase fractions are excluded from the Gibbs count. The count assumes independent coexistence constraints and no additional reactions or restrictions.
+
+\textbf{(f) (2 marks).} Subtract constraints from variables:
+\[F=3+CP+P-[P+C(P-1)+P]=\boxed{C-P+3}.\]
+The extra intensive field adds one degree relative to the ordinary hydrostatic rule $F=C-P+2$. For unary one-phase equilibrium $F=3$, and for unary two-phase coexistence $F=2$; fixed pressure gives $F=1$, confirming (a,b). If the field is held fixed, the usual hydrostatic count is recovered. Fixed $T,p$ gives $F=C-P+1$ if the field is free.
+
+\textbf{(g) Bonus (2 marks).} For an electrically polarizable hydrostatic phase, use $G_E=U-TS+pV-E\rho$ with $\dd G_E=-S\dd T+V\dd p-\rho\dd E+\sum_i\mu_i\dd N_i$. A single independent scalar $E$ takes the place of $H'$, with polarization determined by its EOS. The same count gives $F=C-P+3$. In general, with $r$ additional independent scalar field coordinates (beyond $T,p$), $\boxed{F=C-P+2+r}$. Count only independent fields and impose any extra equilibrium constraints if present; vector anisotropy, elastic compatibility, demagnetization or charged-phase constraints can change the simple rule.
+\section{Q3. Electrically driven reverse osmosis (5 marks)}
+The supplied impurity mole fraction is $x_{\rm salt}=0.03$ including dissociation, so $x_w=0.97$. Assume an ideal dilute mixture; take 298 K for illustration (temperature is not specified). At equal hydrostatic pressures, the neutral water chemical-potential difference between pure and impure water is
+\[\Delta\mu_w=\mu_w^{\rm pure}-\mu_w^{\rm feed}=-RT\ln(0.97)\simeq RT(0.03)>0.\]
+At 298 K this is 75.46 J/mol (74.33 J/mol with the requested approximation). The spontaneous solvent flow is from pure water to feed. Ordinary reverse osmosis would require $v_w\Delta p>\Delta\mu_w$.
+
+\textbf{(a) (3 marks).} For a charged species $i$ with signed charge number $z_i$,
+\[\widetilde\mu_i=\mu_i^\circ+RT\ln a_i+z_i\mathcal F\phi.\]
+An imposed voltage can oppose a concentration difference for a permeating ion. For OH$^-$, $z=-1$, and equality across a membrane at equal $T,p$ requires
+\[\mathcal F(\phi_{\rm pure}-\phi_{\rm feed})=RT\ln(a_{\rm OH,pure}/a_{\rm OH,feed}).\]
+OH$^-$ is attracted toward higher potential. If one makes the classroom \emph{additional} toy assumption that transporting one mole of solvent corresponds to one mole of monovalent charged carrier with exactly the solvent's mixing-energy penalty, the electrical energy magnitude must satisfy
+\[\mathcal F|\Delta\phi|\ge -RT\ln(1-x_{\rm salt}),\quad
+\boxed{|\Delta\phi|_{\rm toy}\simeq\frac{RT(0.03)}{\mathcal F}=0.770\ \mathrm{mV}\ \text{at 298 K}}.\]
+The exact-log toy estimate is 0.782 mV. This is a formal free-energy scale, not an actual hydroxide membrane voltage prediction. Water is neutral ($z_w=0$); a potential term cannot simply be appended to its chemical potential. Salt mole fraction does not determine OH$^-$ activity or pH on either side. If only OH$^-$ crosses, neutral solvent cannot cross by the stipulated membrane mechanism; sustained charge transport also requires a counter-current or electrode reactions to preserve electroneutrality. Thus literal reverse osmosis is not established by applying a voltage. Electro-osmotic coupling or an electrodialysis design with suitable ion-selective membranes and balanced ion fluxes could be investigated, but these are additional mechanisms absent from the prompt.
+
+\textbf{(b) (2 marks).} The nominal 3 V battery voltage exceeds the toy reversible energy scale by a factor of about $3900$. This only says the formal voltage magnitude is sufficient in that toy model. A practical device cannot be inferred: actual ion activities, current, membrane selectivity, energy per liter, ohmic losses, electrode overpotentials, charge balance and battery capacity are unspecified. Gravity-driven flow alone does not overcome the osmotic chemical-potential penalty. Under the literal OH$^-$-only transport assumption, there is no demonstrated mechanism for producing potable water by reverse osmosis; the battery-voltage comparison is not a proof of feasibility.

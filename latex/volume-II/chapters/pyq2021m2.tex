@@ -1,0 +1,64 @@
+\chapter{2021 Midterm 2}
+\sources{ThermoFall26/PYQs/2021/Midterm2: 1,2.jpg; 3.jpg; 4.jpg; 5.jpg; 6\_1.jpg; 6\_2.jpg. Exam dated 2 October 2021. Volume I, Chapters 4--13.}
+\section{Q1. Heat capacities of a paramagnetic ideal gas (3 marks)}
+At fixed amount, $\dd U=T\dd S-p\dd V+H'\dd M'$. The four conventional heat capacities are
+\[C_{V,M'},\quad C_{p,M'},\quad C_{V,H'},\quad C_{p,H'}.\] Other paths also define heat capacities. At fixed magnetic moment,
+\[C_{p,M'}-C_{V,M'}=\frac{TV\alpha_{V,M'}^2}{\kappa_{T,M'}}\ge0.\]
+At fixed pressure, using $\dd G'=-S\dd T+V\dd p-M'\dd H'$ and the chain rule,
+\[C_{p,H'}-C_{p,M'}=T\frac{[(\partial M'/\partial T)_{p,H'}]^2}{(\partial M'/\partial H')_{T,p}}\ge0.\]
+The analogous identity at fixed $V$ is nonnegative for stable magnetic susceptibility; at fixed $H'$ the usual pressure-volume difference is nonnegative. Thus $\boxed{C_{p,H'}\text{ is largest (possibly tied)}}$, with both mechanical and magnetic relaxation available. The ideal-gas EOS alone does not specify numerical magnetic heat capacities.
+\section{Q2. Isothermal adiabatic compression (3 marks)}
+For the ideal gas $\Delta U=0$ because $T$ is constant. Since $Q=0$, $W=0$ would be required by the first law. More decisively,
+\[\Delta S_{\rm gas}=10R\ln(V_f/V_i)=10(8.314)\ln(1/2)=-57.63\,\mathrm{J/K}.\]
+The adiabatic system cannot export entropy by heat, and no compensating entropy transfer is specified. With the stated unchanged surroundings $\Delta S_{\rm universe}<0$. Hence the process is impossible as specified, not a spontaneous reversible or irreversible process. The formal EOS endpoint is $p_f=10$ atm, but is not accessible by the proposed process.
+\section{Q3. Surface work and nanomaterials (3 marks)}
+For fixed material amounts, $\dd G=-S\dd T+V\dd p+\Gamma\dd A$. A has fixed $T,p,A$, so $G$ is the corresponding minimum potential. If the environment exchanges species (as a pH reservoir may), subtract their reservoir chemical work, $G-\sum_i\mu_i^{\rm res}N_i$, for those species.
+
+For B, the intended interpretation is fixed conjugate surface tension $\Gamma_{\rm res}$ and variable area. Then the Legendre transform
+\[\boxed{\widetilde G=G-\Gamma_{\rm res}A},\qquad \dd\widetilde G=-S\dd T+V\dd p-A\dd\Gamma_{\rm res}\]
+holds at equilibrium with the surface-work reservoir. Strictly, fixed solvent pH alone does not guarantee imposed surface tension: if no independent surface-work reservoir exists, minimize the system-plus-interface free energy (with chemical reservoirs accounted for) over the permitted area. The two answers are distinguished by the constraint, not simply by the system being nanoscale.
+\section{Q4. Triple point with constant phase volumes (5 + 1 marks)}
+Take the printed latent heats and molar volumes as constant: $\Delta h_{sl}=6007$ J/mol, $\Delta h_{lg}=40657$ J/mol, $v_s=19.6$, $v_l=18$, $v_g=2200$ cm$^3$/mol. The Clapeyron equation gives
+\[p-p_0=\frac{\Delta h}{\Delta v}\ln(T/T_0).\]
+For melting, $a=6007/(-1.6\times10^{-6})=-3.754375\times10^9$ Pa; for boiling, $b=40657/(2182\times10^{-6})=1.86329\times10^7$ Pa. Equate the coexistence pressures using $T_m=280$ K, $T_b=380$ K:
+\[a\ln(T_t/280)=b\ln(T_t/380),\quad \ln T_t=\frac{a\ln280-b\ln380}{a-b}.\]
+Thus $\boxed{T_t=280.423\ \mathrm K}$ and
+\[p_t=101325+a\ln(280.422592/280)=\boxed{-5.561\ \mathrm{MPa}}\]
+($-54.88$ atm absolute). A stable gas at negative absolute pressure is not physically realizable here. This is a formal extrapolated intersection of the given constant-volume/latent-heat curves, not an experimentally accessible triple point.
+\begin{figure}[H]\centering\includegraphics[width=.58\linewidth]{figures/pyq21_triple.pdf}\caption{Formal Clapeyron intersection. The negative-pressure region is shaded; the plotted continuation there is not a physical gas coexistence curve.}\end{figure}
+\section{Q5. Two diatomic gases under three constraints (10 marks)}\label{sec:2021gas}
+The same question is 2021 Midterm 1 Q5. Given $n_A=5,n_B=2$ mol, $T_{Ai}=400,T_{Bi}=200$ K, and $p_{Ai}=5,p_{Bi}=2$ atm. Assume calorically perfect diatomic gases, $c_V=5R/2$, $c_p=7R/2$. Initial volumes:
+\[V_{Ai}=\frac{5R(400)}{5(101325)}=0.0328211\ \mathrm{m^3},\quad V_{Bi}=0.0164106\ \mathrm{m^3}.\]
+The outer isolated container is taken rigid in (i),(ii), $V_t=0.0492317$ m$^3$. For each gas the entropy change between equilibrium states is
+\[\Delta S_j=n_jR\left[\frac52\ln\frac{T_{jf}}{T_{ji}}+\ln\frac{V_{jf}}{V_{ji}}\right].\]
+\textbf{(i) Movable adiabatic piston.} Mechanical equilibrium requires $p_A=p_B=p_f$, but not equal temperatures. Energy conservation yields $5T_A+2T_B=2400$ K (with the mole coefficients understood). Using the total volume,
+\[p_fV_t=R(5T_A+2T_B),\qquad \boxed{p_f=4\ \mathrm{atm}}.\]
+There is no further independent state equation for the two temperatures. Irreversible piston dynamics are unspecified. In particular, setting both individual entropies constant would incorrectly impose reversibility. For any allowed $T_A$, $T_B=(2400-5T_A)/2$, and $V_j=n_jRT_j/p_f$. Use these in the entropy expression; $\Delta S_{\rm surr}=0$. If each gas is adiabatically isolated except for mechanical work, each $\Delta S_j\ge0$, so $T_j\ge T_{ji}(p_f/p_{ji})^{2/7}$, which restricts but does not uniquely determine the final state.
+
+\textbf{(ii) Movable diathermal piston.} Thermal and mechanical equilibria give $T_A=T_B=T_f$ and $p_A=p_B=p_f$. Thus
+\[T_f=\frac{2400}{7}=342.857\ \mathrm K,\qquad p_f=4\ \mathrm{atm}.\]
+$V_{Af}=0.0351655$, $V_{Bf}=0.0140662$ m$^3$. Substitution gives
+\[\Delta S_{\rm sys}=5R[2.5\ln(342.857/400)+\ln(0.0351655/0.0328211)]\]
+\[\quad+2R[2.5\ln(342.857/200)+\ln(0.0140662/0.0164106)]=\boxed{6.691\ \mathrm{J/K}}.\]
+The surroundings are unchanged. This is the entropy maximum for the isolated pair at fixed total $U,V,n_A,n_B$, hence no permitted equilibrium in (i) has greater total entropy.
+
+\textbf{(iii) Immovable internal piston, external atmosphere.} Interpret the opened outer walls as allowing thermal and mechanical contact without loss or mixing of the specified gases, with each outer boundary able to move at $p_{\rm ext}=1$ atm. Then both gases reach $298$ K and $1$ atm. $V_{Af}=0.122259$, $V_{Bf}=0.0489035$ m$^3$. The combined balances are
+\begin{align*}
+\Delta U&=(5R/2)[5(298-400)+2(298-200)]=-6526.49\ \mathrm J,\\
+W&=-101325(0.171162-0.0492317)=-12354.60\ \mathrm J,\\
+Q&=\Delta U-W=5828.11\ \mathrm J,\\
+\Delta S_{\rm sys}&=58.8084\ \mathrm{J/K},\\
+\Delta S_{\rm surr}&=-Q/298=-19.5574\ \mathrm{J/K},\\
+\Delta S_{\rm universe}&=\boxed{39.2510\ \mathrm{J/K}}.
+\end{align*}
+With this interpretation, (iii) produces the greatest entropy, followed by (ii) or a tie between (i),(ii). If the walls literally open to mass transfer, the original gases are no longer closed subsystems; composition and outflow information are necessary. If the outside walls are rigid and impermeable, mechanical equilibration to 1 atm is not guaranteed. The numerical comparison is conditional on the stated movable-boundary interpretation.
+\clearpage
+\section{Q6. Third law and a semiconductor (8 marks)}
+The image appears to print $F=N_e k_B\ln(1+e^{-E_g/(k_BT)})$, omitting the physical factor $-T$. Taking it literally at constant $N_e,E_g$, with $a=E_g/k_B>0$,
+\[S_{\rm printed}=-N_ek_B\frac{a}{T^2}\frac{e^{-a/T}}{1+e^{-a/T}}\longrightarrow0\quad(T\to0^+),\]
+because $y^2e^{-y}\to0$ as $y=a/T\to\infty$. But the printed $F$ has entropy units rather than energy units and yields negative entropy.
+
+For the intended independent two-state model with $N_e$ fixed available units, $z=1+e^{-a/T}$, $Z=z^{N_e}$, so $F=-N_ek_BT\ln z$. Differentiating at fixed volume and number,
+\[\boxed{S=N_ek_B\left[\ln(1+e^{-a/T})+\frac{a/T}{1+e^{a/T}}\right]}.\]
+As $T\to0^+$ the first term tends to $\ln1=0$ and the second tends to zero (L'H\^opital or exponential dominance). Thus $S\to0$, consistent with a unique nondegenerate ground state. This is an equilibrium statistical model, not a statement about externally maintained photo-excitation; $N_e$ is held fixed as the number of available two-state units.
+\begin{figure}[H]\centering\includegraphics[width=.78\linewidth]{figures/pyq21_two_state.pdf}\caption{Entropy of the corrected independent two-state model, approaching zero at low temperature and $N_e k_B\ln 2$ at high temperature.}\end{figure}

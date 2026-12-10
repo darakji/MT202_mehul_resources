@@ -1,0 +1,57 @@
+\chapter{2022 Midterm 1}
+\sources{ThermoFall26/PYQs/2022/2022.pdf, pp. 1--2. Maximum 25 marks. Volume I, Chapters 1--6.}
+\section{Q1. Entropy postulates (5 marks)}
+Test extensivity under simultaneous scaling of the extensive arguments, positive temperature ($S_U=1/T>0$ or $U_S=T>0$), and the zero-temperature entropy condition when applicable. The formulae are treated formally with reference scales implicit in logarithms and trigonometric arguments. None of the three is a globally admissible fundamental relation.
+\begin{enumerate}[label=(\alph*)]
+\item $U=S^3/(N^2V)+\ln(S^2/NV)$. The first term is of degree zero, as is the logarithm's argument. Therefore
+\[U(\lambda S,\lambda V,\lambda N)=U(S,V,N)\ne\lambda U.\]
+At positive $S,V,N$, $T=3S^2/(N^2V)+2/S>0$, but $T$ diverges as $S\to0$. The extensivity failure alone is decisive.
+\item $S=(NV^2U^2)^{1/5}\sin^2(U/N)$. The prefactor scales as $\lambda^{5/5}$ and the sine is invariant, hence $S$ is extensive. Let $z=U/N$ and $A=(NV^2U^2)^{1/5}$. Then
+\[S_U=A\left[\frac{2\sin^2z}{5U}+\frac{\sin(2z)}{N}\right].\]
+At $z=3\pi/4$, $S_U=(A/N)[1/(5z)-1]<0$. Thus $T$ need not be positive; the entropy also vanishes at finite positive $U/N$ where $\sin z=0$ (there $S_U=0$, not infinite). Not acceptable over the full domain.
+\item $S=U(N^3V)^{1/4}\exp(U^2/VN)$. The exponential is scale invariant, but the prefactor scales as $\lambda^2$. Thus $S(\lambda U,\lambda V,\lambda N)=\lambda^2S$, not $\lambda S$. Even though $S_U=(N^3V)^{1/4}e^{U^2/VN}(1+2U^2/VN)>0$, extensivity fails. At $U=0$ this derivative is finite, not the infinite derivative associated with $T=0$.
+\end{enumerate}
+Checking an entropy maximum/concavity would be an additional requirement for a stable fundamental relation; it cannot rescue a failure above.
+\section{Q2. Portal and time reversal (7 marks)}
+\textbf{Portal (3 marks).} Taking the mountain base as zero gravitational energy and assuming equal initial and final speeds,
+\[\Delta E_g=mg(0-6000)=-60(9.8)(6000)=-3.528\times10^6\ \mathrm J.\]
+The magnitude is $\boxed{3.528\ \mathrm{MJ}}$. Energy must be accounted for; a lossless downhill portal could transfer this amount \emph{out} of the traveler into a reservoir. The reverse (uphill) trip would require at least this much supplied mechanical energy in the ideal lossless limit. The downhill minimum external input is not established by $mgh$: it could be zero, or there could even be net recovered work. Portal-maintenance losses or additional energy exchanges are unspecified. If the intended question asks for the minimum magnitude of gravitational energy that must be handled, $mgh$ is the appropriate ideal benchmark.
+
+\textbf{(a) First law (2 marks).} A portal does not necessarily violate energy conservation provided the gravitational energy change and any other transfers are balanced. The fictional stone may act as an energy reservoir, taking up energy downhill or supplying it uphill. An infinite reservoir does not eliminate the need for an energy balance; no real physical portal mechanism is established by the problem.
+
+\textbf{Apple (2 marks).} In the intended ordering argument, restoring the decayed apple to the ripe state reduces its entropy, $\Delta S_{\rm apple}<0$. For the complete process the second law requires
+\[\Delta S_{\rm universe}=\Delta S_{\rm apple}+\Delta S_{\rm surroundings}\ge0.\]
+It is not feasible for an isolated apple to spontaneously undergo an entropy-decreasing process. In principle external work and entropy export may make a restoration feasible; the surroundings must gain at least $-\Delta S_{\rm apple}$. The actual entropy difference cannot be inferred quantitatively from the descriptions alone, and consumed material must also be restored if the apple was eaten.
+\section{Q3. Paramagnetic ideal gas (7 marks)}
+Use the course's scalar magnetic work convention $H'=\mu_0 H$, $M'$ the total magnetic moment. With one conserved component,
+\[\boxed{\dd U=T\dd S-p\dd V+H'\dd M'+\mu\dd N}.\]
+The terms are reversible heat, mechanical work, magnetic work and matter exchange. $U$ depends on $M'$ in addition to the ordinary hydrostatic coordinates; an ideal translational EOS does not remove the magnetic contribution.
+
+\textbf{(a) (1 mark).} For a homogeneous extensive model Euler's theorem gives $\boxed{U=TS-pV+H'M'+\mu N}$. Neglect surface, demagnetizing and other nonextensive field effects.
+
+\textbf{(b) (2 marks).} At fixed $N$, the heat capacities are $C_{V,M'}, C_{V,H'}, C_{p,M'}, C_{p,H'}$ with $C_{X,Y}=T(\partial S/\partial T)_{X,Y,N}$. Divide by $N$ for molar specific heats. These are four distinct constraints, not necessarily four unequal numerical values in every model.
+
+\textbf{(c) (2 marks).} At fixed $N$, choose $G_H=U-TS+pV-H'M'$, so $\dd G_H=-S\dd T+V\dd p-M'\dd H'$. Its symmetric $3\times3$ Hessian has six independent entries. Equivalently the six generic response coefficients may be chosen as
+\begin{align*}
+ C_{p,H'}&=T S_T, &\alpha&=V_T/V, &\kappa_T&=-V_p/V,\\
+ \chi&=M'_{H'}/V, &\beta&=M'_T, &\gamma&=V_{H'}/V .
+\end{align*}
+Here other natural variables are held fixed. Maxwell relations give $S_p=-V_T$, $S_{H'}=M'_T$, $V_{H'}=-M'_p$. Hence $\boxed{6}$ generic independent measurable response entries. The ideal-gas EOS or a specified magnetic model can fix some entries or make cross responses vanish; the count is the general hydrostatic magnetic-system count.
+\section{Q4. Two gases and piston constraints (6 marks)}
+Given $N_A=4$, $N_B=2$ mol, $(T_{Ai},p_{Ai})=(500\,\mathrm K,3\,\mathrm{atm})$, $(T_{Bi},p_{Bi})=(300\,\mathrm K,2\,\mathrm{atm})$. Use $C_{V,m}=5R/2$, $\gamma=7/5$ for both. Define $R_a=R/101325$ in $\mathrm{m^3\,atm/(mol\,K)}$.
+\[V_{\rm tot}=R_a(4\times500/3+2\times300/2)=966.667R_a.\]
+An isolated composite conserves $U$ and $V$; at equilibrium it maximizes total entropy over the permitted variations. With an impermeable adiabatic movable piston, mechanical equilibrium demands $p_A=p_B=p_f$; thermal equality is not required. In a reversible adiabatic displacement each gas has fixed entropy; minimizing total $U$ at fixed individual entropies and $V_{\rm tot}$ gives $\dd U=(-p_A+p_B)\dd V_A=0$.
+
+\textbf{(a) (2 marks).} From energy conservation, $4T_A+2T_B=2600$ K (mole factors understood). The EOS then implies
+\[p_f=\frac{R_a(4T_A+2T_B)}{V_{\rm tot}}=\boxed{2.68966\ \mathrm{atm}}.\]
+If each gas follows an isentrope, $T_j=T_{ji}(p_f/p_{ji})^{2/7}$, giving $T_A=484.641$ K and $T_B=326.500$ K. These give $4T_A+2T_B=2591.564$ K, not 2600 K. Thus the initial unequal pressures cannot be brought to equilibrium by a closed, strictly reversible piston motion satisfying all balances. Alternatively, solving the two isentropes with fixed total volume gives $p=2.67745$ atm, also inconsistent with energy conservation. The latter would require an external work sink.
+
+For a real adiabatic relaxation with no intergas heat transfer and no net final piston energy, each gas has $\Delta S_j\ge0$:
+\[\Delta S_j=N_j R\left[\tfrac72\ln(T_j/T_{ji})-\ln(p_f/p_{ji})\right].\]
+Consequently $484.641\le T_A\le486.750$ K and $326.500\le T_B\le330.718$ K, coupled by $4T_A+2T_B=2600$. The exact distribution of dissipation is unspecified, so there is no unique pair of final temperatures. The word quasi-static in the prompt does not cure the incompatible constraints.
+
+\textbf{(b) (2 marks).} With a diathermal movable piston, entropy maximization permits energy and volume exchange:
+\[\dd S_{\rm tot}=(1/T_A-1/T_B)\dd U_A+(p_A/T_A-p_B/T_B)\dd V_A.\]
+Both coefficients vanish, giving equal temperatures and pressures. Thus
+\[\boxed{T_f=2600/6=433.333\ \mathrm K,\qquad p_f=2.68966\ \mathrm{atm}.}\]
+The final volumes are $4R_aT_f/p_f=0.05288\ \mathrm{m^3}$ and $2R_aT_f/p_f=0.02644\ \mathrm{m^3}$, whose sum equals the initial total volume to rounding.

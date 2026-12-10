@@ -1,0 +1,98 @@
+\chapter{2021 Final Examination}
+\sources{ThermoFall26/PYQs/2021/Endterm: 18 images, Q1--Q9. Exam dated 6 December 2021. Volume I, Chapters 4--22.}
+\section{Q1. Heat capacity under a curved constraint (5 marks)}
+Given $V=z+ap^2$, $a,z>0$, differentiate $\dd V=2ap\dd p$. The general volume differential is
+\[\dd V=V\alpha_V\dd T-V\kappa_T\dd p.\]
+Eliminating $\dd V$ gives $\dd p/\dd T=V\alpha_V/(2ap+V\kappa_T)$. Since $\dd S=(C_p/T)\dd T-V\alpha_V\dd p$ by the Maxwell relation,
+\[\boxed{C_{\rm path}=T\frac{\dd S}{\dd T}=C_p-\frac{TV^2\alpha_V^2}{2ap+V\kappa_T}}.\]
+This is reversible heat capacity along the specified equilibrium path, not the heat input for an arbitrary irreversible realization. For an ideal gas $\alpha_V=1/T$, $\kappa_T=1/p$, $pV=nRT$ and $C_p-C_V=nR$. Therefore
+\[C_{\rm path}=C_p-\frac{nR V}{V+2ap^2}=\boxed{C_V+nR\frac{2ap^2}{z+3ap^2}}.\]
+At positive pressure $C_V<C_{\rm path}<C_p$. Heating raises both $p$ and $V$, so part of the supplied heat contributes to expansion work as well as increasing internal energy.
+\section{Q2. Construct the X--Y phase diagram (7 marks)}
+Place the pure melting points at $(0,1650)$ and $(1,1500)$, and the congruent point at $(0.5,1450)$, with composition $x=x_Y$. Draw stoichiometric lines $X_2Y:1/3$, $XY:1/2$, $XY_2:2/3$, $XY_3:3/4$. The pure-X $\alpha\leftrightarrow\beta$ transition is at 900 K. The specified maximum terminal solubilities are $x_\alpha=0.01$ at 700 K, $x_\beta=0.20$ at 1000 K, $x_{Y\text{-rich}}=0.90$ at 1200 K.
+
+The remaining invariant compositions and assignment of peritectic temperatures are not given. One admissible topology is constructed as follows (all values of $x_L$ and unspecified solid endpoints are illustrative):
+\begin{center}\small
+\begin{tabular}{rlll}\toprule
+$T$ (K)& Cooling reaction & Left / product / right $x$ & Type\\\midrule
+1100 & $L+XY\to X_2Y$ & $.30,1/3,.50$ & P\\
+1000 & $L\to\beta+X_2Y$ & $.20,.26,1/3$ & E\\
+1250 & $XY+L\to XY_2$ & $.50,2/3,.69$ & P\\
+1200 & $L+Y_{ss}\to XY_3$ & $.72,.75,.90$ & P\\
+1100 & $L\to XY_2+XY_3$ & $2/3,.71,.75$ & E\\
+700 & $\beta\to\alpha+X_2Y$ & $.01,.12,1/3$ & Eutectoid\\\bottomrule
+\end{tabular}\end{center}
+Every product composition lies between its reactants (or the parent composition between the two products). With this assignment each stated maximum solubility sits on an invariant line: $\alpha$ at 0.01 on the 700 K eutectoid, $\beta$ at 0.20 on the 1000 K eutectic, and the Y-rich solid at 0.90 on the 1200 K peritectic. X$_2$Y, XY$_2$ and XY$_3$ all form peritectically on cooling, as stated. The 700 K reaction could instead be drawn as a peritectoid; the eutectoid shown is one valid choice. Connect the liquidus in the order X--E--P--XY--P--E--P--Y. Draw terminal solidus and solvus lines connecting the pure melting points and the appropriate solid compositions. Below each invariant line, label the two-solid fields on either side of each line compound; above the liquidus label $L$. The diagram below is a schematic solution, not a uniquely inferred material diagram.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figures/pyq21_xy.pdf}\caption{One topology consistent with the stated temperatures and maximum solubilities, using the explicitly assumed reaction assignments. Line-compound widths are zero; the terminal solution fields have finite widths. P and E denote peritectic and eutectic, respectively.}\end{figure}
+\section[Q3. MgO--Al2O3 pseudo-binary diagram (5 marks)]{Q3. MgO--Al$_2$O$_3$ pseudo-binary diagram (5 marks)}
+Let $\alpha$ denote MgO-rich solid solution, $\beta$ spinel MgAl$_2$O$_4$ solid solution, and $\gamma$ alumina-rich solid (shown essentially at the end member in the source). The original composition axis is wt\% Al$_2$O$_3$. Approximate reading of the two horizontal invariant lines gives:
+\begin{enumerate}[label=(\alph*)]
+\item Left eutectic, about $2000^\circ$C: $L\to\alpha+\beta$, with touching compositions about 20, 53, 62 wt\% for $\alpha,L,\beta$.
+\item Right eutectic, about $2000$--$2050^\circ$C: $L\to\beta+\gamma$, with $\beta$ near 91 wt\%, liquid near 94 wt\%, and $\gamma$ at pure alumina. Values are approximate from the photograph.
+\end{enumerate}
+The maximum of the spinel liquidus is a congruent melting point, where $L$ and $\beta$ have equal composition; it is not a generic three-phase binary invariant. The lower spinel cusp is not by itself evidence for a three-phase invariant at a horizontal isotherm.
+
+At each eutectic, a common supporting line touches all three coexisting free-energy branches. In a Gibbs plot using the given mass-fraction axis, use specific Gibbs energy per unit mass (not molar Gibbs energy with mass fraction). The unparticipating phase lies above the supporting line. The illustrative parabolic branches below enforce these conditions exactly; they are not a fit to measured free energies.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figures/pyq21_mgo_g.pdf}\caption{Specific Gibbs energies at the two eutectic temperatures, in arbitrary energy units. The dashed lines touch the three coexisting phases; open regions do not denote measured metastability limits. The alumina endpoint is represented by a point when its solubility is neglected.}\end{figure}
+If spinel is kinetically suppressed, exclude its entire Gibbs branch before constructing the lower envelope of the remaining phases. A simple eutectic between MgO-rich and alumina-rich solids is a possible resulting metastable diagram, assuming no additional stable solution or liquid demixing. The original diagram does not determine its precise eutectic temperature/composition or the new solubilities.
+\begin{figure}[H]\centering\includegraphics[width=.73\linewidth]{figures/pyq21_mgo_supp.pdf}\caption{Illustrative restricted equilibrium when spinel is excluded. The dashed invariant temperature is deliberately not assigned a numerical value.}\end{figure}
+\section{Q4. CZTS antisite defects (5 marks)}
+With one independent antisite couple of energy $\Delta g_f\simeq0.2$ eV per available pair site, neglect degeneracy and nonconfigurational entropy. At $T=298$ K,
+\[x\simeq e^{-\Delta g_f/k_BT}=\exp[-0.2/(8.61733\times10^{-5}\times298)]\]
+\[\boxed{x=4.15\times10^{-4}\quad(0.0415\%)}.\]
+For $x_{\rm new}=x/2$,
+\[\frac{x_{\rm new}}x=e^{-\Delta(\Delta g_f)/k_BT}=\frac12,
+\qquad\boxed{\Delta(\Delta g_f)=k_BT\ln2=0.01780\ \mathrm{eV}}.\]
+This is a dilute, independent-couple estimate, not a general model of separated antisites. Cu is nominally Cu$^+$ and Zn is Zn$^{2+}$. Candidate isovalent substitutions include Ag$^+$ for Cu$^+$ and Cd$^{2+}$ (or Mg$^{2+}$) for Zn$^{2+}$. Their different sizes and bonding preferences may increase the cost of exchanging the two species; charge compatibility alone does not establish suppression. Verify their solubility, relative site preference, defect formation energies and competing phases before claiming an improvement. Cd toxicity is also a materials-selection concern.
+\section{Q5. V--O convex hull at 0 K (5 marks)}
+Use $x_O=b/(a+b)$ for V$_a$O$_b$. All supplied energies are already per atom, so do not divide again. Include pure V and O at zero formation energy. The data in sorted order and energies above the hull are:
+\input{figures/hull_vo_table.tex}
+For a candidate middle vertex $j$ between $i,k$, compare slopes $m_{ij}=(h_j-h_i)/(x_j-x_i)$ and $m_{jk}$. If $m_{ij}>m_{jk}$, remove $j$ and repeat. For example V--V$_7$O$_3$ has slope $-1.667$, whereas V$_7$O$_3$--VO has slope $-9.0$; remove V$_7$O$_3$. V$_3$O$_5$ lies $0.30$ eV/atom above the V$_2$O$_3$--VO$_2$ horizontal line. V$_3$O$_{10}$ lies $0.458$ eV/atom above the V$_2$O$_5$--O segment. The remaining slopes are $-4.6,-2,0,4.2,8.05$ eV/atom per unit composition, increasing monotonically. Hence the stable sequence is
+\[\boxed{\mathrm{V,\ VO,\ V_2O_3,\ VO_2,\ V_2O_5,\ O}}.\]
+\begin{figure}[H]\centering\includegraphics[width=.90\linewidth]{figures/hull_vo.pdf}\caption{Calculated lower hull and all original energy points. Stable vertices are connected; above-hull compounds can lower their energy by decomposition into adjacent hull phases.}\end{figure}
+\section{Q6. Paramagnetic Carnot engine (8 marks)}
+At constant volume, $\dd U=T\dd S+H'\dd M'$. Define $c=C_{\rm Curie}/\mu_0$ using the supplied $M'=C_{\rm Curie}H/T$ (the Curie constant is $\xi$ in Lecture 7) and $H'=\mu_0H$. Thus $H'=TM'/c$. Isotherms are straight lines through the origin in $H'$--$M'$ space; the hotter line is steeper. Because $U=U(T)$,
+\[\dd S=\frac{C_{M'}(T)}T\dd T-\frac{M'}c\dd M'.\]
+For constant heat capacity $C$ (an illustrative choice for the diagram), integration gives
+\[S=S_0+C\ln(T/T_0)-\frac{M'^2}{2c},\qquad T/T_i=e^{(M'^2-M_i'^2)/(2cC)}.\]
+More generally replace $C\ln(T/T_0)$ by $\int C_{M'}(T)\dd T/T$. The four reversible legs are:
+\begin{enumerate}[label=(\roman*)]
+\item Hot isothermal demagnetization $A\to B$: $M'_A>M'_B$; $Q_H=T_H(M_A'^2-M_B'^2)/(2c)>0$; $\Delta U=0$, $W=-Q_H$.
+\item Adiabatic demagnetization $B\to C$: $Q=0$, $S_B=S_C$, $T$ falls; $W=U(T_L)-U(T_H)<0$.
+\item Cold isothermal magnetization $C\to D$: $Q_L=-T_L(M_D'^2-M_C'^2)/(2c)<0$, $W=-Q_L>0$.
+\item Adiabatic magnetization $D\to A$: $Q=0$, $S_D=S_A$; $T$ rises and $W=U(T_H)-U(T_L)>0$.
+\end{enumerate}
+The two adiabats cancel in entropy balance, giving $M_A'^2-M_B'^2=M_D'^2-M_C'^2$. Hence $Q_H/T_H=-Q_L/T_L=\Delta S$, and
+\[\boxed{\eta=\frac{Q_H+Q_L}{Q_H}=1-\frac{T_L}{T_H}}.\]
+It is identical to the reversible ideal-gas Carnot efficiency between the same reservoirs, irrespective of work mode.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figures/pyq21_carnot.pdf}\caption{Calculated dimensionless example ($c=1,C=1/\ln2,T_H=1,T_L=1/2$). The magnetic work loop is counterclockwise ($\oint H'\dd M'<0$); the $T$--$S$ heat loop is clockwise ($\oint T\dd S>0$).}\end{figure}
+\section{Q7. Solar thermochemical water splitting (5 marks)}
+\textbf{Source incomplete:} the last screenshot truncates the thermodynamic data line after $\Delta g^f_{\mathrm{H_2O}}=-228.61\ldots$; the remaining standard chemical potentials or formation enthalpies are not visible. A numerical temperature pair cannot be verified from the supplied images. The following is the full criterion on a one-mole-H$_2$ reaction basis.
+
+Reduction: $2\mathrm{CeO_2}\to\mathrm{Ce_2O_3}+\tfrac12\mathrm{O_2}$. Write
+\[D(T)=g^\circ_{\mathrm{Ce_2O_3}}(T)-2g^\circ_{\mathrm{CeO_2}}(T),\quad r(T)=D(T)+\tfrac12\mu^\circ_{\mathrm{O_2}}(T).\]
+For unit solid activities and ideal gases,
+\[\Delta_r G_{\rm red}(T_H)=r(T_H)+\tfrac12 RT_H\ln(p_{O_2}/p^\circ)\le0.\]
+At the smallest accessible oxygen pressure, $p_{O_2}/p^\circ=1/101325$, this becomes
+\[r(T_H)\le\tfrac12RT_H\ln101325,\qquad 1400<T_H\le2000\ \mathrm K.\]
+Oxidation: $\mathrm{Ce_2O_3}+\mathrm{H_2O}\to2\mathrm{CeO_2}+\mathrm{H_2}$. Its standard reaction energy is $-r(T_L)-\Delta g^f_{\mathrm{H_2O}}(T_L)$, so
+\[\Delta_r G_{\rm ox}=-r(T_L)-\Delta g^f_{\mathrm{H_2O}}+RT_L\ln(p_{H_2}/p_{H_2O})\le0.\]
+At the specified production ratio $p_{H_2}/p_{H_2O}=1/99$,
+\[r(T_L)\ge-\Delta g^f_{\mathrm{H_2O}}(T_L)-RT_L\ln99,\qquad 600\le T_L<1200\ \mathrm K.\]
+The equations sum to the water-splitting reaction $\mathrm{H_2O}\to\mathrm{H_2}+\tfrac12\mathrm{O_2}$ (at a common temperature for the algebraic sum). For example, the high-temperature threshold at 2000 K is $95.83$ kJ/mol; if the visible water value is intended in kJ/mol, the low-temperature threshold at 600 K is $205.69$ kJ/mol. These are bounds on the \emph{different-temperature} values of $r$, not a proof that the chosen pair is feasible. Negligible solid entropies make $D$ approximately constant but do not fix it or the standard oxygen chemical potential. Use the missing data to compute $r(T)$ and test both inequalities before selecting $T_H,T_L$.
+\section{Q8. Phase rule with electrical polarization (5 marks)}
+At common $T,p,E$, each phase $\alpha$ has its own equilibrium polarization $\rho^\alpha$, fixed by its constitutive relation at that field and composition. With electrical work $E\dd\rho$, transform $G_E=G-E\rho$ so
+\[\dd G_E=-S\dd T+V\dd p-\rho\dd E+\sum_i\mu_i\dd N_i.\]
+Assume a uniform externally controlled field, no extra electrostatic/mechanical constraints, and $C$ independent components, $P$ phases. The independent candidate intensive variables number $3+P(C-1)$: $T,p,E$ and $C-1$ mole fractions per phase. Equating the $C$ chemical potentials between $P$ phases adds $C(P-1)$ constraints. Thus
+\[\boxed{f=C-P+3}.\]
+At fixed pressure $f=C-P+2$. For $C=1$, $f=3-P$, hence a maximum of three phases coexist at an invariant point in the $T$--$E$ plane. Their polarizations need not be equal, and no polarization conservation equation is imposed. Three phases coexist when the three transformed molar Gibbs energies coincide.
+\begin{figure}[H]\centering\includegraphics[width=.46\linewidth]{figures/pyq21_electric.pdf}\caption{Schematic unary $T$--$E$ diagram at fixed pressure, constructed from the lower envelope of three affine $g_E(T,E)$ branches. Three coexistence rays meet at a single invariant point.}\end{figure}
+\section{Q9. Shannon entropy (5 marks)}
+The source prints $S=N\sum_i p_i\ln p_i$ and describes surprise as $-\ln(1/p)$; both signs are opposite to the standard nonnegative entropy/surprise convention. Use $I=-\ln p$ and $H=-N\sum_i p_i\ln p_i$; the literal printed expression is $-H$. For $N=100$ independent flips,
+\begin{align*}
+H_{\rm fair}&=-100[0.5\ln0.5+0.5\ln0.5]=69.3147\ \text{nats},\\
+H_{\rm biased}&=-100[0.1\ln0.1+0.9\ln0.9]=32.5083\ \text{nats}.
+\end{align*}
+Divide by $\ln2$ to express these as $\boxed{100\ \text{bits and }46.90\ \text{bits}}$, respectively. These are ideal average coding limits, not necessarily integer lengths of a particular 100-flip sequence. The fair coin has greater uncertainty and requires more bits on average. The analogy is $S_{\rm thermo}=-k_B\sum_j P_j\ln P_j$ for microstate probabilities; if $\mathcal W$ states are equally likely, $S=k_B\ln\mathcal W$. The entropy measures a probability distribution over microstates, not simply energy itself.
+
+For 100 possible outcomes, $H_1=\ln100$ nats per trial for the uniform distribution, the largest value by concavity of $-p\ln p$. In case 2 the distribution is unequal, so $0<H_2<\ln100$ (assuming the stated probabilities are normalized). In case 3 the event is certain: $H_3=0$ using $0\ln0=0$. Therefore $\boxed{H_1>H_2>H_3}$. Multiply each by the number of independent trials if considering a repeated sequence; the number of possible outcomes is not itself the number of trials.
