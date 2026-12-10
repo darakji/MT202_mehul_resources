@@ -14,8 +14,7 @@ Also: [topic locator](textbooks/Topic-Locator.md) · [known gaps](verification/K
 
 ## Original course materials
 
-<!-- Paste the IISc OneDrive link to ThermoFall26.zip below. -->
-[Download ThermoFall26.zip (IISc sign-in required)](REPLACE_WITH_IISC_ONEDRIVE_LINK)
+[Download ThermoFall26.zip (IISc sign-in required)](https://indianinstituteofscience-my.sharepoint.com/:u:/g/personal/mehuldarak_iisc_ac_in/IQDaa1L7q3siRb9x-i1lEMiXATOKNMknOFtZjUZQgKQxxbc?e=HTki2Z)
 
 Lecture PDFs (L1–L34), transcripts (L1–L33), homework sets, past papers and handouts. Keep these inside the class group and do not add them to this repository.
 
